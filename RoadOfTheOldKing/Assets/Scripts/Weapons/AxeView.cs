@@ -41,6 +41,7 @@ namespace RoadOfTheOldKing.Weapons
         private Color originalBlade;
         private Sprite originalSprite;
         private ThrowAimGuide guide;
+        private SwingSmear smear;
         private Vector3 originalBladeScale;
         private float bladeForwardExtent = 0.45f;
         private bool wasFlying;
@@ -142,6 +143,9 @@ namespace RoadOfTheOldKing.Weapons
             wasReturning = returning;
             if (arc != null)
                 arc.enabled = false;
+            // The swing's own smear carries the reach (#104); the old lines only for the F4 comparison.
+            if (smear == null && weapon.isActiveAndEnabled)
+                smear = SwingSmear.Create(weapon, originalMaterial != null ? originalMaterial : blade != null ? blade.sharedMaterial : null);
             if (weapon.ThrowPhase == ThrowPhase.Aim && weapon.Owner != null)
                 DrawThrowAim();
             else if (guide != null)
@@ -206,14 +210,16 @@ namespace RoadOfTheOldKing.Weapons
                     break;
                 case AxeState.Charging:
                     angle += Mathf.Sin(Time.time * 35f) * weapon.Charge01 * 8f;
-                    DrawArc(transform.position, 0.75f, -90f, 360f * weapon.Charge01,
-                        weapon.Charge01 >= 1f ? new Color(1f, 0.8f, 0.1f) : new Color(0.7f, 0.85f, 1f));
+                    if (SwingSmear.ShowLines)
+                        DrawArc(transform.position, 0.75f, -90f, 360f * weapon.Charge01,
+                            weapon.Charge01 >= 1f ? new Color(1f, 0.8f, 0.1f) : new Color(0.7f, 0.85f, 1f));
                     break;
                 case AxeState.Cleaving:
                     angle += 360f * weapon.AttackProgress;
                     offset = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)) * 1.1f;
-                    DrawArc(transform.position, weapon.CleaveRadius, angle - 300f, 300f,
-                        new Color(1f, 0.75f, 0.2f, 0.85f));
+                    if (SwingSmear.ShowLines)
+                        DrawArc(transform.position, weapon.CleaveRadius, angle - 300f, 300f,
+                            new Color(1f, 0.75f, 0.2f, 0.85f));
                     break;
                 case AxeState.Flying:
                 case AxeState.Returning:
@@ -229,6 +235,7 @@ namespace RoadOfTheOldKing.Weapons
         private void OnDestroy()
         {
             if (guide != null) Destroy(guide.gameObject);
+            if (smear != null) Destroy(smear.gameObject);
         }
 
         private void OnDisable()

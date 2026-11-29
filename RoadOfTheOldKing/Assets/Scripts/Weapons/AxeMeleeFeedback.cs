@@ -54,7 +54,8 @@ namespace RoadOfTheOldKing.Weapons
         private void LateUpdate()
         {
             var phase = weapon.LightPhase;
-            bool visible = weapon.isActiveAndEnabled && weapon.Owner != null &&
+            // Only for the F4 comparison now: the swing's smear carries the reach (#104).
+            bool visible = SwingSmear.ShowLines && weapon.isActiveAndEnabled && weapon.Owner != null &&
                 weapon.Owner.isActiveAndEnabled && !RoadOfTheOldKing.UI.SimulationPause.BlocksPlay &&
                 (phase == MeleePhase.Windup || phase == MeleePhase.Active);
             surface.enabled = visible;
