@@ -153,7 +153,7 @@ stateDiagram-v2
 
 Values live in `Assets/Settings/Weapons/AxeSettings.asset`.
 
-- **What you see is what hits.** Damage, the ground footprint and the weapon pose all read one action clock: windup, active, recovery.
+- **What you see is what hits.** Damage, the swing's smear and the weapon pose all read one action clock: windup, active, recovery.
 - **Throw aim.** `ThrowAimGuide` draws chalk dashes, one art pixel wide, from the flight preview to where the axe will stop, with an X where it meets something. A brighter pulse runs along them at the throw's speed.
 - **Hit pause.** A light hit pauses the axe's action clock for 0.045 s (1.8× on the finisher). When the player takes a hit or an enemy dies, impact feedback can also briefly freeze the whole simulation.
 - **Reactions.** `HitReaction` turns accepted hits into stagger and knockback. Enemies can have poise, which breaks only past a threshold; thrown and Recall hits count half.
@@ -250,7 +250,7 @@ One verb per space. Each lesson completes from a real outcome, not a key press.
 
 | Beat | Teaches | Completed by |
 | --- | --- | --- |
-| Village well | Movement, zoom, dodge | Distance walked; a zoom or a short wait; a dodge |
+| Village well | Movement, zoom, dodge | Distance walked; reading the zoom sign; a dodge |
 | Axe stump | Pickup | Owning the axe |
 | Shrubs, throw stands | Swing, throw, retrieve | Clearing a shrub; a thrown hit, then the axe back in hand |
 | Practice dummy, cracked stone | Combo, cleave | Three melee hits; a full-charge break |
@@ -290,11 +290,11 @@ One verb per space. Each lesson completes from a real outcome, not a key press.
 ## Tools
 
 - **F2 Hide HUD and F3 Debug Panel**, in every build: clean frames for screenshots and footage; read-only performance, player, world and save readouts.
-- **F4 Developer Tools**, in the editor and playtest builds: restore, grants, god mode, collision, game speed, enemy resets and travel.
+- **F4 Developer Tools** (both stick clicks on a pad), in the editor and playtest builds: restore, grants, god mode, collision, game speed, enemy resets and travel, on the menu kit's rows.
 - **Playground** (`Scenes/Development/Playground`, editor only): every enemy, practice targets, both fire types and a rope ledge, with its own save.
 - **Combat Effects Preview** (Unity menu): replays attacks with slow motion and frame stepping.
-- **Build profiles:** *Windows Playtest* adds F4 (`ROTOK_DEV_TOOLS`); *Windows Itch* (`ROTOK_DEMO`) and *Windows Steam* (`ROTOK_STEAM_DEMO`) use the demo save and give the end card its demo text.
-- [Tools](../Tools/README.md): art exporters, pacing simulator, release packaging and regression checks.
+- **Build profiles:** *Windows Playtest* adds F4 (`ROTOK_DEV_TOOLS`); *Windows Itch* and *macOS Itch* (`ROTOK_DEMO`) and *Windows Steam* (`ROTOK_STEAM_DEMO`) use the demo save and give the end card its demo text.
+- [Tools](../Tools/README.md): art exporters, audio scripts, the pacing simulator and regression checks.
 
 Limits today: Barrow Woods and later regions are unbuilt, and settings have no key rebinding.
 

@@ -3,10 +3,13 @@
 ## Unreleased
 
 **Added**
+- A macOS version, for Intel and Apple silicon Macs.
 - F2 hides the HUD for screenshots, and F3 shows performance stats.
 
 **Changed**
 - Throw aiming shows pulsing chalk dashes and marks where the axe will hit.
+- Swings leave a bronze smear along their arc and a spark where they hit, in place of the red lines.
+- The charged cleave swings about a third faster.
 - The Comfort settings are now called Accessibility.
 
 ## 0.5 — Full production
