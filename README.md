@@ -18,6 +18,9 @@
 <p align="center">
   <img width="100%" alt="Game loop: explore, fight or solve, progress, and repeat. Axe: throw, reposition, recall. Planned progression: Tutorial, three trials, dungeon, boss." src="Docs/Diagrams/GameLoop.svg" />
 </p>
+
+Source available under [PolyForm Strict 1.0.0](LICENSE.md): you're welcome to read and study it for personal or educational use, but not to redistribute it, change it or build on it.
+
 <details>
 <summary><b>Credits and references</b></summary>
 

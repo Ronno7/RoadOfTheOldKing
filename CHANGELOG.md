@@ -4,12 +4,18 @@
 
 **Added**
 - A macOS version, for Intel and Apple silicon Macs.
+- Text size and HUD size settings, under Accessibility.
+- Replay the prologue from the title's settings.
 - F2 hides the HUD for screenshots, and F3 shows performance stats.
 
 **Changed**
 - Throw aiming shows pulsing chalk dashes and marks where the axe will hit.
 - Swings leave a bronze smear along their arc and a spark where they hit, in place of the red lines.
 - The charged cleave swings about a third faster.
+- The boar's charge and the Watcher's slam also hurt other enemies they catch.
+- You can't rest at a bonfire while an enemy is hunting you.
+- The view looks a little ahead of where you aim, widens while sprinting and leans toward the enemy you're fighting.
+- Enemy charges are marked with a dotted line instead of a filled lane.
 - The Comfort settings are now called Accessibility.
 
 ## 0.5 — Full production
