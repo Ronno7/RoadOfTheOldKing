@@ -2,8 +2,6 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.UI
 {
-    public enum AttackWarningStyle { GhostSteps, Chalk }
-
     // Accessibility scales for screen effects: 1 = full, 0 = off. Every flash, vignette and camera kick reads the
     // runtime values; the settings page saves the player's choice (outside the save slot) and loads it at start.
     public static class FeedbackSettings
@@ -11,8 +9,6 @@ namespace RoadOfTheOldKing.UI
         private const string FlashKey = "RoadOfTheOldKing.Settings.FlashScale", ShakeKey = "RoadOfTheOldKing.Settings.ShakeScale";
         public static float FlashScale = 1f;
         public static float ShakeScale = 1f;
-        // How enemy attacks are marked on the ground. Chalk for now; Ghost Steps still needs refining, and F4 flips to it.
-        public static AttackWarningStyle AttackWarnings = AttackWarningStyle.Chalk;
 
         public static void SetFlash(float scale) => FlashScale = Save(FlashKey, scale);
         public static void SetShake(float scale) => ShakeScale = Save(ShakeKey, scale);

@@ -23,13 +23,5 @@ namespace RoadOfTheOldKing.Enemies
         [Tooltip("A strike that carries the body (a charge) shows the run cycle instead of holding the attack's contact frame.")]
         public bool strikeRuns;
 
-        // A mid-stride frame facing a direction, for drawing the enemy where it's about to be.
-        public Sprite StridePose(Vector2 direction)
-        {
-            var clip = run != null && !run.IsEmpty ? run : walk != null && !walk.IsEmpty ? walk : rotations;
-            if (clip == null || clip.IsEmpty) return null;
-            int octant = DirectionalSpriteAnimation.Octant(direction);
-            return clip.Frame(octant, Mathf.Min(1, clip.FrameCount(octant) - 1));
-        }
     }
 }

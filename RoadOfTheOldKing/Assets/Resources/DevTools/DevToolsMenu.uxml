@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="../../UI/MenuTheme.uss" />
+    <ui:Style src="DevToolsMenu.uss" />
+    <ui:VisualElement name="dev-overlay" class="menu-overlay dev-overlay" picking-mode="Ignore">
+        <ui:VisualElement name="dev-panel" class="menu-panel dev-panel">
+            <ui:VisualElement class="dev-head">
+                <ui:Label text="DEV TOOLS" name="heading" class="menu-heading dev-heading" />
+                <ui:Label name="status" class="dev-status" />
+            </ui:VisualElement>
+            <ui:VisualElement class="menu-divider"><ui:VisualElement class="kit-gem" picking-mode="Ignore" /></ui:VisualElement>
+            <ui:VisualElement name="rows" class="option-list dev-columns" />
+            <ui:Label name="description" class="dev-description" />
+            <ui:Label name="result" class="dev-result" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:Label name="overrides" class="kit-chip dev-overrides" picking-mode="Ignore" />
+</ui:UXML>

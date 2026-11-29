@@ -8,8 +8,6 @@ Shader "RoadOfTheOldKing/EnemyAttackGround"
     // An arc under a full circle draws as a wedge: its rim warms when the facing locks, and on impact a band crosses
     // from one side to the other, the swing itself, leaving scuffs that cool the same way.
     // A charge draws as a lane with arrows down its length: the band follows the charger along it, leaving ruts.
-    // Ghost Steps replaces both for ordinary enemies: a dotted line under the after-images (drawn by EnemyAttackGround) and a
-    // crescent on the rim of a swing that thickens through the windup.
     Properties
     {
         _Flow ("Draw streaks", Color) = (0.2980, 0.7961, 0.8667, 1)
@@ -29,9 +27,6 @@ Shader "RoadOfTheOldKing/EnemyAttackGround"
         [HideInInspector] _Lane ("Lane length (0 off)", Float) = 0
         [HideInInspector] _Direction ("Lane direction", Vector) = (1, 0, 0, 0)
         [HideInInspector] _Sweep ("How far along the strike is", Float) = 0
-        [HideInInspector] _Ghost ("Ghost Steps", Float) = 0
-        _GhostPale ("Ghost while aiming", Color) = (0.839, 0.894, 0.957, 1)
-        _GhostHot ("Ghost once committed", Color) = (0.98, 0.588, 0.431, 1)
     }
     SubShader
     {
@@ -47,9 +42,9 @@ Shader "RoadOfTheOldKing/EnemyAttackGround"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                half4 _Warn, _Hot, _Flash, _Crack, _Flow, _GhostPale, _GhostHot;
+                half4 _Warn, _Hot, _Flash, _Crack, _Flow;
                 float4 _Center, _Direction;
-                float _Radius, _Windup, _Impact, _Draw, _Arc, _Facing, _Locked, _Heavy, _Lane, _Sweep, _Ghost;
+                float _Radius, _Windup, _Impact, _Draw, _Arc, _Facing, _Locked, _Heavy, _Lane, _Sweep;
             CBUFFER_END
 
             struct Attributes { float3 positionOS : POSITION; };
@@ -116,41 +111,13 @@ Shader "RoadOfTheOldKing/EnemyAttackGround"
                 return color;
             }
 
-            // The path under the after-images: a dotted line that runs out with the windup and goes as the charger passes.
-            half4 GhostLane(float2 d)
-            {
-                float along = dot(d, _Direction.xy) * 16, side = abs(dot(d, float2(-_Direction.y, _Direction.x))) * 16;
-                bool landed = _Impact > 0;
-                float length_ = _Lane * 16, front = landed ? length_ : _Windup * length_;
-                bool on = side <= 1 && along >= 0 && along < front && frac(along / 6) < 0.34 && !(landed && along < _Sweep * length_);
-                clip(on ? 1 : -1);
-                float cool = 1 - floor(saturate(_Impact) * 4) / 4;
-                return half4(_Locked > 0 || landed ? _GhostHot.rgb : _GhostPale.rgb, 0.5 * (landed ? cool : 1));
-            }
-
-            half4 GhostWedge(float pixels, float rim, float fromFacing)
-            {
-                float t = abs(fromFacing) / _Arc;
-                clip(1 - t);
-                clip(rim - pixels);
-                float thickness = (rim * 0.06 + rim * 0.28 * _Windup) * sqrt(max(0, 1 - t * t));
-                clip(pixels - (rim - thickness));
-                if (_Impact > 0)
-                {
-                    // The swing passes across the crescent, which then cools away.
-                    clip(lerp(-_Arc, _Arc, saturate(_Impact * 5)) - fromFacing);
-                    return half4(_Flash.rgb, 0.95 * (1 - floor(saturate(_Impact) * 4) / 4));
-                }
-                return _Locked > 0 ? half4(_GhostHot.rgb, 0.72) : half4(_GhostPale.rgb, 0.45);
-            }
 
             half4 Frag(Varyings input) : SV_Target
             {
                 float2 d = floor(input.world * 16) / 16 + 1.0 / 32 - _Center.xy;
-                if (_Lane > 0) return _Ghost > 0 ? GhostLane(d) : LaneFrag(d);
+                if (_Lane > 0) return LaneFrag(d);
                 float pixels = length(d) * 16, rim = _Radius * 16, r = pixels / rim;
                 float turn = atan2(d.y, d.x) / 6.28318 + 0.5;
-                if (_Ghost > 0) return GhostWedge(pixels, rim, frac(turn - _Facing + 0.5) - 0.5);
 
                 // Short streaks on spokes, each spoke with its own phase, all running inward. Thinner toward the far end.
                 half4 streak = half4(_Flow.rgb, 0);

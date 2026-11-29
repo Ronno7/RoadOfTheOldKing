@@ -292,12 +292,7 @@ public sealed class EnemyAbilityTests
             check(duel.IsLaneLocked&&duel.FacingDirection==duelLane,"step-in locks its lane before contact");
             var duelGround=duelist.GetComponent<RoadOfTheOldKing.Enemies.EnemyAttackGround>();var duelGroundRender=duelGround.GetType().GetMethod("LateUpdate",flags);
             var duelMark=(Material)duelGround.GetType().GetField("material",flags).GetValue(duelGround);var duelGroundView=(MeshRenderer)duelGround.GetType().GetField("view",flags).GetValue(duelGround);
-            RoadOfTheOldKing.UI.FeedbackSettings.AttackWarnings=RoadOfTheOldKing.UI.AttackWarningStyle.GhostSteps;duelGroundRender.Invoke(duelGround,null);
-            var duelGhosts=(SpriteRenderer[])duelGround.GetType().GetField("ghosts",flags).GetValue(duelGround);
-            check(duelMark.GetFloat("_Ghost")==1f&&duelGhosts!=null&&duelGhosts[0].enabled&&duelGhosts[0].sprite!=null&&Vector2.Distance(duelGhosts[0].transform.position,duelHome+duelLane*duel.ChargeDistance)<.02f&&duelGhosts[0].sortingLayerName=="Ground","step-in's after-image stands where the step will end");
-            RoadOfTheOldKing.UI.FeedbackSettings.AttackWarnings=RoadOfTheOldKing.UI.AttackWarningStyle.Chalk;duelGroundRender.Invoke(duelGround,null);
-            check(duelMark.GetFloat("_Ghost")==0f&&!duelGhosts[0].enabled,"the chalk fallback hides the after-images");
-            RoadOfTheOldKing.UI.FeedbackSettings.AttackWarnings=RoadOfTheOldKing.UI.AttackWarningStyle.GhostSteps;duelGroundRender.Invoke(duelGround,null);
+            duelGroundRender.Invoke(duelGround,null);
             check(duelGroundView.enabled&&Mathf.Approximately(duelMark.GetFloat("_Lane"),duel.ChargeDistance+duel.AttackReach)&&Mathf.Approximately(duelMark.GetFloat("_Radius"),duel.AttackReach*Mathf.Sin(duel.AttackArc*.5f*Mathf.Deg2Rad))&&duelMark.GetFloat("_Locked")==1f,"step-in draws a lane exactly as long and wide as it reaches");
             for(int i=0;i<60&&!duel.IsFollowUp&&duel.Action.IsRunning;i++)dstep(.02f);
             check(duel.IsFollowUp&&duel.IsCloseAttack&&duel.State==RoadOfTheOldKing.Enemies.PursuitState.Windup&&player.Health.Health==player.Health.MaxHealth,"a missed step-in with the player still in reach continues into the overhead");
@@ -424,7 +419,7 @@ public sealed class EnemyAbilityTests
             check(RoadOfTheOldKing.Progression.GameSession.Instance==null,"checks created no game session");
         } finally {
             foreach(var obj in created)if(obj!=null)UnityEngine.Object.DestroyImmediate(obj);
-            Physics2D.simulationMode=simulation;UnityEngine.Random.state=random;RoadOfTheOldKing.UI.FeedbackSettings.AttackWarnings=RoadOfTheOldKing.UI.AttackWarningStyle.Chalk;
+            Physics2D.simulationMode=simulation;UnityEngine.Random.state=random;
         }
         return "PASS "+passed.Count+"\n"+string.Join("\n",passed.ToArray());
     }

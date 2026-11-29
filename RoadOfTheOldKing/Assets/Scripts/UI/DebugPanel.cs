@@ -51,7 +51,8 @@ namespace RoadOfTheOldKing.UI
         private void OnEnable()
         {
             try { visible = PlayerPrefs.GetInt(VisiblePref, 0) == 1; } catch { visible = false; }
-            var source = Resources.Load<PanelSettings>("DevTools/DevToolsPanel");
+            // The dev tools' kit panel settings (half the menus' scale), drawn above everything.
+            var source = Resources.Load<PanelSettings>("DevTools/DevToolsMenuPanel");
             var layout = Resources.Load<VisualTreeAsset>("DevTools/DebugPanel");
             settings = Instantiate(source);
             settings.sortingOrder = 9999;
@@ -97,7 +98,6 @@ namespace RoadOfTheOldKing.UI
             show &= DevToolsPanel.Instance == null || !DevToolsPanel.Instance.IsOpen;
 #endif
             readout.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
-            settings.scale = Mathf.Clamp(Mathf.Min(Screen.width / 1280f, Screen.height / 720f), .65f, 1.5f);
             if (!visible) return;
             refreshIn -= Time.unscaledDeltaTime;
             enemyRefreshIn -= Time.unscaledDeltaTime;

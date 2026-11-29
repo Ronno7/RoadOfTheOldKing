@@ -44,6 +44,12 @@ namespace RoadOfTheOldKing.UI
         private float originalTimeScale;
         private bool timeChanged;
         private float searchAt;
+        // Kept through scene loads and respawns, so travel and death don't undo a test setup (user, 28 Nov: "fast and
+        // efficient dev work"). Walking through walls and game speed still reset, as they depend on where and when.
+        private bool carryGod, carryInfinite, carryOverlay;
+        private float carrySpeed = 1f;
+        public bool HasOverrides => GodMode || InfiniteStamina || NoCollision || ShowCollision ||
+            !Mathf.Approximately(SpeedMultiplier, 1f) || !Mathf.Approximately(SimulationPause.UnpausedTimeScale, 1f);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatic() => Instance = null;
@@ -73,7 +79,8 @@ namespace RoadOfTheOldKing.UI
             Player = null; Marker = null;
             Bind();
             SceneChanged?.Invoke();
-            Report(true, "Scene loaded. Runtime overrides reset.");
+            Report(true, carryGod || carryInfinite || carryOverlay || !Mathf.Approximately(carrySpeed, 1f)
+                ? "Scene loaded. Overrides kept." : "Scene loaded.");
         }
 
         private void Bind()
@@ -84,6 +91,15 @@ namespace RoadOfTheOldKing.UI
             Flask = Player != null ? Player.GetComponent<PlayerFlask>() : null;
             Combat = Player != null ? Player.GetComponent<PlayerCombatController>() : null;
             body = Player != null ? Player.GetComponent<Rigidbody2D>() : null;
+            if (Player != null) ApplyCarried();
+        }
+
+        private void ApplyCarried()
+        {
+            Player.DebugGodMode = carryGod;
+            if (Stamina != null) { Stamina.DebugInfinite = carryInfinite; if (carryInfinite) Stamina.Restore(); }
+            if (Movement != null) Movement.DebugSpeedMultiplier = carrySpeed;
+            if (carryOverlay) SetShowCollision(true);
         }
 
         private bool Report(bool success, string message)
@@ -203,13 +219,13 @@ namespace RoadOfTheOldKing.UI
         public bool SetGodMode(bool value)
         {
             if (!HasPlayer) return Report(false, "No player in this scene.");
-            Player.DebugGodMode = value;
+            Player.DebugGodMode = carryGod = value;
             return Report(true, value ? "God mode on. Explicit debug damage still works." : "God mode off.");
         }
         public bool SetInfiniteStamina(bool value)
         {
             if (Stamina == null) return Report(false, "No stamina component.");
-            Stamina.DebugInfinite = value;
+            Stamina.DebugInfinite = carryInfinite = value;
             if (value) Stamina.Restore();
             return Report(true, value ? "Infinite stamina on." : "Infinite stamina off.");
         }
@@ -217,14 +233,14 @@ namespace RoadOfTheOldKing.UI
         {
             if (Movement == null) return Report(false, "No movement component.");
             if (!Finite(multiplier)) return Report(false, "Enter a finite speed.");
-            Movement.DebugSpeedMultiplier = Mathf.Clamp(multiplier, .25f, 4f);
+            Movement.DebugSpeedMultiplier = carrySpeed = Mathf.Clamp(multiplier, .1f, 5f);
             return Report(true, $"Movement {SpeedMultiplier:0.##}x. Dodge distance unchanged.");
         }
         public bool SetGameSpeed(float value)
         {
             if (!Finite(value)) return Report(false, "Enter a finite game speed.");
             if (!timeChanged) { originalTimeScale = SimulationPause.UnpausedTimeScale; timeChanged = true; }
-            SimulationPause.SetTimeScale(Mathf.Clamp(value, .1f, 3f));
+            SimulationPause.SetTimeScale(Mathf.Clamp(value, .05f, 5f));
             return Report(true, $"Game speed {SimulationPause.UnpausedTimeScale:0.##}x" + (SimulationPause.IsPaused ? " when resumed." : "."));
         }
 
@@ -340,18 +356,12 @@ namespace RoadOfTheOldKing.UI
             GameSession.Instance.Checkpoints.RestartFromCheckpoint();
             return Report(true, "Reloading at checkpoint; permanent progress kept.");
         }
-        public bool ChalkWarnings => FeedbackSettings.AttackWarnings == AttackWarningStyle.Chalk;
-
-        public bool SetChalkWarnings(bool value)
-        {
-            FeedbackSettings.AttackWarnings = value ? AttackWarningStyle.Chalk : AttackWarningStyle.GhostSteps;
-            return true;
-        }
 
         public bool SetShowCollision(bool value)
         {
             if (value && collisionOverlay == null) collisionOverlay = gameObject.AddComponent<DevCollisionOverlay>();
             if (collisionOverlay != null) collisionOverlay.enabled = value;
+            carryOverlay = value;
             return Report(true, value ? "Showing collision: red solid, cyan bodies, yellow triggers, white what you're touching." : "Collision hidden.");
         }
         // Presentation only, so it survives scene loads and Reset, unlike the gameplay overrides.
@@ -364,8 +374,9 @@ namespace RoadOfTheOldKing.UI
         public bool ResetOverrides()
         {
             if (NoCollision && Alive) SetCollision(true);
+            carryGod = carryInfinite = carryOverlay = false; carrySpeed = 1f;
             RestoreOverrides();
-            return Report(true, "God mode, infinite stamina, collision, movement and time overrides reset.");
+            return Report(true, "Overrides cleared.");
         }
         private void RestoreOverrides()
         {
