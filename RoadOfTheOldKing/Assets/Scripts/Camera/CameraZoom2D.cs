@@ -28,6 +28,12 @@ namespace RoadOfTheOldKing.Cameras
         private float zoomVelocity;
         // One size override at a time (e.g. the bonfire menu); the player's own zoom returns afterwards.
         private object overrideOwner;
+        // Sprinting widens the view a touch (user, 28 Nov: yes to a subtle situational camera; THOUGHTS: "sprint zooms
+        // out"). It rides on top of the player's own zoom and never changes it; close-ups (rest, dialogue) ignore it.
+        [SerializeField, Range(0f, .2f)] private float sprintZoomOut = .06f;
+        [SerializeField, Min(.01f)] private float sprintBlendTime = .6f;
+        private float sprintBlend;
+        private RoadOfTheOldKing.Player.PlayerMovement mover;
         private float overrideSize;
         private float easeUntil;
         private InputAction zoomIn;
@@ -103,7 +109,9 @@ namespace RoadOfTheOldKing.Cameras
                 return;
 
             targetSize = Mathf.Clamp(targetSize, minSize, maxSize);
-            float goal = overrideOwner != null ? overrideSize : targetSize;
+            if (mover == null && Time.frameCount % 30 == 0) mover = FindFirstObjectByType<RoadOfTheOldKing.Player.PlayerMovement>();
+            sprintBlend = Mathf.MoveTowards(sprintBlend, mover != null && mover.IsSprinting ? 1f : 0f, Time.deltaTime / sprintBlendTime);
+            float goal = overrideOwner != null ? overrideSize : targetSize * (1f + sprintZoomOut * Mathf.SmoothStep(0f, 1f, sprintBlend));
             float smoothing = Time.unscaledTime < easeUntil ? overrideSmoothTime : smoothTime;
             float size = smoothing <= 0f
                 ? goal

@@ -160,6 +160,10 @@ namespace RoadOfTheOldKing.UI
 
         // Rows of the main page that other pages return to.
         private const int NewGameRow = 1, SettingsRow = 2;
+        // The prologue read again from the title's settings (user, 28 Nov; 29 Nov: "it doesnt need to be one of the main
+        // options"): it returns to that row and never touches the save.
+        private bool replayingPrologue;
+        private int replayRow;
 
         private void ShowPress()
         {
@@ -213,7 +217,16 @@ namespace RoadOfTheOldKing.UI
         private void ShowSettings(int select)
         {
             page = Page.Settings;
-            ShowOptionsPage("SETTINGS", SettingsOptions.Create(() => ShowMain(SettingsRow)), select, false);
+            var rows = new System.Collections.Generic.List<OptionList.Row>(SettingsOptions.Create(() => ShowMain(SettingsRow)));
+            if (Pages(prologue).Length > 0)
+            {
+                // Just above Back: counted among the selectable rows, so a finished replay comes back to it.
+                int at = rows.Count - 1;
+                replayRow = 0;
+                for (int i = 0; i < at; i++) if (rows[i].Selectable) replayRow++;
+                rows.Insert(at, new OptionList.Command("Replay prologue", "", ReplayPrologue));
+            }
+            ShowOptionsPage("SETTINGS", rows.ToArray(), select, false);
         }
 
         private void Show(Page next, PauseMenuAction[] actions, int select)
@@ -255,10 +268,23 @@ namespace RoadOfTheOldKing.UI
             ControlGlyphs.Bind(hint, "");
         }
 
+        private void ReplayPrologue()
+        {
+            replayingPrologue = true;
+            BeginPrologue();
+        }
+
+        private void EndReplay()
+        {
+            replayingPrologue = false;
+            SetVisible(prologueRoot, false);
+            ShowSettings(replayRow);
+        }
+
         private void BeginPrologue()
         {
             pages = Pages(prologue);
-            if (pages.Length == 0) { ShowHood(); return; }
+            if (pages.Length == 0) { if (replayingPrologue) EndReplay(); else ShowHood(); return; }
             page = Page.Prologue;
             pageIndex = 0; leavingAt = -1f;
             SetVisible(prologueRoot, true);
@@ -297,7 +323,7 @@ namespace RoadOfTheOldKing.UI
             {
                 float t = (Time.unscaledTime - leavingAt) / pageFade;
                 prologueText.style.opacity = Mathf.Clamp01(1f - t);
-                if (t >= 1f) ShowHood();
+                if (t >= 1f) { if (replayingPrologue) EndReplay(); else ShowHood(); }
                 return;
             }
             prologueText.style.opacity = Mathf.Clamp01((Time.unscaledTime - pageShownAt) / pageFade);

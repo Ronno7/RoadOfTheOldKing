@@ -19,6 +19,22 @@ namespace RoadOfTheOldKing.Cameras
         [Header("Framing")]
         [Tooltip("Seconds of smoothing while a framing request moves the target off centre, and back.")]
         [SerializeField, Min(0f)] private float framingSmoothTime = .3f;
+        // In a fight the view leans a little toward the nearest enemy hunting the hero, so both stay framed (user, 28 Nov:
+        // yes to a subtle situational camera; THOUGHTS: "combat dynamically focuses on player and enemies").
+        [SerializeField, Range(0f, .5f)] private float combatLean = .2f;
+        [SerializeField, Min(0f)] private float maxCombatLean = 1f;
+        [SerializeField, Min(0f)] private float combatLeanRange = 9f;
+        [SerializeField, Min(.01f)] private float combatLeanSmoothTime = .45f;
+        private Vector2 combatOffset, combatVelocity;
+        // The view sits a little ahead of where the hero looks, the aim from mouse or stick, else movement (user, 18 Nov:
+        // "a small look-ahead toward where the player faces", asked again 29 Nov). Look-ahead and lean together stay
+        // within a small reach, so the hero never drifts far from the middle.
+        [SerializeField, Min(0f)] private float lookAhead = .75f;
+        [SerializeField, Min(.01f)] private float lookAheadSmoothTime = .5f;
+        [SerializeField, Min(0f)] private float maxSituational = 1.25f;
+        private Vector2 aheadOffset, aheadVelocity;
+        private Transform aimOwner;
+        private RoadOfTheOldKing.Player.PlayerCombatController aimSource;
         private Vector3 velocity;
         // The follow position without the kick, so a kick never feeds back into the smoothing.
         private Vector3 basePosition;
@@ -70,6 +86,34 @@ namespace RoadOfTheOldKing.Cameras
             return new Vector3((.5f - framingPoint.x) * width, (.5f - framingPoint.y) * height, 0f) * framingBlend;
         }
 
+        private Vector2 AimDirection()
+        {
+            if (aimOwner != target)
+            {
+                aimOwner = target;
+                aimSource = target != null ? target.GetComponent<RoadOfTheOldKing.Player.PlayerCombatController>() : null;
+            }
+            if (aimSource == null) return Vector2.zero;
+            Vector2 aim = aimSource.AimDirection;
+            return aim.sqrMagnitude > .0001f ? aim.normalized : Vector2.zero;
+        }
+
+        private Vector2 CombatLeanGoal()
+        {
+            if (combatLean <= 0f) return Vector2.zero;
+            Vector2 from = target.position;
+            Component nearest = null;
+            float best = combatLeanRange * combatLeanRange;
+            foreach (var enemy in RoadOfTheOldKing.Enemies.EnemyRegistry.Active)
+            {
+                if (enemy == null || !enemy.IsAware || enemy.IsDefeated || !(enemy is Component body) || body == null) continue;
+                float distance = ((Vector2)body.transform.position - from).sqrMagnitude;
+                if (distance < best) { best = distance; nearest = body; }
+            }
+            return nearest == null ? Vector2.zero
+                : Vector2.ClampMagnitude(((Vector2)nearest.transform.position - from) * combatLean, maxCombatLean);
+        }
+
         private void LateUpdate()
         {
             // Kicks settle in real time so they read through hit-stop and pause leases alike.
@@ -86,7 +130,14 @@ namespace RoadOfTheOldKing.Cameras
             }
 
             Vector3 followCenter = target.position + offset;
-            Vector3 destination = followCenter + (Vector3)lookOffset + FramingOffset();
+            // No lean while a bonfire or dialogue frames the shot, or while free look steers the view.
+            bool steered = framingOwner != null || lookOffset.sqrMagnitude > .0001f;
+            Vector2 leanGoal = steered ? Vector2.zero : CombatLeanGoal();
+            combatOffset = Vector2.SmoothDamp(combatOffset, leanGoal, ref combatVelocity, combatLeanSmoothTime, Mathf.Infinity, Time.deltaTime);
+            Vector2 aheadGoal = steered ? Vector2.zero : AimDirection() * lookAhead;
+            aheadOffset = Vector2.SmoothDamp(aheadOffset, aheadGoal, ref aheadVelocity, lookAheadSmoothTime, Mathf.Infinity, Time.deltaTime);
+            Vector2 situational = Vector2.ClampMagnitude(aheadOffset + combatOffset, maxSituational);
+            Vector3 destination = followCenter + (Vector3)lookOffset + FramingOffset() + (Vector3)situational;
             float smoothing = framingBlend > 0f && framingBlend < 1f ? Mathf.Max(smoothTime, framingSmoothTime * .5f) : smoothTime;
             basePosition = smoothing <= 0f
                 ? destination

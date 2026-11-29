@@ -90,6 +90,9 @@ namespace RoadOfTheOldKing.UI
                 new OptionList.Slider("Vibration", "Controller rumble.", () => RoadOfTheOldKing.Input.Rumble.Scale, RoadOfTheOldKing.Input.Rumble.SetScale, 10, Percent),
                 new OptionList.Choice("Vitals", "Health, stamina and flasks in the corner.", new[] { "When needed", "Always" },
                     () => HudSettings.AlwaysShowVitals ? 1 : 0, i => HudSettings.AlwaysShowVitals = i == 1),
+                new OptionList.Choice("Text size", "Menus, signs and dialogue.", InterfaceScale.TextNames,
+                    () => InterfaceScale.Text, i => InterfaceScale.Text = i),
+                new OptionList.Choice("HUD size", "", InterfaceScale.HudNames, () => InterfaceScale.Hud, i => InterfaceScale.Hud = i),
                 new OptionList.Command("Back", "", back)
             }).ToArray();
         }

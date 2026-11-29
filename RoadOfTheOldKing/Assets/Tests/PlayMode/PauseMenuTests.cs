@@ -227,7 +227,7 @@ public sealed class PauseMenuTests
             try{
              var options=((RoadOfTheOldKing.UI.PauseMenuView)menu.GetType().GetField("view",flags).GetValue(menu)).Options;
              Func<List<string>> rowLabels=()=>options.Rows.Where(r=>r.Selectable).Select(r=>r.Label).ToList();
-             var expected=new[]{"Master","Effects","Window","V-Sync","Frame rate limit","Atmosphere","Screen flashes","Screen shake","Vibration","Vitals","Back"};
+             var expected=new[]{"Master","Effects","Window","V-Sync","Frame rate limit","Atmosphere","Screen flashes","Screen shake","Vibration","Vitals","Text size","HUD size","Back"};
              check(rowLabels().SequenceEqual(expected)&&options.Rows.Count(r=>!r.Selectable)==3,"Settings: sound, display and accessibility groups ("+string.Join(" | ",rowLabels().ToArray())+")");
              RoadOfTheOldKing.UI.SoundSettings.SetVolume(1f);RoadOfTheOldKing.UI.FeedbackSettings.SetFlash(1f);
              menu.Back();menu.Submit();
@@ -253,7 +253,7 @@ public sealed class PauseMenuTests
              check(RoadOfTheOldKing.UI.FrameSettings.Limit==358&&Application.targetFrameRate==358,"Left steps down one frame a second and a held key runs on ("+RoadOfTheOldKing.UI.FrameSettings.Limit+")");
              menu.Navigate(1);menu.Navigate(1);menu.Adjust(-1);
              check(options.SelectedRow.Label=="Screen flashes"&&Mathf.Approximately(RoadOfTheOldKing.UI.FeedbackSettings.FlashScale,.9f)&&(bool)menu.GetType().GetField("inSettings",flags).GetValue(menu),"Down skips the group headings; left lowers flashes and stays on the page");
-             menu.Navigate(1);menu.Navigate(1);menu.Navigate(1);menu.Navigate(1);check(options.SelectedRow.Label=="Back","The last row is Back");
+             for(int i=0;i<6;i++)menu.Navigate(1);check(options.SelectedRow.Label=="Back","The last row is Back");
              menu.Submit();check(menu.IsOpen&&!(bool)menu.GetType().GetField("inSettings",flags).GetValue(menu),"The Back row returns to the main page");
              menu.Submit();
             }finally{
