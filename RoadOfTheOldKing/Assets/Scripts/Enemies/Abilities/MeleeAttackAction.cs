@@ -16,6 +16,8 @@ namespace RoadOfTheOldKing.Enemies
         private readonly HitReaction reaction;
         private readonly ContactFilter2D filter = new ContactFilter2D { useTriggers = false };
         private readonly RaycastHit2D[] hits = new RaycastHit2D[16];
+        private readonly Collider2D[] caught = new Collider2D[16];
+        private readonly System.Collections.Generic.HashSet<Damageable> struck = new System.Collections.Generic.HashSet<Damageable>();
         private PlayerHealth target;
         private EnemyActionClock clock;
         private readonly EnemyAttackSpec settings;
@@ -53,7 +55,7 @@ namespace RoadOfTheOldKing.Enemies
             spec.recovery = Mathf.Max(.05f, spec.recovery); spec.chargeSpeed = Mathf.Max(0, spec.chargeSpeed);
             spec.trackingTime = Mathf.Clamp(spec.trackingTime, 0, spec.windup - .05f);
             Direction = initialDirection.sqrMagnitude > .001f ? initialDirection.normalized : Vector2.down;
-            Origin = body.position; HasContact = WallStunned = false; Enter(EnemyAttackPhase.Windup);
+            Origin = body.position; HasContact = WallStunned = false; struck.Clear(); Enter(EnemyAttackPhase.Windup);
             drawn = spec.drawSpeed > 0f ? target.GetComponent<PlayerMovement>() : null;
             return true;
         }
@@ -124,7 +126,28 @@ namespace RoadOfTheOldKing.Enemies
             if (!HasContact)
                 HasContact = EnemyMeleeDelivery.Arc(owner, target, reachFrom, Direction, spec.reach, spec.arc,
                     spec.damage, spec.knockback, spec.stagger, clear);
+            if (spec.hitsEnemies) StrikeEnemies(reachFrom);
             if (clock.Elapsed >= spec.active || (IsCharge && (blocked || HasContact))) Enter(EnemyAttackPhase.Recovery);
+        }
+
+        // An area blow catches other enemies in the same reach and arc as the player's: each one once per attack, pushed
+        // the same way. It never sets HasContact, so a charge still ends and follows up on the player alone.
+        private void StrikeEnemies(Vector2 origin)
+        {
+            int count = Physics2D.OverlapCircle(origin, spec.reach, ContactFilter2D.noFilter, caught);
+            for (int i = 0; i < count; i++)
+            {
+                var hurtbox = caught[i].GetComponent<EnemyHurtbox>();
+                if (hurtbox == null || !hurtbox.CanReceiveHits) continue;
+                var victim = caught[i].GetComponentInParent<Damageable>();
+                if (victim == null || !victim.IsAlive || victim.transform.IsChildOf(owner.transform) || struck.Contains(victim)) continue;
+                Vector2 point = caught[i].ClosestPoint(origin), direction = point - origin;
+                if (direction.magnitude > spec.reach) continue;
+                if (spec.arc < 360f && direction.sqrMagnitude > .001f && Vector2.Angle(Direction, direction) > spec.arc * .5f) continue;
+                struck.Add(victim);
+                Vector2 push = spec.arc >= 360f && direction.sqrMagnitude > .0001f ? direction.normalized : Direction;
+                victim.ReceiveHit(new CombatHit(owner, AttackKind.EnemyMelee, spec.damage, push, spec.knockback, spec.stagger, false, point));
+            }
         }
 
         // Only a solid, visible obstacle met nearly square-on stuns: not a graze, another creature, a

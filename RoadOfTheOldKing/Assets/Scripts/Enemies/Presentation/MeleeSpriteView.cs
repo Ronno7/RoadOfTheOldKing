@@ -80,6 +80,8 @@ namespace RoadOfTheOldKing.Enemies
                 gait = Mathf.Repeat(gait + distance / (run ? animations.runCycleLength : animations.walkCycleLength), 1); progress = gait;
             }
             else if (Has(animations.idle)) { idleTime += Time.deltaTime; clip = animations.idle; progress = idleTime / clip.Duration(octant); }
+            // No idle (the scavenger's breathing loop was dropped, user 28 Nov): stand in the plain rotation.
+            else if (Has(animations.rotations)) { clip = animations.rotations; progress = 0f; }
             if (clip != null) bodyVisual.sprite = clip.Sample(octant, progress, out _);
             float alpha = health.IsAlive || Has(animations.death) ? 1 : 1 - Mathf.Clamp01(deathTime / animations.deathFadeDuration);
             bodyVisual.color = new Color(1, 1, 1, alpha); bodyVisual.flipX = false;

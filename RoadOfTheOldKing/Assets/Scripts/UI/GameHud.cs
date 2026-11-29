@@ -536,6 +536,7 @@ namespace RoadOfTheOldKing.UI
         {
             Transform target = null; string verb = null;
             // Mirror the interaction selector exactly: pickups before fires, one at a time.
+            bool hunted = false;
             if (allowed && interaction != null && !string.IsNullOrEmpty(interaction.Prompt))
             {
                 if (interaction.NearbyPickup != null) { target = interaction.NearbyPickup.transform; verb = interaction.NearbyPickup.Prompt; }
@@ -544,6 +545,8 @@ namespace RoadOfTheOldKing.UI
                     // Souls-style: the first interaction only lights the fire; resting is a separate one.
                     target = interaction.Nearby.transform;
                     verb = interaction.Nearby.IsDiscovered ? "Rest" : "Light Bonfire";
+                    // An enemy hunting the hero refuses the rest: say why, with no key to press.
+                    hunted = interaction.Nearby.IsDiscovered && interaction.Hunted;
                 }
             }
             // A pickup with nothing to say (an open sign, which the same press closes) shows no prompt.
@@ -554,7 +557,7 @@ namespace RoadOfTheOldKing.UI
             var fireView = interaction.NearbyPickup == null ? target.GetComponent<BonfireSpriteView>() : null;
             promptAnchor = fireView != null ? fireView.PromptPosition : target.position + Vector3.up * promptHeight;
             // The smaller heading face (user, 19 Nov: "reduce the "Rest" text size ... experiment with the header font").
-            Glyphs(promptText, "{interact} " + verb);
+            Glyphs(promptText, hunted ? "Enemies near" : "{interact} " + verb);
         }
 
         private void UpdateCharge(bool allowed)

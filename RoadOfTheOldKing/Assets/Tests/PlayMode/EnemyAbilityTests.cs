@@ -263,7 +263,7 @@ public sealed class EnemyAbilityTests
             var meleeSprite=(SpriteRenderer)meleeView.GetType().GetField("bodyVisual",flags).GetValue(meleeView);
             check(meleeSprite.sprite!=null&&meleeSprite.sprite.pixelsPerUnit==16,"shared animation set retains native scavenger presentation");
             var hurtbox=second.GetComponentInChildren<RoadOfTheOldKing.Enemies.EnemyHurtbox>();hurtbox.GetType().GetMethod("LateUpdate",flags).Invoke(hurtbox,null);
-            check(hurtbox.CanReceiveHits&&second.GetComponent<RoadOfTheOldKing.Enemies.IEnemyFacing>()==secondBrain,"body-hit coverage reads the narrow facing contract");
+            check(hurtbox.CanReceiveHits&&ReferenceEquals(second.GetComponent<RoadOfTheOldKing.Enemies.IEnemyFacing>(),secondBrain),"body-hit coverage reads the narrow facing contract");
             // Road Scavenger duel (26 Oct): step-in, one overhead follow-up, promised recovery and spacing during cooldown; no shared turn since 28 Oct.
             var duelist=spawn("Assets/Prefabs/Combat/RoadScavenger.prefab",new Vector2(1080,1000));
             var duel=duelist.GetComponent<RoadOfTheOldKing.Enemies.PursuitBrain>();var duelType=duel.GetType();

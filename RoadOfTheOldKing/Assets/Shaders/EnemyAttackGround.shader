@@ -7,7 +7,9 @@ Shader "RoadOfTheOldKing/EnemyAttackGround"
     // A draw adds streaks racing in across the floor, in the Recall's cyan, beyond the rim as well as inside it.
     // An arc under a full circle draws as a wedge: its rim warms when the facing locks, and on impact a band crosses
     // from one side to the other, the swing itself, leaving scuffs that cool the same way.
-    // A charge draws as a lane with arrows down its length: the band follows the charger along it, leaving ruts.
+    // A charge draws as a dotted line down its path (user, 29 Nov: "I liked the subtle dots we had before"; the chalk
+    // rectangle "looks like shit"): the dots run out with the windup, warm when the charge commits, and go as the
+    // charger passes.
     Properties
     {
         _Flow ("Draw streaks", Color) = (0.2980, 0.7961, 0.8667, 1)
@@ -80,35 +82,13 @@ Shader "RoadOfTheOldKing/EnemyAttackGround"
 
             half4 LaneFrag(float2 d)
             {
-                float along = dot(d, _Direction.xy) * 16;
-                float signedSide = dot(d, float2(-_Direction.y, _Direction.x)) * 16, side = abs(signedSide);
-                float length_ = _Lane * 16, halfWidth = _Radius * 16;
-                clip(min(along, min(length_ - along, halfWidth - side)));
-
+                float along = dot(d, _Direction.xy) * 16, side = abs(dot(d, float2(-_Direction.y, _Direction.x))) * 16;
                 bool landed = _Impact > 0;
+                float length_ = _Lane * 16, front = landed ? length_ : _Windup * length_;
+                bool on = side <= 1 && along >= 0 && along < front && frac(along / 6) < 0.34 && !(landed && along < _Sweep * length_);
+                clip(on ? 1 : -1);
                 float cool = 1 - floor(saturate(_Impact) * 4) / 4;
-                float front = _Windup * length_;
-                half4 color = half4(_Warn.rgb, 0);
-                color = Over(color, _Warn.rgb, landed ? 0.2 * cool : along < front ? 0.22 : 0.08);
-                if (!landed && along < front && along > front - 3) color = Over(color, _Warn.rgb, 0.65);
-
-                // Arrows down the lane, so it reads as a direction and not just a strip.
-                bool arrow = frac((along + side * 0.7) / 14) < 0.15 && along > 5 && along < length_ - 4;
-                if (arrow && !landed) color = Over(color, _Warn.rgb, along < front ? 0.5 : 0.22);
-
-                float rim = RimWidth(landed);
-                if (side > halfWidth - rim || along < rim || along > length_ - rim) color = Over(color, RimColor(landed), RimAlpha(landed, cool));
-
-                if (landed)
-                {
-                    float band = _Sweep * length_;
-                    if (_Sweep < 1 && abs(along - band) < 7) color = Over(color, _Flash.rgb, 0.95);
-                    // Two ruts torn up behind the charge.
-                    bool rut = abs(side - halfWidth * 0.5) < 1.1 && along < band && Noise(float2(along * 0.25, signedSide > 0 ? 3 : 8)) > 0.35;
-                    if (rut) color = Over(color, lerp(_Crack.rgb, _Hot.rgb, cool), max(cool, 0.25));
-                }
-                clip(color.a - 0.01);
-                return color;
+                return half4(_Locked > 0 || landed ? _Hot.rgb : _Warn.rgb, 0.55 * (landed ? cool : 1));
             }
 
 

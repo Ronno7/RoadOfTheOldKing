@@ -23,7 +23,20 @@ namespace RoadOfTheOldKing.Player
         public WorldPickup NearbyPickup { get; private set; }
         public string Prompt => IsOpen || !CanInteract ? "" : NearbyPickup != null
             ? Key + " - " + NearbyPickup.Prompt : Nearby != null
-                ? Key + " - " + (Nearby.IsDiscovered ? "Rest at " + Nearby.DisplayName : "Light Bonfire") : "";
+                ? Nearby.IsDiscovered && Hunted ? "Enemies near" : Key + " - " + (Nearby.IsDiscovered ? "Rest at " + Nearby.DisplayName : "Light Bonfire") : "";
+
+        // No resting while an enemy is hunting you (user, 28 Nov: yes to "no resting while an enemy that can see you hunts
+        // you"): any living enemy aware of the hero refuses a rest. Awareness fades a couple of seconds after it loses
+        // sight, so breaking line of sight is enough. Lighting a fire for the first time stays allowed.
+        public bool Hunted
+        {
+            get
+            {
+                foreach (var enemy in RoadOfTheOldKing.Enemies.EnemyRegistry.Active)
+                    if (enemy != null && enemy.IsAware && !enemy.IsDefeated) return true;
+                return false;
+            }
+        }
         private static string Key => RoadOfTheOldKing.UI.ControlLabels.Get("interact");
         private bool CanInteract => isActiveAndEnabled && health != null && health.IsAlive &&
             combat != null && combat.CanStartAttack && !combat.IsAttacking;
@@ -108,7 +121,7 @@ namespace RoadOfTheOldKing.Player
                 return collected;
             }
             if (Nearby == null) return false;
-            if (Nearby.IsDiscovered) return Open(Nearby);
+            if (Nearby.IsDiscovered) return !Hunted && Open(Nearby);
             if (!GameSession.Instance.Checkpoints.Light(Nearby)) return false;
             RoadOfTheOldKing.UI.HudNotifications.ShowBanner("BONFIRE LIT");
             return true;
