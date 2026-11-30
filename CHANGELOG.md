@@ -9,33 +9,23 @@
 *Windows · macOS*
 
 **Added**
-- A macOS version, for Intel and Apple silicon Macs.
-- Text size, HUD size and Reduce motion settings, under Accessibility.
-- Replay the prologue from the title's settings.
-- F2 hides the HUD for screenshots, and F3 shows performance stats.
-- A custom mouse cursor.
-- Trees and hedges sway with the grass and shed leaves in gusts.
-- Light glints drift across rivers and ponds.
-- Cutting grass makes a sound.
+- macOS support for Intel and Apple silicon.
+- Text size, HUD size and Reduce motion settings.
+- F2 hides the HUD. F3 shows performance stats.
+- Swaying trees and hedges, drifting leaves and glints on water.
 
 **Changed**
-- Throw aiming shows pulsing chalk dashes and marks where the axe will hit.
-- Axe swings leave a bronze trail and spark on contact.
-- The axe glints while charging a cleave and flares at full charge.
-- The charged cleave swings about a third faster and hits as the blade passes.
-- The boar's charge and the Watcher's slam also hurt other enemies they catch.
-- Stars circle a boar's head while it's dazed.
+- Axe swings trace the blade's reach, and throw aim marks the impact point.
+- The charged cleave swings a third faster and hits as the blade passes.
+- The camera looks ahead when aiming and pulls back when sprinting.
+- Enemy charge warnings stop at walls.
+- Boar charges and Watcher slams can hit other enemies.
 - You can't rest at a bonfire while an enemy is hunting you.
-- The camera looks ahead of your aim, widens when sprinting and leans toward foes.
-- Enemy charges show as a dotted line that ends where a wall will stop them.
-- Footstep dust is lighter and more transparent.
-- The Comfort settings are now called Accessibility.
 
 **Fixed**
-- Forest trees and hedges are no longer cropped or drawn out of order, and every trunk is solid.
-- Hedges no longer overlap each other or grow through tree trunks.
-- Meadow flowers can all be cut and regrow when you rest.
-- Axe strikes on trees, bushes, rocks and signs play the matching sound.
+- Forest trees draw in the right order, trunks are solid and hedges no longer overlap.
+- All meadow flowers can be cut and regrow at rest.
+- Axe hits on wood, stone and brush play the matching sound.
 
 ### 0.5.1 — 2026-11-23 · Signs, depth and settings
 
