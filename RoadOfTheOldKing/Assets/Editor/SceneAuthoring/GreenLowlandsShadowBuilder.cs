@@ -527,8 +527,7 @@ namespace RoadOfTheOldKing.EditorTools
                     string family = System.IO.Path.GetFileNameWithoutExtension(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(t.gameObject));
                     if (families.Contains(family)) Project(PathOf(t), Shape(t));
                 }
-                // Every tree and forest-edge bush is a prefab instance (29 Nov: the painted forests and undergrowth were
-                // rebuilt as real ones), projected above with the other families.
+                // Every tree and forest-edge bush is a prefab instance, projected above with the other families.
                 foreach (var r in world.Find("Gameplay").GetComponentsInChildren<SpriteRenderer>(true))
                 {
                     if (!r.enabled || !r.gameObject.activeInHierarchy || r.sprite == null) continue;
@@ -661,7 +660,7 @@ namespace RoadOfTheOldKing.EditorTools
                     if (families.Contains(family)) Project(PathOf(t), Shape(t));
                     else if (family == "Fence_Vertical") Footprint(Shape(t));
                 }
-                // The bonfire now owns the same base sprite formerly placed as a separate ring.
+                // The bonfire owns its base ring sprite.
                 // Keep its contact-only shadow and exclude the animated flame from the silhouette.
                 foreach (var bonfire in world.GetComponentsInChildren<Bonfire>(true))
                 {
@@ -670,8 +669,7 @@ namespace RoadOfTheOldKing.EditorTools
                     if (renderer != null && renderer.enabled && renderer.gameObject.activeInHierarchy && renderer.sprite != null)
                         Project(PathOf(baseTransform), Shape(baseTransform), true);
                 }
-                // Every tree and undergrowth bush is a prefab instance (29 Nov: the painted woodland, backdrop and hedges were
-                // rebuilt as real ones), projected above with the other families.
+                // Every tree and undergrowth bush is a prefab instance, projected above with the other families.
                 foreach (var r in world.GetComponentsInChildren<SpriteRenderer>(true))
                     if (r.enabled && r.gameObject.activeInHierarchy && r.sprite != null &&
                         (r.sprite.name == "Target_New" || r.sprite.name == "Target_Worn" || r.sprite.name == "Practice_Dummy" ||
@@ -679,7 +677,7 @@ namespace RoadOfTheOldKing.EditorTools
                         Project(PathOf(r.transform), Shape(r.transform));
                 Project("Recall stone", Shape(Deep(world, "Recall Stone")));
                 var gate = Deep(world, "Recall Seal Gate");
-                // The arch replaced the masonry surrounds (#102, 24 Nov); its shadow covers what their footprint did.
+                // The arch is the gate's masonry surround; its shadow covers that footprint.
                 Project("Seal arch", Shape(gate.Find("Seal arch")));
                 Project("Opening gate", Shape(gate.Find("Sealed timber gate")), false, gate, true, "Gate-shadow");
                 var controller = new SerializedObject(gate.GetComponent<RoadOfTheOldKing.Tutorial.RecallSealGate>());

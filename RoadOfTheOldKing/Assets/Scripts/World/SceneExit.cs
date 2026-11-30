@@ -7,8 +7,7 @@ using UnityEngine;
 namespace RoadOfTheOldKing.World
 {
     // Trigger at the edge of a scene. Entering it records an optional milestone once, then loads the
-    // target scene at the named spawn point. With no target it only shows its notice (the Tutorial's
-    // end until Green Lowlands exists).
+    // target scene at the named spawn point. With no target it only shows its notice.
     [DisallowMultipleComponent, RequireComponent(typeof(Collider2D))]
     public sealed class SceneExit : MonoBehaviour, IProgressParticipant
     {

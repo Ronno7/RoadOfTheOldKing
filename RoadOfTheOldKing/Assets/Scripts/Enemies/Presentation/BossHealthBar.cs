@@ -9,7 +9,7 @@ namespace RoadOfTheOldKing.Enemies
     public sealed class BossHealthBar : MonoBehaviour
     {
         [SerializeField] private string bossName = "Broken Watcher";
-        [Tooltip("Announced when it falls in a fight (user, 17 Nov). Empty: nothing.")]
+        [Tooltip("Announced when it falls in a fight. Empty: nothing.")]
         [SerializeField] private string defeatAnnouncement = "GUARDIAN FALLEN";
         private Damageable health;
         private PursuitBrain brain;

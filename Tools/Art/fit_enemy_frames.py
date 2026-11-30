@@ -213,7 +213,7 @@ def main():
 
 def fit(args):
     # An interrupted run is finished first. If it was this very operation, that completes the request: success, and
-    # nothing is applied a second time (a caller that retries on failure would otherwise shrink twice, 18 Nov).
+    # nothing is applied a second time (a caller that retries on failure would otherwise shrink twice).
     # A different interrupted operation is finished, then the requested one runs.
     if JOURNAL.exists():
         recovered = finish()

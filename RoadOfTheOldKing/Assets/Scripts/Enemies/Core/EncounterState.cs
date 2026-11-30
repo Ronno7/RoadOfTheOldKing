@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.Enemies
 {
-    // Shared "in combat" signal for presentation (HUD now; camera and player posture later).
+    // Shared "in combat" signal (HUD, atmosphere, resume saves, ropes, traders and Tutorial prompts read it).
     // In combat while any living registered enemy is aware of the player, plus a grace period after
     // the last one loses the player or dies. Multiple pursuers never fight over one flag.
     public static class EncounterState

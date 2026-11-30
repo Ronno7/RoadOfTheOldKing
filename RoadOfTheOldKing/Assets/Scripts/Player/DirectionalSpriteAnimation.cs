@@ -48,7 +48,7 @@ namespace RoadOfTheOldKing.Player
         public float Duration(int octant) => FrameCount(octant) / framesPerSecond;
 
         // PixelLab can export four directions only: use the nearest drawn view,
-        // preferring the horizontal one on an exact tie, as the cardinal art did.
+        // preferring the horizontal one on an exact tie.
         public int ResolveOctant(int octant)
         {
             octant = ((octant % DirectionCount) + DirectionCount) % DirectionCount;

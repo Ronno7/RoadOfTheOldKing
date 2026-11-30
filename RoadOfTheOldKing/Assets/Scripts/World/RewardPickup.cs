@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 
 namespace RoadOfTheOldKing.World
 {
-    // The pickup half of a world reward (17 Oct refactor). A subclass names what it grants (kind, prompt);
+    // The pickup half of a world reward. A subclass names what it grants (kind, prompt);
     // when it may appear belongs to an optional EncounterUnlock and/or a required milestone; what is saved
     // belongs to RewardService and RewardKeys. The pickup itself only presents, checks reach and asks for the grant.
     //  unlock: the encounter whose defeat makes it appear (optionally where the last guard fell).

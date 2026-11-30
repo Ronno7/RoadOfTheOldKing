@@ -24,7 +24,7 @@ namespace RoadOfTheOldKing.Progression
         // Fires in the active scene, in menu order. Discovered fires in any scene are in Progress.fires.
         public Bonfire[] Fires { get; private set; } = Array.Empty<Bonfire>();
 
-        // As in Dark Souls (user, 18 Nov): lighting a fire saves and makes it the respawn point, but only resting
+        // As in Dark Souls: lighting a fire saves and makes it the respawn point, but only resting
         // heals, refills the flask and brings enemies back.
         public bool Light(Bonfire fire)
         {

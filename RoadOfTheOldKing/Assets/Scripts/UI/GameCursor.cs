@@ -2,9 +2,8 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.UI
 {
-    // The mouse pointer in the kit's bronze and gold (user, 18 Nov: "custom cursor"), drawn by Tools/Art/UI/ui_kit.py.
-    // About the size of the system arrow (user, 29 Nov: "the cursor is pretty large in game compared to normal windows
-    // mouse"): two screen pixels per art pixel at 100% display scaling, more as Windows scales up (the display's DPI, else
+    // The mouse pointer in the kit's bronze and gold, drawn by Tools/Art/UI/ui_kit.py. About the size of the system
+    // arrow: two screen pixels per art pixel at 100% display scaling, more as Windows scales up (the display's DPI, else
     // the window's height), always a whole multiple so it stays crisp. Rebuilt when that changes. Showing and hiding it
     // (controller, menus) stays with ActiveInput and HudHider; this only sets its look.
     public static class GameCursor

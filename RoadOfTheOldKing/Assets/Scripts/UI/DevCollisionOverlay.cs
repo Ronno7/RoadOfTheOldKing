@@ -156,8 +156,7 @@ namespace RoadOfTheOldKing.UI
             }
         }
 
-        // A capsule's outline: the two straight sides and a half circle round each end (two whole circles left the
-        // sides out, 18 Nov). Equal ends are a circle.
+        // A capsule's outline: the two straight sides and a half circle round each end. Equal ends are a circle.
         private static void AddCapsule(List<Vector2> points, Vector2 a, Vector2 b, float radius)
         {
             Vector2 along = b - a;

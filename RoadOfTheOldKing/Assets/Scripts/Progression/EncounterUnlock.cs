@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.Progression
 {
-    // The condition half of a reward (17 Oct refactor): when every guard has fallen it records its milestone
+    // The condition half of a reward: when every guard has fallen it records its milestone
     // (saved) and raises Unlocked with where the last one fell. A reward either references it (RewardPickup.unlock,
     // which can appear at that spot) or just requires its milestone (chests). An empty or broken guard list fails
     // closed until actual enemies are wired. Milestones are save data: never rename a shipped one.

@@ -44,8 +44,8 @@ namespace RoadOfTheOldKing.UI
         private float originalTimeScale;
         private bool timeChanged;
         private float searchAt;
-        // Kept through scene loads and respawns, so travel and death don't undo a test setup (user, 28 Nov: "fast and
-        // efficient dev work"). Walking through walls and game speed still reset, as they depend on where and when.
+        // Kept through scene loads and respawns, so travel and death don't undo a test setup.
+        // Walking through walls and game speed still reset, as they depend on where and when.
         private bool carryGod, carryInfinite, carryOverlay;
         private float carrySpeed = 1f;
         public bool HasOverrides => GodMode || InfiniteStamina || NoCollision || ShowCollision ||

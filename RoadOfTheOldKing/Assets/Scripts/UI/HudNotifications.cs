@@ -8,8 +8,8 @@ namespace RoadOfTheOldKing.UI
     // reads or writes gameplay state.
     //  Receipts: short, queued confirmations (rewards, unlocks, lessons); bounded, oldest dropped.
     //  Hint: the single current teaching hint owned by the Tutorial guide.
-    //  Announcements: place names and milestone events in one queue, shown one at a time in one place and motion (user
-    //  approved, 17 Nov): a region's name largest, a landmark's or an event's ("BONFIRE LIT") a size down.
+    //  Announcements: place names and milestone events in one queue, shown one at a time in one place and motion:
+    //  a region's name largest, a landmark's or an event's ("BONFIRE LIT") a size down.
     //  Speech: one short line spoken by someone in the world, shown over their head (the trader's barks).
     public enum AnnouncementTier { Region, Landmark, Event }
 
@@ -55,7 +55,7 @@ namespace RoadOfTheOldKing.UI
         }
 
         // A place name belongs to the scene that announced it: a new scene's HUD must not replay the last region
-        // entered elsewhere (the storehouse showed "Green Lowlands"). Its own zones announce after this.
+        // entered elsewhere (an interior must not open with the outdoor region's name). Its own zones announce after this.
         private static void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
         {
             if (mode == UnityEngine.SceneManagement.LoadSceneMode.Single) announcements.RemoveAll(a => a.Tier != AnnouncementTier.Event);
@@ -95,7 +95,7 @@ namespace RoadOfTheOldKing.UI
         }
 
         // Raised on the first frame an announcement is actually on screen (not merely taken from the queue, nor playing
-        // behind a hidden HUD): a place is only remembered as seen once its name has been seen (18 Nov).
+        // behind a hidden HUD): a place is only remembered as seen once its name has been seen.
         public static event Action<Announcement> AnnouncementShown;
 
         public static void TakeAnnouncement() { if (announcements.Count > 0) announcements.RemoveAt(0); }
@@ -140,7 +140,7 @@ namespace RoadOfTheOldKing.UI
         public static void ClearHint() => SetHint(null);
 
         // The sign being read (LessonSign, one at a time): its text with {tokens}, or null. The HUD draws it in a small
-        // box at the bottom while the world plays on (user, 23 Nov: the modal reader was "garbage").
+        // box at the bottom while the world plays on, rather than in a modal reader.
         public static string Sign { get; private set; }
         public static void ShowSign(string text) => Sign = text;
         public static void ClearSign() => Sign = null;

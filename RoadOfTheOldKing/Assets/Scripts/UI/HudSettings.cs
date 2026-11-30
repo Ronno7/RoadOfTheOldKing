@@ -16,7 +16,7 @@ namespace RoadOfTheOldKing.UI
         }
     }
 
-    // Interface sizes (user, 28 Nov: "text and hud first" of the accessibility ideas). HUD size scales the HUD panel
+    // Interface sizes, an accessibility option. HUD size scales the HUD panel
     // (vitals, prompts, notices, the boss bar); Text size scales the menu panel (menus, signs, dialogue, the defeat screen,
     // the title). The steps keep the pixel font on whole screen pixels at 1080p, where the panels draw two screen pixels
     // to a reference pixel. World-space bars and the awareness mark keep their size. The panel settings are shared assets,

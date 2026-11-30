@@ -171,7 +171,7 @@ namespace RoadOfTheOldKing.EditorTools
                     n=="Border lane"||n=="Border collision"||n=="Paths - sluice paving"||
                     n=="Ground - worksite paving"||
                     n=="Ground - storehouse threshold paving"||
-                    // Moved under Regional surfaces on 20 Oct, so the Paths parent rule below no longer covers them.
+                    // These sit under Regional surfaces, so the Paths parent rule below doesn't cover them.
                     n=="Paths - old country lanes"||n=="Ground - waystation paving"||
                     n=="Terrain - orchard ascent"||n=="Terrain - height connectors"||
                     n=="Terrain - submerged height connectors"||
@@ -305,7 +305,7 @@ namespace RoadOfTheOldKing.EditorTools
         public static void Bake()=>Bake(null);
 
         // With a region, only roots inside it are regenerated; every existing plant outside is kept
-        // as baked, so geometry edits do not reshuffle accepted fields elsewhere. Kept plants seed the
+        // as baked, so geometry edits do not reshuffle finished fields elsewhere. Kept plants seed the
         // spacing buckets, so new roots along the region edge still respect them.
         public static void Bake(RectInt? region)
         {
@@ -381,7 +381,7 @@ namespace RoadOfTheOldKing.EditorTools
                 if(!buckets.TryGetValue(cell,out var list))buckets.Add(cell,list=new List<Vector2>());
                 list.Add(p);
             }
-            // A broken scene mask must not silently erase an accepted field. An all-black density
+            // A broken scene mask must not silently erase a baked field. An all-black density
             // remains a deliberate way to clear it, but nonempty authoring input needs some roots.
             if(!region.HasValue&&plants.Count==fixedCount&&input.Any(p=>p.r>0))
                 throw new InvalidDataException("Nonempty Lowlands density produced zero plants. Check scene masks; existing layout was not changed.");

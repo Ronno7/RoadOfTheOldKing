@@ -19,16 +19,14 @@ namespace RoadOfTheOldKing.Cameras
         [Header("Framing")]
         [Tooltip("Seconds of smoothing while a framing request moves the target off centre, and back.")]
         [SerializeField, Min(0f)] private float framingSmoothTime = .3f;
-        // In a fight the view leans a little toward the nearest enemy hunting the hero, so both stay framed (user, 28 Nov:
-        // yes to a subtle situational camera; THOUGHTS: "combat dynamically focuses on player and enemies").
+        // In a fight the view leans a little toward the nearest enemy hunting the hero, so both stay framed.
         [SerializeField, Range(0f, .5f)] private float combatLean = .2f;
         [SerializeField, Min(0f)] private float maxCombatLean = 1f;
         [SerializeField, Min(0f)] private float combatLeanRange = 9f;
         [SerializeField, Min(.01f)] private float combatLeanSmoothTime = .45f;
         private Vector2 combatOffset, combatVelocity;
-        // The view sits a little ahead of where the hero looks, the aim from mouse or stick, else movement (user, 18 Nov:
-        // "a small look-ahead toward where the player faces", asked again 29 Nov). Look-ahead and lean together stay
-        // within a small reach, so the hero never drifts far from the middle.
+        // The view sits a little ahead of where the hero looks, the aim from mouse or stick, else movement. Look-ahead
+        // and lean together stay within a small reach, so the hero never drifts far from the middle.
         [SerializeField, Min(0f)] private float lookAhead = .75f;
         [SerializeField, Min(.01f)] private float lookAheadSmoothTime = .5f;
         [SerializeField, Min(0f)] private float maxSituational = 1.25f;

@@ -1,12 +1,12 @@
 #ifndef ROTOK_WATER_GLINT_INCLUDED
 #define ROTOK_WATER_GLINT_INCLUDED
 
-// Light glinting on open water (#57; user, 18 Nov: "an RPG world should feel alive"). Shared by WaterSurface.shader (the
+// Light glinting on open water, so rivers and ponds feel alive. Shared by WaterSurface.shader (the
 // water tilemaps) and SluiceDrain.shader (the pond while it drains), so the glints carry on as the water recedes.
 // The surface is cut into cells, and now and then each cell shows one glint: a short dash of the next lighter water tone,
 // one art pixel tall on the art's own row, that grows from nothing and shrinks away while it drifts east on the breeze
 // that moves the grass and trees. Its ends move continuously at screen resolution, as the trees' rows do, so it glides
-// rather than stepping (29 Nov: whole-pixel steps read as jitter). Every cell keeps its own rhythm, so nothing pulses in
+// rather than stepping, since whole-pixel steps read as jitter. Every cell keeps its own rhythm, so nothing pulses in
 // step. Plain HLSL without pipeline macros, so the built-in-style drain shader can include it too.
 
 #define GLINT_CELL float2(2.5, 1.5)     // world units; at most one glint in each: about one per ten tiles of open water

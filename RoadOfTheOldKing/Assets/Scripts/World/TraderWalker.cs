@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.World
 {
-    // The traveling trader potters about a small patch around his spot (user, 17 Oct): short walks, pauses, a glance
+    // The traveling trader potters about a small patch around his spot: short walks, pauses, a glance
     // toward the camera. He stops and turns to the player who comes near, and stays put while talking or trading.
     // Presentation and reach only: offers, prices and saves are untouched. No collider, so he never blocks the hero.
     [DisallowMultipleComponent, RequireComponent(typeof(Trader))]

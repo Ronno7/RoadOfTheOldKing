@@ -31,7 +31,7 @@ namespace RoadOfTheOldKing.Enemies
         [Tooltip("Seconds without line of sight before it loses the player.")]
         [SerializeField, Min(0f)] private float loseSightTime = 2.5f;
         [Tooltip("Hunting, it keeps a player in sight this many notice radii away, and past its leash gives up only beyond " +
-            "that. Wolves hunt rather than guard (user, 15 Nov), so outrunning one costs most of a stamina bar.")]
+            "that. Wolves hunt rather than guard, so outrunning one costs most of a stamina bar.")]
         [SerializeField, Min(1f)] private float huntReach = 2f;
         [Tooltip("This many leashes from home it gives up even beside the player, so it can't be led across the map.")]
         [SerializeField, Min(1f)] private float huntLeashes = 2.5f;
@@ -148,14 +148,14 @@ namespace RoadOfTheOldKing.Enemies
         // Progress through the tracking part of a lunge windup (before the lock).
         public float TrackProgress => attackAction != null ? attackAction.TrackProgress : 0f;
         // The chalk ends where the bite can still land: the leap loses the body's damping share of every physics step
-        // (the motion is kept as tuned), so the full lungeDistance drew about half a unit past any bite (18 Nov).
+        // (the motion is kept as tuned), so the full lungeDistance would draw about half a unit past any bite.
         public float LaneLength => lungeDistance / (1f + Time.fixedDeltaTime * (body != null ? body.linearDamping : 0f)) + snoutOffset + biteRadius;
         public float LaneWidth => biteRadius * 2f;
         public bool IsWindingUp => State == PredatorState.Windup;
         public bool IsStriking => State == PredatorState.Lunge || State == PredatorState.Snap;
         public float WindupProgress => StateProgress;
         // A lunge locks its lane before the leap. A snap keeps tracking through its whole windup, so it only reads as
-        // locked once the bite comes (the locked cue on a still-tracking snap misled a strafing player, 18 Nov).
+        // locked once the bite comes (a locked cue on a still-tracking snap would mislead a strafing player).
         public bool IsAttackLocked => IsLaneLocked || (!IsLungeAttack && action != null && action.IsRunning && State != PredatorState.Windup);
         public bool IsDrawing => false;
         public float AttackReach => snapReach;
@@ -485,7 +485,7 @@ namespace RoadOfTheOldKing.Enemies
         }
 
         // The run holds runSpeed against the body's damping, which otherwise caps any move at acceleration ÷ damping
-        // (5 u/s on the wolf, under its 6.5 run; found 15 Nov). It adds only what damping takes, so it still gathers
+        // (5 u/s on the wolf, under its 6.5 run). It adds only what damping takes, so it still gathers
         // pace at about its acceleration. Stalking and trotting keep their damped feel.
         private void Run(Vector2 direction, float dt)
         {
@@ -545,7 +545,7 @@ namespace RoadOfTheOldKing.Enemies
         {
             if (!health.IsAlive) return;
             // A break never shortens a promised opening (as with the pursuit enemies): whatever recovery was left, less
-            // the stagger itself, still stands after it (18 Nov: a break early in a missed lunge's 0.7 s cut it to ~0.35 s).
+            // the stagger itself, still stands after it.
             float owed = attackAction != null && action.IsRunning ? attackAction.RecoveryLeft - hit.StaggerDuration : 0f;
             Enter(PredatorState.Staggered);
             owedRecovery = owed;

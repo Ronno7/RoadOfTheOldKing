@@ -24,8 +24,8 @@ namespace RoadOfTheOldKing.UI
 
     public static class PauseMenuCommands
     {
-        // New Game lives on the title screen; settings have their own page (user, 4 Oct). Resume replaced
-        // Return to bonfire (user, 17 Oct): death is the way back to the last rest.
+        // New Game lives on the title screen; settings have their own page. There is no Return to bonfire:
+        // death is the way back to the last rest.
         public static PauseMenuAction[] CreateDefault(Action openSettings = null, Action openControls = null) => new[]
         {
             new PauseMenuAction("Resume", "", null),
@@ -47,11 +47,11 @@ namespace RoadOfTheOldKing.UI
         }
     }
 
-    // The settings page, shared by the pause menu and the title: grouped rows with sliders and choices (user, 15 Nov).
+    // The settings page, shared by the pause menu and the title: grouped rows with sliders and choices.
     // Settings live outside the save slot (PlayerPrefs), so they apply to every run.
     public static class SettingsOptions
     {
-        // The game has no music or ambience yet (user, 22 Nov: hide them until it does). The channels
+        // The game has no music or ambience yet, so their sliders stay hidden until it does. The channels
         // and their saved levels stay; turn this on with the sound pass.
         private static readonly bool ShowMusicAndAmbience = false;
 
@@ -83,7 +83,7 @@ namespace RoadOfTheOldKing.UI
                     v => v > FrameSettings.MaxLimit ? "Unlimited" : v.ToString(), () => !FrameSettings.VSync),
                 new OptionList.Choice("Atmosphere", "Light, haze and weather.", new[] { "Restrained", "Cinematic" },
                     () => AtmosphereSettings.Cinematic ? 1 : 0, i => AtmosphereSettings.Cinematic = i == 1),
-                // Accessibility, not "Comfort" (user, 18 Nov: "seperate accessability settings instead of "Comfort"").
+                // Its own Accessibility group, so these options are easy to find.
                 new OptionList.Header("ACCESSIBILITY"),
                 new OptionList.Slider("Screen flashes", "Hit flashes and the low health pulse.", () => FeedbackSettings.FlashScale, FeedbackSettings.SetFlash, 10, Percent),
                 new OptionList.Slider("Screen shake", "", () => FeedbackSettings.ShakeScale, FeedbackSettings.SetShake, 10, Percent),

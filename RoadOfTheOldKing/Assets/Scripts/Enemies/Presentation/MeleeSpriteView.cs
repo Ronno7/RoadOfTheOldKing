@@ -90,7 +90,7 @@ namespace RoadOfTheOldKing.Enemies
                 clip = null;
             }
             else if (Has(animations.idle)) { idleTime += Time.deltaTime; clip = animations.idle; progress = idleTime / clip.Duration(octant); }
-            // No idle (the scavenger's breathing loop was dropped, user 28 Nov): stand in the plain rotation.
+            // No idle clip (the scavenger has none): stand in the plain rotation.
             else if (Has(animations.rotations)) { clip = animations.rotations; progress = 0f; }
             if (clip != null) bodyVisual.sprite = clip.Sample(octant, progress, out _);
             float alpha = health.IsAlive || Has(animations.death) ? 1 : 1 - Mathf.Clamp01(deathTime / animations.deathFadeDuration);
@@ -101,7 +101,7 @@ namespace RoadOfTheOldKing.Enemies
             wasAlive = health.IsAlive;
         }
 
-        // Dazed against a wall (user, 29 Nov: "it needs to be more visually apparent the boar is dazed"): the body rocks on
+        // Dazed against a wall, so the stun reads at a glance: the body rocks on
         // its feet and three small stars circle its head, easing in and out with the stun. Smooth motion, between pixels,
         // as the grass moves; the stars are the charge glint's cream and gold. Presentation only.
         private void ShowDaze(float amount)

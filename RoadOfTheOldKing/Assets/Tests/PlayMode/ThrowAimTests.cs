@@ -1,6 +1,5 @@
-// Ported 18 Nov from the Tools/Verification snippet ThrowAimPlayModeChecks.cs.txt, logic unchanged: the test runner gives each
-// test an empty Play Mode scene with no GameSession, the setup these checks always needed. Run it from
-// Window > General > Test Runner > PlayMode. The body still reads like the snippet; tidy it when this area is next touched.
+// The test runner gives each test an empty Play Mode scene with no GameSession, the setup these checks need. Run it
+// from Window > General > Test Runner > PlayMode.
 #if UNITY_EDITOR
 using System;
 using System.Linq;
@@ -17,8 +16,7 @@ public sealed class ThrowAimTests
         CheckRun.Expect(Run());
     }
 
-    // The controller pass (user, 18 Nov: "this game should feel better to play on controller than it does on mouse and
-    // keyboard"): walking speed follows the stick's tilt, B taps dodge and holds sprint, controller-only aim assist,
+    // Controller play: walking speed follows the stick's tilt, B taps dodge and holds sprint, controller-only aim assist,
     // rumble, and PlayStation button names. A virtual pad and keyboard; nothing saved but the Vibration setting,
     // which is put back.
     [UnityEngine.TestTools.UnityTest]
@@ -96,7 +94,7 @@ public sealed class ThrowAimTests
             UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard, new UnityEngine.InputSystem.LowLevel.KeyboardState());
             UnityEngine.InputSystem.InputSystem.Update();
 
-            // B, as in Dark Souls (user, 18 Nov): a tap dodges as it's let go; held past the tap time it sprints, never dodging.
+            // B, as in Dark Souls: a tap dodges as it's let go; held past the tap time it sprints, never dodging.
             var pressedAt = input.GetType().GetField("padPressedAt", flags);
             padState(Vector2.right, true); step.Invoke(movement, null);
             NUnit.Framework.Assert.IsFalse(dash.IsDashing || input.SprintHeld, "pressing B neither dodges nor sprints yet");
@@ -141,7 +139,7 @@ public sealed class ThrowAimTests
             NUnit.Framework.Assert.AreEqual(Vector2.right, commit(true), "a throw doesn't bend 30°");
             toWolf = place(10f, 5f);
             NUnit.Framework.Assert.Less(Vector2.Angle(commit(true), toWolf), .5f, "a throw bends to a wolf 10° off the aim within its range");
-            // While the throw is aimed, the guide shows the assisted line the release will take (review, 23 Nov).
+            // While the throw is aimed, the guide shows the assisted line the release will take.
             var intent = combat.GetType().GetField("throwIntent", flags);
             object idle = intent.GetValue(combat);
             intent.SetValue(combat, System.Enum.Parse(intent.FieldType, "Throw"));
@@ -253,7 +251,7 @@ public sealed class ThrowAimTests
         var weapon = spawn("Assets/Prefabs/Weapons/Axe.prefab").GetComponent<RoadOfTheOldKing.Weapons.AxeWeapon>();
         var stamina = player.GetComponent<RoadOfTheOldKing.Player.PlayerStamina>();
         var dash = player.GetComponent<RoadOfTheOldKing.Player.PlayerDash>();
-        // Costs come from the current tuning, not literals (22 Oct: throw 20, dash 18, light 16).
+        // Costs come from the current tuning, not literals.
         float throwCost = weapon.Settings.throwStaminaCost, lightCost = weapon.Settings.lightStaminaCost, recallCost = weapon.Settings.recallStaminaCost;
         currentStamina = () => stamina.Current;
         float dashCost = (float)dash.GetType().GetField("staminaCost", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(dash);
@@ -428,7 +426,7 @@ public sealed class ThrowAimTests
             target.SetActive(false); reset(); player.UnlockRecall(); weapon.TryThrow(Vector2.right); tick(.8f); move(new Vector2(90,100)); tick(.02f);
             check(weapon.State==RoadOfTheOldKing.Weapons.AxeState.Returning, "Distance-based automatic Recall still starts");
             tick(2f); check(weapon.State==RoadOfTheOldKing.Weapons.AxeState.Held, "Automatic Recall still reaches its owner");
-            // Material feedback (3 Nov): a tagged object answers once, by its material; untagged stays silent; a break says so.
+            // Material feedback: a tagged object answers once, by its material; untagged stays silent; a break says so.
             var strikes=new System.Collections.Generic.List<RoadOfTheOldKing.World.SurfaceStrike>();
             weapon.SurfaceStruck+=strike=>strikes.Add(strike);
             reset();

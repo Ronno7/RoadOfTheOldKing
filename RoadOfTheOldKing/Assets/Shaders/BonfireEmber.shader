@@ -1,6 +1,6 @@
 Shader "RoadOfTheOldKing/BonfireEmber"
 {
-    // Fire pixels: upgrade-fire embers (#90) and the lighting burst's sparks. Each particle is one solid native pixel on
+    // Fire pixels: upgrade-fire embers and the lighting burst's sparks. Each particle is one solid native pixel on
     // the 16-PPU grid (two for the burst's bigger sparks), unlit like the flame. Its vertex alpha is its age (1 to 0);
     // the colour steps down the flame's own ramp as it ages, then the pixel cuts out. No blur or fade, like the smoke.
     Properties

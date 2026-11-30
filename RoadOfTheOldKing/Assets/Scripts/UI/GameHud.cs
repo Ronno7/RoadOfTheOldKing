@@ -10,7 +10,7 @@ using UnityEngine.UIElements;
 
 namespace RoadOfTheOldKing.UI
 {
-    // Contextual HUD (placeholder art, production structure). Lives on the Player prefab and only
+    // Contextual HUD. Lives on the Player prefab and only
     // presents: it reads gameplay components and events and never edits gameplay or save state.
     //  Corner vitals (pixel art: health, flasks; stamina too with HudSettings.AlwaysShowVitals) appear on
     //  damage, healing or combat and hide after a hold once full and safe.
@@ -18,8 +18,8 @@ namespace RoadOfTheOldKing.UI
     //  One interaction prompt above the object the interaction selector actually chose.
     //  Weapon-away chip, charge bar near the player, reward receipts, one Tutorial hint. Inventory lives in CollectionMenu.
     // The charge bar and stamina arc are world-space documents (WorldUIDocument); the rest is a screen panel. The prompt
-    // and the tutorial cue are screen chips anchored to world points, so they keep the kit's UI pixel size at every zoom
-    // (user, 17 Oct); LateUpdate places them after the camera has moved (CameraFollow2D), hence the late execution order.
+    // and the tutorial cue are screen chips anchored to world points, so they keep the kit's UI pixel size at every zoom.
+    // LateUpdate places them after the camera has moved (CameraFollow2D), hence the late execution order.
     [DisallowMultipleComponent, RequireComponent(typeof(PlayerHealth)), DefaultExecutionOrder(1000)]
     public sealed class GameHud : MonoBehaviour
     {
@@ -52,7 +52,7 @@ namespace RoadOfTheOldKing.UI
         [SerializeField, Range(0f, 1f)] private float lowHealthPulse = .3f;
         [SerializeField, Min(.2f)] private float heartbeatPeriod = 1.1f;
         [Header("Rewards")]
-        [Tooltip("Very quiet clink for every bronze coin gain (user, 22 Oct).")]
+        [Tooltip("Very quiet clink for every bronze coin gain.")]
         [SerializeField] private AudioClip coinSound;
         [SerializeField, Range(0f, 1f)] private float coinVolume = .3f;
 
@@ -84,8 +84,8 @@ namespace RoadOfTheOldKing.UI
         private WorldUIDocument charge, staminaArc;
         private VisualElement promptChip, cueChip, speechChip;
         private VisualElement signBox;
-        // Saving (FromSoftware style, user 19 Nov: "have it actually pop up on screen somewhere"): a small gold flame
-        // blinks faintly in the top-right corner while progress reaches disk.
+        // Saving (FromSoftware style): a small gold flame blinks faintly in the top-right corner while progress reaches
+        // disk, so a save is visible without words.
         private VisualElement saveFlame;
         private float savedAt = float.NegativeInfinity;
         private const float SaveShow = 1.6f, SaveBlinks = 2f;
@@ -265,8 +265,8 @@ namespace RoadOfTheOldKing.UI
             float screenPerPanel = Screen.height / Mathf.Max(1f, root.panel.visualTree.layout.height);
             chip.style.left = Mathf.Round(point.x * screenPerPanel) / screenPerPanel;
             chip.style.top = Mathf.Round(point.y * screenPerPanel) / screenPerPanel;
-            // A chip that would sit on a place name or event gives way while it shows, fading with it (23 Nov: a bonfire's
-            // "Light Bonfire" landed on "The Old Mill" as the hero walked in).
+            // A chip that would sit on a place name or event gives way while it shows, fading with it, so a bonfire's
+            // "Light Bonfire" never covers the name of the place the hero walks into.
             float bannerAlpha = areaColumn != null && areaBanner.resolvedStyle.display == DisplayStyle.Flex ? areaBanner.resolvedStyle.opacity : 0f;
             bool under = bannerAlpha > 0f && chip.worldBound.Overlaps(areaColumn.worldBound);
             chip.style.opacity = under ? 1f - bannerAlpha : 1f;
@@ -381,7 +381,7 @@ namespace RoadOfTheOldKing.UI
             SetVisible(areaBanner, alpha > 0f);
             if (alpha > 0f) areaBanner.style.opacity = alpha;
             // Reported once it has really been drawn: visible here and still visible a frame later, so F2 pressed on the
-            // banner's first visible frame (hidden in that frame's LateUpdate, before it renders) doesn't count (18 Nov).
+            // banner's first visible frame (hidden in that frame's LateUpdate, before it renders) doesn't count.
             bool hudShown = root.panel != null && root.panel.visualTree.resolvedStyle.display != DisplayStyle.None;
             if (alpha <= 0f || !hudShown) announcingVisibleFrame = -1;
             else if (announcingVisibleFrame < 0) announcingVisibleFrame = Time.frameCount;
@@ -444,7 +444,7 @@ namespace RoadOfTheOldKing.UI
         }
 
         // Spatial stamina: an arc over the hero while in combat or while stamina is below full (so sprint
-        // reserves read outside fights, playtest 22 Oct); red while in deficit, and its
+        // reserves read outside fights); red while in deficit, and its
         // outline flashes when an action is refused. Fades in and out (real time, so hit-stop and pause
         // don't freeze it) and keeps tracking the hero while it fades.
         private void UpdateStaminaArc(bool allowed)
@@ -556,7 +556,7 @@ namespace RoadOfTheOldKing.UI
             if (target == null) { promptAnchor = null; return; }
             var fireView = interaction.NearbyPickup == null ? target.GetComponent<BonfireSpriteView>() : null;
             promptAnchor = fireView != null ? fireView.PromptPosition : target.position + Vector3.up * promptHeight;
-            // The smaller heading face (user, 19 Nov: "reduce the "Rest" text size ... experiment with the header font").
+            // In the smaller heading face, which keeps the prompt compact.
             Glyphs(promptText, hunted ? "Enemies near" : "{interact} " + verb);
         }
 
@@ -602,7 +602,7 @@ namespace RoadOfTheOldKing.UI
             if (!show) return;
             if (spatial)
             {
-                // Beside its point, in the heading face like the interaction prompt (user, 23 Nov), controls as glyphs.
+                // Beside its point, in the heading face like the interaction prompt, controls as glyphs.
                 Glyphs(tutorialText, HudNotifications.Hint);
                 cueChip.EnableInClassList("completed", HudNotifications.HintCompleted);
             }

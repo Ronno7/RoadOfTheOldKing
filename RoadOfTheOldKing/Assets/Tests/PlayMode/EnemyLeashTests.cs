@@ -1,6 +1,5 @@
-// Ported 18 Nov from the Tools/Verification snippet EnemyLeashChecks.cs.txt, logic unchanged: the test runner gives each
-// test an empty Play Mode scene with no GameSession, the setup these checks always needed. Run it from
-// Window > General > Test Runner > PlayMode. The body still reads like the snippet; tidy it when this area is next touched.
+// The test runner gives each test an empty Play Mode scene with no GameSession, the setup these checks need. Run it
+// from Window > General > Test Runner > PlayMode.
 #if UNITY_EDITOR
 using System;
 using System.Linq;
@@ -19,7 +18,7 @@ public sealed class EnemyLeashTests
 
     private static object Run()
     {
-        // Empty, save-free Play Mode only (22 Oct; wolf section 26 Oct). PursuitBrain chase/leash/re-engage contract from playtest feedback:
+        // Empty, save-free Play Mode only. PursuitBrain chase/leash/re-engage contract:
         // chases past its notice radius, gives up past its own leash once the player has got away, ignores a player near the leash edge, re-engages
         // when followed back inside 60% of the leash or when hit, and otherwise walks home and idles.
         if (!EditorApplication.isPlaying || UnityEngine.Object.FindFirstObjectByType<RoadOfTheOldKing.Progression.GameSession>() != null)
@@ -79,7 +78,7 @@ public sealed class EnemyLeashTests
          obj.GetComponent<RoadOfTheOldKing.Combat.Damageable>().DebugReceiveHit(new RoadOfTheOldKing.Combat.CombatHit(victim,RoadOfTheOldKing.Combat.AttackKind.LightChop,1,Vector2.left,0,0));
          for(int i=0;i<40&&!brain.IsAware;i++) run(1);
          check(brain.IsAware,"a hit while returning re-engages");
-         // #77: a hit from past the leash draws it back, holds the chase for a while, then it gives up again.
+         // A hit from past the leash draws it back, holds the chase for a while, then it gives up again.
          brain.ResetOnRest(); put(home+Vector2.right*200); body.position=home+Vector2.right*(leash+3); run(1);
          check(brain.State==RoadOfTheOldKing.Enemies.PursuitState.Returning&&!brain.IsAware,"past its leash it walks home");
          obj.GetComponent<RoadOfTheOldKing.Combat.Damageable>().DebugReceiveHit(new RoadOfTheOldKing.Combat.CombatHit(victim,RoadOfTheOldKing.Combat.AttackKind.LightChop,1,Vector2.left,0,0));
@@ -124,7 +123,7 @@ public sealed class EnemyLeashTests
          check(!brain.IsAware&&brain.Suspicion==0,"disable clears suspicion");brain.enabled=true;
          run(10);brain.ResetOnRest();present.Invoke(indicator,new object[]{.02f});
          check(brain.Suspicion==0&&!brain.IsAware&&ui.Root.style.visibility.value==UnityEngine.UIElements.Visibility.Hidden,"rest clears suspicion and its indicator");
-         // PredatorBrain shares the same EnemyBody home/leash/sight rules (26 Oct). Time.time is frozen inside this call, so lost sight is staged.
+         // PredatorBrain shares the same EnemyBody home/leash/sight rules. Time.time is frozen inside this call, so lost sight is staged.
          var wolfObj=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Combat/Wolf.prefab"),home+Vector2.up*100,Quaternion.identity);created.Add(wolfObj);
          foreach(var fx in wolfObj.GetComponentsInChildren<RoadOfTheOldKing.Enemies.EnemyImpactFeedback>()) fx.enabled=false;
          var wolf=wolfObj.GetComponent<RoadOfTheOldKing.Enemies.PredatorBrain>();var wb=wolfObj.GetComponent<Rigidbody2D>();var wt=wolf.GetType();
@@ -143,7 +142,7 @@ public sealed class EnemyLeashTests
          check(!wolf.IsAware&&wolf.State==RoadOfTheOldKing.Enemies.PredatorState.Idle,"wolf gives up after its lose-sight time");
          wolf.ResetOnRest();put(wHome+Vector2.right*(wNotice-1));Physics2D.SyncTransforms();wrun(1);
          wput(wHome+Vector2.right*(wLeash+.5f));put(wb.position+Vector2.right*(wNotice+1));Physics2D.SyncTransforms();wrun(1);
-         check(wolf.IsAware,"past its leash the wolf keeps hunting a player inside its hunt reach (user, 15 Nov)");
+         check(wolf.IsAware,"past its leash the wolf keeps hunting a player inside its hunt reach");
          put(wb.position+Vector2.right*(wNotice*wReach+1));Physics2D.SyncTransforms();wrun(1);
          check(!wolf.IsAware&&wolf.State==RoadOfTheOldKing.Enemies.PredatorState.Return,"wolf gives up past its own leash once the player is beyond its hunt reach");
          wput(wHome+Vector2.right*(wLeash*.7f));put(wb.position+Vector2.right*5);Physics2D.SyncTransforms();wrun(1);
@@ -160,7 +159,7 @@ public sealed class EnemyLeashTests
          check(wolf.IsAware,"beside the player past its leash the wolf keeps fighting");
          wolf.ResetOnRest();wput(wHome+Vector2.right*(wLeash*wCap+.5f));put(wb.position+Vector2.right*1.5f);Physics2D.SyncTransforms();wt.GetMethod("Notice",flags).Invoke(wolf,null);wrun(1);
          check(!wolf.IsAware,"past its hunt cap the wolf gives up even beside the player");
-         // Runner (15 Nov): straight away from the notice edge, sprinting until the bar is empty, then walking, with the
+         // Runner: straight away from the notice edge, sprinting until the bar is empty, then walking, with the
          // wolf's real alert pause and acceleration. Outrunning a wolf should cost most of the bar; the hunt still ends.
          {
           var hero=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Player/Player.prefab");

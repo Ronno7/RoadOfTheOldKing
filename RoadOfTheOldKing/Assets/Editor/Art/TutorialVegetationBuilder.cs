@@ -20,7 +20,7 @@ namespace RoadOfTheOldKing.EditorTools
         public const string Root = "Assets/Art/Vegetation";
         public const string DensityPath = Root + "/TutorialDensity.png";
         public const string LayoutPath = Root + "/TutorialVegetation.asset";
-        // Both regions use the current shared leaves; the retired demo atlas is no longer generated.
+        // Both regions use the shared leaf atlas.
         public const string LeafAtlas = GreenLowlandsVegetationBuilder.LeafAtlas;
         public const string CurrentLeafAtlas = LeafAtlas;
         const string MeadowAtlas = "Assets/Art/Tiles/Shared/DetailDecoration/Meadow/MeadowDetails16.png";

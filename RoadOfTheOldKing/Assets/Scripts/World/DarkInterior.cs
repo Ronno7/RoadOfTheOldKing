@@ -5,7 +5,7 @@ using UnityEngine.Rendering.Universal;
 
 namespace RoadOfTheOldKing.World
 {
-    // Lantern-lit interior (reworked 22 Oct). Light is real URP 2D light: a warm, gently flickering lantern on the
+    // Lantern-lit interior. Light is real URP 2D light: a warm, gently flickering lantern on the
     // player whose shadows come from the drawn wall faces' ShadowCaster2Ds, and a daylight pool at the entrance. The scene's
     // global light stays near zero, and one cover quad drawn over the world (InteriorDarkness) turns black wherever
     // that light doesn't reach, so unlit content (world UI, effects) never shows through the dark.
@@ -187,8 +187,8 @@ namespace RoadOfTheOldKing.World
 
 #if UNITY_EDITOR
         // One ShadowCaster2D per drawn wall face: the strip's rectangle, cast-only, on the strip's own SpriteRenderer so
-        // URP leaves those pixels unshadowed. Explicit shapes: the Collider2D provider failed to build in this URP, and
-        // collider-box casters (no renderer) shadowed their own walls into voids.
+        // URP leaves those pixels unshadowed. Explicit shapes: the Collider2D provider fails to build in this URP, and
+        // collider-box casters (no renderer) shadow their own walls into voids.
         [ContextMenu("Rebuild wall shadows")]
         private void RebuildWallShadows()
         {

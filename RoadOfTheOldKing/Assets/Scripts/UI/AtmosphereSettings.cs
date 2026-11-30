@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.UI
 {
-    // Player choice of region atmosphere (user, 21 Oct): Restrained by default, Cinematic as an option.
+    // Player choice of region atmosphere: Restrained by default, Cinematic as an option.
     // Stored with the other settings outside the save slot, so it applies to every run.
     public static class AtmosphereSettings
     {

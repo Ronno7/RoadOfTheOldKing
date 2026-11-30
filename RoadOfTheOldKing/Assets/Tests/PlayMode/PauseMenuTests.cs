@@ -1,6 +1,5 @@
-// Ported 18 Nov from the Tools/Verification snippet PauseMenuChecks.cs.txt, logic unchanged: the test runner gives each
-// test an empty Play Mode scene with no GameSession, the setup these checks always needed. Run it from
-// Window > General > Test Runner > PlayMode. The body still reads like the snippet; tidy it when this area is next touched.
+// The test runner gives each test an empty Play Mode scene with no GameSession, the setup these checks need. Run it
+// from Window > General > Test Runner > PlayMode.
 #if UNITY_EDITOR
 using System;
 using System.Linq;
@@ -90,7 +89,7 @@ public sealed class PauseMenuTests
         CheckRun.Expect(Run());
     }
 
-    // 18 Nov (Codex): a place is remembered only once its name has been on screen. Behind the hidden HUD (F2 sets the
+    // A place is remembered only once its name has been on screen. Behind the hidden HUD (F2 sets the
     // panel to display: none) the banner may play, but it's reported shown on the first frame the HUD is visible.
     [UnityEngine.TestTools.UnityTest]
     public System.Collections.IEnumerator HiddenHudDoesntReportAPlaceSeen()
@@ -119,7 +118,7 @@ public sealed class PauseMenuTests
             for (int i = 0; i < 10 && shown.Count == 0; i++) yield return null;
             NUnit.Framework.Assert.AreEqual(new[] { "Test landmark" }, shown.ToArray(), "reported on its first visible frame");
 
-            // Codex, 18 Nov: F2 pressed on the banner's first visible frame. The hider acts in LateUpdate, after the HUD's
+            // F2 pressed on the banner's first visible frame. The hider acts in LateUpdate, after the HUD's
             // Update and before anything is drawn; a test coroutine resumes in the same gap, so hiding here is that order.
             var banner = (UnityEngine.UIElements.VisualElement)typeof(RoadOfTheOldKing.UI.GameHud).GetField("areaBanner", flags).GetValue(player.GetComponent<RoadOfTheOldKing.UI.GameHud>());
             for (float until = Time.unscaledTime + 8f; Time.unscaledTime < until && banner.style.display == UnityEngine.UIElements.DisplayStyle.Flex;) yield return null; // the first banner ends
@@ -144,7 +143,7 @@ public sealed class PauseMenuTests
         Debug.Log("PASS hidden HUD: the place was reported seen only once visible");
     }
 
-    // 18 Nov: the Screen flashes setting scales what actually renders. Enemy hit flashes (wolf and melee views) and the
+    // The Screen flashes setting scales what actually renders. Enemy hit flashes (wolf and melee views) and the
     // low-health bar's heartbeat, read back from the renderer and the HUD element at Off, half and full.
     [UnityEngine.TestTools.UnityTest]
     public System.Collections.IEnumerator ScreenFlashesSettingScalesWhatRenders()
@@ -215,7 +214,7 @@ public sealed class PauseMenuTests
 
     private static object Run()
     {
-        // Pause menu lifecycle (rewritten 21 Oct for MenuStack, owner-scoped control/pause leases and the current
+        // Pause menu lifecycle (MenuStack, owner-scoped control/pause leases and the
         // Resume/Controls/Settings/Main Menu/Quit list). Empty, unsaved Play Mode scene without a GameSession; run through FixtureRunner
         // (Runner.Skip 0). Synchronous: the closing-frame shield is completed by running the menu's own UnlockNextFrame
         // enumerator in place of the next frame. Commands are injected where executing them would save, load or quit.
@@ -309,12 +308,12 @@ public sealed class PauseMenuTests
              check(options.SelectedRow!=null&&options.SelectedRow.Label=="Master","Settings opens on Master");
              menu.Adjust(-1);menu.Adjust(-1);
              check(Mathf.Approximately(RoadOfTheOldKing.UI.SoundSettings.Volume,.8f)&&Mathf.Approximately(AudioListener.volume,.8f),"Left steps the volume down 10% at a time and sets the listener");
-             // Music and Ambience are hidden until the game has them (22 Nov); Effects follows Master.
+             // Music and Ambience are hidden until the game has them; Effects follows Master.
              RoadOfTheOldKing.UI.SoundSettings.SetChannelVolume(RoadOfTheOldKing.Audio.AudioChannel.Effects,1f);menu.Navigate(1);menu.Adjust(-1);
              float effectsDb;var mixer=Resources.Load<UnityEngine.Audio.AudioMixer>("Audio/Mixer");
              check(options.SelectedRow.Label=="Effects"&&Mathf.Approximately(RoadOfTheOldKing.UI.SoundSettings.ChannelVolume(RoadOfTheOldKing.Audio.AudioChannel.Effects),.9f)&&mixer!=null&&mixer.GetFloat("EffectsVolume",out effectsDb)&&Mathf.Abs(effectsDb-20f*Mathf.Log10(.9f))<.05f,"Effects steps down 10% and sets the mixer channel in dB");
              RoadOfTheOldKing.UI.SoundSettings.SetChannelVolume(RoadOfTheOldKing.Audio.AudioChannel.Effects,1f);
-             // V-Sync and the frame rate limit (23 Nov): a number that a held key runs through, Unlimited past its top,
+             // V-Sync and the frame rate limit: a number that a held key runs through, Unlimited past its top,
              // set aside (dimmed) while V-Sync is on; a choice ignores a held key's repeats.
              RoadOfTheOldKing.UI.FrameSettings.VSync=true;RoadOfTheOldKing.UI.FrameSettings.Limit=0;options.RefreshAll();
              var limitRow=options.Rows.First(r=>r.Label=="Frame rate limit");
@@ -328,7 +327,7 @@ public sealed class PauseMenuTests
              check(RoadOfTheOldKing.UI.FrameSettings.Limit==358&&Application.targetFrameRate==358,"Left steps down one frame a second and a held key runs on ("+RoadOfTheOldKing.UI.FrameSettings.Limit+")");
              menu.Navigate(1);menu.Navigate(1);menu.Adjust(-1);
              check(options.SelectedRow.Label=="Screen flashes"&&Mathf.Approximately(RoadOfTheOldKing.UI.FeedbackSettings.FlashScale,.9f)&&(bool)menu.GetType().GetField("inSettings",flags).GetValue(menu),"Down skips the group headings; left lowers flashes and stays on the page");
-             // Reduce motion (29 Nov): a choice that sets the flag the camera and leaves read, and calms the trees' shader.
+             // Reduce motion: a choice that sets the flag the camera and leaves read, and calms the trees' shader.
              menu.Navigate(1);menu.Navigate(1);menu.Adjust(1);
              check(options.SelectedRow.Label=="Reduce motion"&&RoadOfTheOldKing.UI.FeedbackSettings.ReduceMotion&&Mathf.Approximately(Shader.GetGlobalFloat("_TreeWindCalm"),1f),"Reduce motion turns on and calms the trees");
              menu.Adjust(-1);check(!RoadOfTheOldKing.UI.FeedbackSettings.ReduceMotion&&Mathf.Approximately(Shader.GetGlobalFloat("_TreeWindCalm"),0f),"and off again");
@@ -342,7 +341,7 @@ public sealed class PauseMenuTests
              RoadOfTheOldKing.UI.FeedbackSettings.SetReduceMotion(motionBefore);
              for(int i=0;i<frameKeys.Length;i++){if(framesBefore[i].HasValue)PlayerPrefs.SetInt(frameKeys[i],framesBefore[i].Value);else PlayerPrefs.DeleteKey(frameKeys[i]);}
              PlayerPrefs.Save();RoadOfTheOldKing.UI.FeedbackSettings.FlashScale=flashBefore;RoadOfTheOldKing.UI.FeedbackSettings.ShakeScale=shakeBefore;AudioListener.volume=listenerBefore;
-             // The live mixer too, not only the stored preference (18 Nov: a channel stayed at full for the rest of the session).
+             // The live mixer too, not only the stored preference, so no channel stays at full for the rest of the session.
              foreach(RoadOfTheOldKing.Audio.AudioChannel channel in Enum.GetValues(typeof(RoadOfTheOldKing.Audio.AudioChannel)))RoadOfTheOldKing.Audio.AudioChannels.SetVolume(channel,RoadOfTheOldKing.UI.SoundSettings.ChannelVolume(channel));
             }
             {var liveMixer=Resources.Load<UnityEngine.Audio.AudioMixer>("Audio/Mixer");float liveDb;check(liveMixer!=null&&liveMixer.GetFloat("EffectsVolume",out liveDb)&&Mathf.Abs(liveDb-20f*Mathf.Log10(Mathf.Max(.0001f,RoadOfTheOldKing.UI.SoundSettings.ChannelVolume(RoadOfTheOldKing.Audio.AudioChannel.Effects))))<.6f,"the live effects mix is back at the player's own setting");}
@@ -369,7 +368,7 @@ public sealed class PauseMenuTests
             check(shown(rowOf("Light attack").ElementAt(1))=="glyph-mouse-left"&&shown(rowOf("Light attack").ElementAt(2))=="glyph-rb","Light attack shows the left mouse button and RB");
             check(shown(rowOf("Free look").ElementAt(2))=="glyph-lb glyph-rs","Free look shows LB and the right stick");
             check(rows.Count==15&&rows.All(r=>shown(r.ElementAt(1))!=""&&shown(r.ElementAt(2))!=""),"All 15 rows show a key and a pad control");
-            // A PlayStation pad picked up while the page is open redraws its column (review, 23 Nov: it kept the old names).
+            // A PlayStation pad picked up while the page is open redraws its column with the pad's own names.
             bool wasPad=RoadOfTheOldKing.Input.ActiveInput.UsingGamepad,wasPlayStation=RoadOfTheOldKing.Input.ActiveInput.PlayStationPad;
             RoadOfTheOldKing.Input.ActiveInput.Set(true);RoadOfTheOldKing.Input.ActiveInput.SetPlayStation(true);
             rows=UnityEngine.UIElements.UQueryExtensions.Query(find(page,"controls"),(string)null,"controls-row").ToList().Where(r=>!r.ClassListContains("controls-heading")).ToList();

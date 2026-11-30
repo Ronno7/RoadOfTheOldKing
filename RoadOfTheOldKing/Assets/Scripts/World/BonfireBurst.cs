@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.World
 {
-    // The spark spray when a fire is lit (user, 18 Nov: "the bonfire just kinda spawns in, not very eventful"). One
+    // The spark spray when a fire is lit, so lighting it is an event rather than the fire just appearing. One
     // emitter that only fires on demand: pixel sparks leap up and out of the flame's base, arc and fall back, stepping
     // down the flame's own colours (BonfireEmber shader; orange for ordinary fires, gold for upgrade fires).
     internal sealed class BonfireBurst

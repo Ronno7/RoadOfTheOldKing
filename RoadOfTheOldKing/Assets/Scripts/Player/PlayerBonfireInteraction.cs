@@ -25,8 +25,8 @@ namespace RoadOfTheOldKing.Player
             ? Key + " - " + NearbyPickup.Prompt : Nearby != null
                 ? Nearby.IsDiscovered && Hunted ? "Enemies near" : Key + " - " + (Nearby.IsDiscovered ? "Rest at " + Nearby.DisplayName : "Light Bonfire") : "";
 
-        // No resting while an enemy is hunting you (user, 28 Nov: yes to "no resting while an enemy that can see you hunts
-        // you"): a living enemy aware of the hero and within HuntedReach of him refuses a rest ("Enemies near"), so one
+        // No resting while an enemy is hunting you: a living enemy aware of the hero and within HuntedReach of him
+        // refuses a rest ("Enemies near"), so one
         // provoked across the map doesn't. Awareness fades a couple of seconds after it loses sight, so breaking line of
         // sight is enough. Lighting a fire for the first time stays allowed.
         private const float HuntedReach = 12f;

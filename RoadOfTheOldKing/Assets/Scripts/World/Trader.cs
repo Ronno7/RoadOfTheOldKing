@@ -10,7 +10,7 @@ using UnityEngine;
 namespace RoadOfTheOldKing.World
 {
     // The trader owns reach and presentation; offers/RewardService remain the only stock/wallet.
-    // Talking (user, 17 Oct) opens a short conversation first: Trade hands over to the shop, the road question
+    // Talking opens a short conversation first: Trade hands over to the shop, the road question
     // answers with a little lore, Farewell ends it. He calls out as the player comes near and says goodbye after.
     public sealed class Trader : WorldPickup
     {

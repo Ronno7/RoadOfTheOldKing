@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.World
 {
-    // Gold embers over a lit upgrade fire (#90: "so that I can spot where to upgrade from a distance"). One bounded
+    // Gold embers over a lit upgrade fire, so the player can spot where to upgrade from a distance. One bounded
     // emitter, like BonfireSmoke: single-pixel sparks born in the upper flame drift up and waver, stepping down the gold
     // flame's ramp as they age (the BonfireEmber shader reads the age from the alpha), then wink out.
     internal sealed class BonfireEmbers

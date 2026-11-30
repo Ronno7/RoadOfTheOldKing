@@ -22,7 +22,7 @@ namespace RoadOfTheOldKing.EditorTools
         [Serializable] private sealed class Track
         {
             public string name, file, sha256;
-            // An approved revision can replace only the exact previously imported bytes.
+            // A revised track can replace only the exact previously imported bytes, listed here by hash.
             public string[] replacesFrameHashes;
         }
 

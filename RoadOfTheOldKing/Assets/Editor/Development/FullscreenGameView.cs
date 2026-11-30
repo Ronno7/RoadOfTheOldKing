@@ -6,8 +6,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.Editor
 {
-    // Borderless Game view covering the main monitor; the same shortcut closes it, and so does leaving Play Mode
-    // (user, 23 Nov: "when we quit the game it closes fullscreen").
+    // Borderless Game view covering the main monitor; the same shortcut closes it, and so does leaving Play Mode.
     [InitializeOnLoad]
     public static class FullscreenGameView
     {

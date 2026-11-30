@@ -2,8 +2,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.UI
 {
-    // V-Sync and a frame rate limit, as PC games lay them out (user, 22 Nov: "settings for unlocking or setting framerate
-    // like other games"; 23 Nov: no preset list, "just follow other games standard settings layout"). Kept in
+    // V-Sync and a frame rate limit, as PC games lay them out, rather than a list of presets. Kept in
     // PlayerPrefs apart from the save slot. V-Sync on (the default) paces frames to the display and the limit waits;
     // off, the limit caps the frame rate, or nothing does when it's Unlimited.
     public static class FrameSettings

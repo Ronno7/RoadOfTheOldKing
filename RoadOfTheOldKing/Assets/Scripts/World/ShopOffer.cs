@@ -54,7 +54,7 @@ namespace RoadOfTheOldKing.World
         protected override void OnEnable() { if (merchant == null) base.OnEnable(); }
         public void RestoreProgress(ProgressState state)
         {
-            // A merchant presents its offers in conversation and the shop; the old placeholder stand stays hidden.
+            // A merchant presents its offers in conversation and the shop; the offer's own stand stays hidden.
             if (merchant != null) return;
             bool sold = IsSold(state);
             if (stockVisual != null) stockVisual.SetActive(!sold);

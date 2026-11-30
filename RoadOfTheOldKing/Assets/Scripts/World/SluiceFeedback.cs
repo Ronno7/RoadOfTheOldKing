@@ -18,13 +18,13 @@ namespace RoadOfTheOldKing.World
             [Tooltip("Its latch sound's pitch, so parts struck a moment apart still sound like two.")]
             public float pitch = 1f;
             [System.NonSerialized] public AudioSource speaker;
-            [Tooltip("A Recall target: it twinkles now and then while its stage still needs it (user, 15 Nov). Cranks twinkle " +
+            [Tooltip("A Recall target: it twinkles now and then while its stage still needs it. Cranks twinkle " +
                 "on their own while they can be turned.")]
             public bool hint;
             [Tooltip("A crank's hub, in pixels from its sprite's pivot: its lock pin and glint sit on it.")]
             public Vector2 axle;
             [Tooltip("A crank's turn, frame by frame about its hub, with the resting sprite first. Pixel frames, not a " +
-                "rotated sprite, which sheared under its stretched parent (user, 22-23 Nov: \"weirdly skewed\").")]
+                "rotated sprite, which would shear under its stretched parent.")]
             public Sprite[] turnFrames = System.Array.Empty<Sprite>();
             [System.NonSerialized] public SpriteRenderer pin, shadow;
             [System.NonSerialized] public Vector3 pinRest;
@@ -303,7 +303,7 @@ namespace RoadOfTheOldKing.World
         private bool HintWanted(Fitting f)
         {
             if (owner == null || owner.IsGuarded) return false;
-            // A crank glints while its stage lets it turn: the puzzle's next step after its targets (user, 22 Nov).
+            // A crank glints while its stage lets it turn: the puzzle's next step after its targets.
             if (f.crank) return f.crankFitting != null && f.crankFitting.ReadyToTurn && !f.wasLatched && f.pinAge >= PinPop;
             if (f.target == null) return false;
             switch (f.target.Part)
@@ -344,8 +344,8 @@ namespace RoadOfTheOldKing.World
         }
 
         // A stage that frees a crank knocks its lock pin out, a moment after the targets' own click, with its own heavier
-        // sound and sparks; only then does the crank glint (user, 23 Nov: the click "plays at the same moment as the other
-        // click and it still isnt clear that the crank has unlocked"). A rest that pins it again puts the pin back.
+        // sound and sparks; only then does the crank glint, so the unlock is heard and seen apart from the targets' click.
+        // A rest that pins it again puts the pin back.
         private void Unlatch(Fitting f, float seconds)
         {
             if (!f.crank || f.crankFitting == null) return;

@@ -8,8 +8,7 @@ using UnityEngine.Tilemaps;
 namespace RoadOfTheOldKing.EditorTools
 {
     // Prop art the vegetation field sorts under. The field draws on the Ground layer, so a plant rooted just in front of a
-    // rock, fence or bush, whose leaves reach up into that art, is drawn behind it (user, 15 Nov: "grass that is positioned
-    // below the rock is getting rendered behind it"). Both bakes leave that strip bare.
+    // rock, fence or bush, whose leaves reach up into that art, is drawn behind it. Both bakes leave that strip bare.
     // Counted: World-layer art, and Player-layer art that stands on the ground (an object's base row, Name_col_0, or a
     // sprite with WorldPropDepth). Overhead canopies and roofs are left out: grass under them is meant to be covered.
     internal sealed class VegetationPropOcclusion

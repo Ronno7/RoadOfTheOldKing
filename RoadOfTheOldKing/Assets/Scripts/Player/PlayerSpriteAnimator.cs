@@ -44,7 +44,7 @@ namespace RoadOfTheOldKing.Player
 
         // Pixels the shown figure stands above (+) or below (-) its standing view, so carried items
         // bob with the step. Zero when either height was not measured. The back views' walk frames rise
-        // on their passing frames like the front ones (22 Nov, #91), so every direction uses the art.
+        // on their passing frames like the front ones, so every direction uses the art.
         public int Lift => currentClip != null && animations != null
             ? currentClip.LiftFrom(animations.rotations, Octant, Frame) : 0;
 

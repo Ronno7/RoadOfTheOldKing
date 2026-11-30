@@ -3,9 +3,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.Weapons
 {
-    // The aimed throw's guide (user, 23 Nov: "look into more thoughful design of the throw aim since its just a white line
-    // atm"; chose chalk dashes after trying three in the playground: "go with A, have it pulse out forward at the same speed
-    // that the axe flies"). Chalk dashes in the enemy warnings' chalk, drawn pixel by pixel on the art grid so diagonals
+    // The aimed throw's guide. Chalk dashes in the enemy warnings' chalk, drawn pixel by pixel on the art grid so diagonals
     // step like drawn pixel art; a brighter pulse runs out along them at the axe's own flight speed; a chalk X where the
     // throw will meet something, or a tick across the line at full range. Starts past the axe held out in front.
     public sealed class ThrowAimGuide : MonoBehaviour
@@ -67,10 +65,8 @@ namespace RoadOfTheOldKing.Weapons
                     if (head >= 0 && behind >= 0 && behind < PulseLength)
                     {
                         // The pulse is the chalk line itself lighting up as it passes, 1 px like the rest; at its front the
-                        // dashes stretch a pixel into their gaps so it reads as it travels (user, 24 Nov: "make the pulse
-                        // slightly increased in scale so you can see it travel along the line easier", then "looks like a blob
-                        // of white instead of the chalk lines themselves", "the pulse should travel along the chalk line, not
-                        // be a seperate blob").
+                        // dashes stretch a pixel into their gaps so it reads as it travels, without becoming a separate
+                        // blob of white.
                         bool front = behind < PulseFront;
                         if (front ? i % 6 == 4 : i % 6 >= 3) continue;
                         Put(cells[i] + Vector2Int.down, Shade, Order);

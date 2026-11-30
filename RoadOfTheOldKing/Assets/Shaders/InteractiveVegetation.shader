@@ -12,7 +12,7 @@ Shader "RoadOfTheOldKing/InteractiveVegetation"
         Cull Off ZWrite Off Blend SrcAlpha OneMinusSrcAlpha
         Pass
         {
-            // Lit by URP 2D lights like the tiles beneath it (22 Oct).
+            // Lit by URP 2D lights like the tiles beneath it.
             Tags { "LightMode"="Universal2D" }
             HLSLPROGRAM
             #pragma vertex Vert

@@ -72,7 +72,7 @@ namespace RoadOfTheOldKing.Enemies
         public void MarkSeen() => lastSeen = Time.time;
         public bool LostSight(float loseSightTime) => Time.time - lastSeen > loseSightTime;
 
-        // Only the enemy's own distance from home counts, so the player stepping away doesn't shake it off (playtest, 22 Oct).
+        // Only the enemy's own distance from home counts, so the player stepping away doesn't shake it off.
         public float DistanceFromHome => Vector2.Distance(Rigidbody.position, Home);
         public bool OutsideLeash(float leashRadius) => DistanceFromHome > leashRadius;
         public bool CanReengage(float leashRadius) => DistanceFromHome <= leashRadius * ReengageFraction;

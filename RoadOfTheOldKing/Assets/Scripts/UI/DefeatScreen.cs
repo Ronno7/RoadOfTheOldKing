@@ -10,7 +10,7 @@ namespace RoadOfTheOldKing.UI
     // Defeat screen (UI Toolkit). Appears shortly after death so the fall reads first
     // and returns to the last bonfire (or the start) through GameSession.
     // R or the button confirms; duplicate reloads are blocked. Key labels belong only in spatial UI, never on
-    // buttons (user rule, 4 Oct), so the button does not show [R].
+    // buttons, so the button does not show [R].
     [DisallowMultipleComponent, RequireComponent(typeof(PlayerHealth))]
     public sealed class DefeatScreen : MonoBehaviour, IModalMenu
     {

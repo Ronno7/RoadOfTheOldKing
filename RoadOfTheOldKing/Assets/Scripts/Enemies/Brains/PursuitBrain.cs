@@ -109,8 +109,8 @@ namespace RoadOfTheOldKing.Enemies
         public bool IsLaneLocked => action != null && action.IsLocked;
         public Vector2 AttackOrigin => action != null && State == PursuitState.Striking ? action.Origin : (Vector2)transform.position;
         // Where an open-ground charge really ends. The action sets its speed every physics step and the body's damping
-        // takes its share of each step (the approved motion keeps that), so speed × time drew the warning about a tile
-        // past the stop (18 Nov).
+        // takes its share of each step (the motion is kept as tuned), so speed × time would draw the warning about a
+        // tile past the stop.
         public float ChargeDistance => Shown.chargeSpeed * Shown.active / (1f + Time.fixedDeltaTime * (body != null ? body.linearDamping : 0f));
         public Vector2 AttackDirection => FacingDirection;
         public bool IsWindingUp => State == PursuitState.Windup;
@@ -231,7 +231,7 @@ namespace RoadOfTheOldKing.Enemies
             {
                 IsAware = false;
                 EndSequence();
-                // A dormant guardian stays seated: waking it here raised its arena walls over the death screen.
+                // A dormant guardian stays seated: waking it here would raise its arena walls over the death screen.
                 if (!IsDormant) SetState(PursuitState.Idle);
                 return;
             }
@@ -478,7 +478,7 @@ namespace RoadOfTheOldKing.Enemies
         }
 
         // moveSpeed is what it actually covers: the body's damping takes 1/(1 + step × damping) of each physics step's
-        // velocity, which held a 4.8 scavenger to about 4.1 (found 15 Nov; user: "make them move at their stated speeds").
+        // velocity, which would hold a 4.8 scavenger to about 4.1, so Walk adds that share back.
         private float step = .02f;
         private float Walk => moveSpeed * (1f + step * body.linearDamping);
 
@@ -522,9 +522,9 @@ namespace RoadOfTheOldKing.Enemies
         private void SlideCorpse(float dt) => actor.SlideCorpse(dt);
 
         // A recorded defeat is restored while the scene loads, with the other saved world state, so the fallen body's
-        // collider is already off when Continue checks the resume spot (a spot at the Watcher's seat was rejected
-        // while this waited for the first physics tick after the fade, 18 Nov). The defeat itself is saved by the
-        // EncounterUnlock; there is nothing to capture here.
+        // collider is already off when Continue checks the resume spot (waiting for the first physics tick after the
+        // fade would reject a spot at the Watcher's seat). The defeat itself is saved by the EncounterUnlock; there is
+        // nothing to capture here.
         public void CaptureProgress(ProgressState state) { }
 
         public void RestoreProgress(ProgressState state)

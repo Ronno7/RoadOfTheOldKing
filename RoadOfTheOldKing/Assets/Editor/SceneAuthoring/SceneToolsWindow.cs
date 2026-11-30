@@ -9,7 +9,7 @@ namespace RoadOfTheOldKing.EditorTools
     {
         string result = "Run the updates needed after editing. Inspect the result, then save normally.";
         Vector2 scroll;
-        // Lowlands only: limit the vegetation bake to the edited area so accepted fields elsewhere stay as baked.
+        // Lowlands only: limit the vegetation bake to the edited area so fields elsewhere stay as baked.
         bool vegetationRegionOnly = true;
         RectInt vegetationRegion = new RectInt(0, 0, 10, 10);
 

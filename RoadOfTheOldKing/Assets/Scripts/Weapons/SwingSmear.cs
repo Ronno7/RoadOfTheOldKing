@@ -3,8 +3,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.Weapons
 {
-    // The swing's own trail, in place of drawn reach lines (user, 28 Nov, #104: "we'll have the axe swinging, but we need to
-    // make it look as good as possible while accurately conveying where the swing will land"). A smear in the axe's own
+    // The swing's own trail, which shows where the swing lands without drawn reach lines. A smear in the axe's own
     // bronze follows the blade along the arc it sweeps, at the reach where hits land: solid at the head, breaking up in an
     // ordered dither toward the tail, and dissolving the same way as it fades, so it never turns to see-through colour.
     // The finisher leaves a streak down its lane and the cleave a band chasing the axe round. At contact the blade's edge
@@ -21,8 +20,8 @@ namespace RoadOfTheOldKing.Weapons
         private const int Order = 597;          // under the throw guide (598) and the aim chevron (600) on the Player layer
         private const float CleaveTrail = 200f; // degrees of band behind the cleaving axe
         private const float Twinkle = .6f;      // seconds between a full charge's twinkles
-        // The axe sprite's own highlights, brightest at the reach edge, a touch see-through (user, 28 Nov: "maybe turn down
-        // opacity slightly"); the glint is the throw guide's bright cream.
+        // The axe sprite's own highlights, brightest at the reach edge, a touch see-through; the glint is the throw
+        // guide's bright cream.
         private static readonly Color32 Rim = new Color32(0xED, 0xC2, 0x77, 230), Body = new Color32(0xE0, 0xC1, 0x82, 230),
             Deep = new Color32(0xD5, 0xAC, 0x4E, 230), Tail = new Color32(0xA7, 0x79, 0x26, 230),
             Glint = new Color32(248, 238, 212, 255);

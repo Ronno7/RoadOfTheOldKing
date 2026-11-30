@@ -5,8 +5,8 @@ using UnityEngine;
 namespace RoadOfTheOldKing.World
 {
     // Contents use the existing reward ID as the single source of truth for opening; the grant and its save
-    // record go through RewardService.TryGrant and RewardKeys like every world reward (17 Oct refactor).
-    // The reward field was the ChestReward enum; RewardKind keeps the same values.
+    // record go through RewardService.TryGrant and RewardKeys like every world reward.
+    // RewardKind keeps the values of the older ChestReward enum, so chests serialized with it read unchanged.
     // Fixed contents are saved together with exhaustion; no separate open flag.
     [DisallowMultipleComponent]
     public sealed class RewardChest : WorldPickup, IProgressParticipant

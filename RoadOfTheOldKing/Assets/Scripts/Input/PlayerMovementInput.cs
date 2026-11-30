@@ -6,11 +6,11 @@ namespace RoadOfTheOldKing.Input
     [DisallowMultipleComponent]
     public sealed class PlayerMovementInput : MonoBehaviour, IMovementInput
     {
-        // Super Mario 64 style (user, 18 Nov): walking speed follows the stick's tilt on a curve, fine near the
+        // Super Mario 64 style: walking speed follows the stick's tilt on a curve, fine near the
         // centre, full speed at the rim. The walk cycle already advances with distance, so slower steps don't slide.
         [Tooltip("Controller: share of walking speed at the smallest tilt past the deadzone. Full tilt is full speed.")]
         [SerializeField, Range(0f, 1f)] private float slowestTilt = .2f;
-        // Dark Souls on the controller's B (user, 18 Nov): a tap dodges as it's let go, a hold sprints and never dodges.
+        // Dark Souls on the controller's B: a tap dodges as it's let go, a hold sprints and never dodges.
         [Tooltip("Controller: B let go sooner than this (real seconds) dodges; held longer, it sprints instead.")]
         [SerializeField, Min(0.05f)] private float dodgeTapTime = .25f;
         private InputActionMap actions;

@@ -36,8 +36,8 @@ namespace RoadOfTheOldKing.UI
         private AxeUpgrade pending;
         private Page page;
         private string region;
-        // Row order on the main page; Back from travel returns to the Travel row. Only an upgrade fire lists Upgrades
-        // (user, 18 Nov: "upgrade is taken out of the menu screen of the regular bonfires to avoid player confusion").
+        // Row order on the main page; Back from travel returns to the Travel row. Only an upgrade fire lists Upgrades,
+        // so ordinary bonfires don't offer something they can't do.
         private const int UpgradesRow = 0;
         private int TravelRow => fire != null && fire.AllowsUpgrades ? 1 : 0;
         // The upgrade fire's Upgrades row pulses between sun gold and pale flame gold.
@@ -85,8 +85,7 @@ namespace RoadOfTheOldKing.UI
             var panel = overlay.Q("bonfire-panel");
             foreach (var skin in panel.GetClasses().Where(c => c.StartsWith("skin-")).ToList()) panel.RemoveFromClassList(skin);
             panel.AddToClassList("skin-" + fire.MenuSkin);
-            // An upgrade fire's own frame and crest, bronze and gold (user, 18 Nov: "a unique border for the upgrade
-            // bonfire UI").
+            // An upgrade fire's own frame and crest, bronze and gold, so it reads apart from an ordinary fire.
             panel.EnableInClassList("upgrade-fire", fire.AllowsUpgrades);
             overlay.style.display = DisplayStyle.Flex;
             ControlGlyphs.Bind(overlay.Q<Label>("hint"), "");
@@ -166,7 +165,7 @@ namespace RoadOfTheOldKing.UI
             if (session == null || fire == null) { interaction.Close(); return; }
             page = next;
             // Shards against the next tier's cost, red while short; the choices stay browsable but locked
-            // until the shards are there and the fire allows purchases (user, 17 Oct: make that apparent).
+            // until the shards are there and the fire allows purchases, so what's missing is apparent.
             var nextTier = session.Rewards.Upgrades.NextTier;
             int have = session.Progress.sunShards;
             bool lacking = nextTier != null && have < nextTier.shardCost;
@@ -187,12 +186,12 @@ namespace RoadOfTheOldKing.UI
                     heading.text = fire.DisplayName.ToUpperInvariant();
                     // Sitting down already rested (PlayerBonfireInteraction.Open), as at a Souls bonfire,
                     // so the menu offers only what resting unlocks. Saving shows as the HUD's corner flame, not
-                    // words (user, 19 Nov); the line speaks only when a save failed.
+                    // words; the line speaks only when a save failed.
                     status.text = session.SaveFailed ? session.Status : "";
                     if (fire.AllowsUpgrades)
                         items.Add(new PauseMenuAction("Upgrades", locked || nextTier == null ? requirement : "",
                             () => Show(Page.Upgrades), locked: locked)
-                        // Gold at an upgrade fire; it pulses only when an upgrade can be bought (user, 19 Nov).
+                        // Gold at an upgrade fire; it pulses only when an upgrade can be bought.
                         { StyleClass = locked || nextTier == null ? "upgrade-row" : "upgrade-row available" });
                     bool travel = Destinations(session).Count > 0;
                     items.Add(new PauseMenuAction("Travel", travel ? "" : "Light another fire first.",

@@ -12,19 +12,19 @@ namespace RoadOfTheOldKing.World
         [SerializeField] private Sprite[] litFrames;
         [SerializeField, Min(0.1f)] private float framesPerSecond = 6f;
         [SerializeField] private Material smokeMaterial;
-        [Tooltip("Gold embers over a lit upgrade fire (#90); ordinary fires have none.")]
+        [Tooltip("Gold embers over a lit upgrade fire; ordinary fires have none.")]
         [SerializeField] private Material emberMaterial;
         [Tooltip("Optional warm 2D light that burns with the flame; author it disabled at its full intensity.")]
         [SerializeField] private Light2D glow;
         [Tooltip("Share of the glow lost on the dimmest flame frame. Steps with the frames, so the light flickers in time with the art.")]
         [SerializeField, Range(0f, 0.5f)] private float glowFlicker = 0.15f;
         [Header("Upgrade fire")]
-        [Tooltip("A fire that offers upgrades burns gold (user, 17 Nov): these frames, the same count and timing as the lit frames.")]
+        [Tooltip("A fire that offers upgrades burns gold: these frames, the same count and timing as the lit frames.")]
         [SerializeField] private Sprite[] upgradeFrames;
         [SerializeField] private Color upgradeGlowColor = new Color(1f, .84f, .48f);
-        [Tooltip("The gold flame and its light are a little larger (user, 17 Nov: \"slightly larger\"); the flame grows up from its base.")]
+        [Tooltip("The gold flame and its light are a little larger; the flame grows up from its base.")]
         [SerializeField, Min(1f)] private float upgradeFlameScale = 1.25f;
-        [Tooltip("Art pixels the gold flame sits higher, clear of the brazier's rim (user, 17 Nov: \"needs to move up a couple pixels\").")]
+        [Tooltip("Art pixels the gold flame sits higher, clear of the brazier's rim.")]
         [SerializeField, Min(0)] private int upgradeFlameLift = 2;
         [Tooltip("The fire's base, and the bronze brazier ring an upgrade fire shows instead (empty: the usual base).")]
         [SerializeField] private SpriteRenderer baseRenderer;
@@ -34,11 +34,11 @@ namespace RoadOfTheOldKing.World
         [Header("Lighting")]
         [Tooltip("Seconds the ignition takes: the flame springs up from small, overshoots and settles; the light flares and eases back.")]
         [SerializeField, Min(.1f)] private float igniteSeconds = .45f;
-        [Tooltip("Sparks, flame overshoot and light flare when an ordinary fire is lit (user, 18 Nov: lighting should feel responsive).")]
+        [Tooltip("Sparks, flame overshoot and light flare when an ordinary fire is lit, so lighting feels responsive.")]
         [SerializeField, Min(0)] private int sparks = 12;
         [SerializeField, Min(1f)] private float flameOvershoot = 1.15f;
         [SerializeField, Min(1f)] private float glowFlare = 1.8f;
-        [Tooltip("An upgrade fire's burst is brighter and larger (user: not too dramatic, but a strong moment).")]
+        [Tooltip("An upgrade fire's burst is brighter and larger: a strong moment, but not a dramatic one.")]
         [SerializeField, Min(0)] private int upgradeSparks = 22;
         [SerializeField, Min(1f)] private float upgradeFlameOvershoot = 1.3f;
         [SerializeField, Min(1f)] private float upgradeGlowFlare = 2.6f;
@@ -111,8 +111,7 @@ namespace RoadOfTheOldKing.World
             }
             // Sparks leap from the flame's base.
             burst?.SetBase(flame.transform.localPosition.y - pivotUnits * restFlameScale.y);
-            // Smoke keeps the same gap above a larger flame's canvas top; it sat on the gold flame's tips (user, 18 Nov:
-            // "the smoke particles on the fire are a little low").
+            // Smoke keeps the same gap above a larger flame's canvas top, so it never sits on the gold flame's tips.
             float canvas = frames != null && frames.Length > 0 && frames[0] != null ? frames[0].rect.height / frames[0].pixelsPerUnit : 0f;
             smoke?.SetHeight(SmokeHeight + canvas * usualFlameScale.y * (factor - 1f) + lift);
             smoke?.SetBright(Golden);

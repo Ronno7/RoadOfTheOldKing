@@ -2,12 +2,11 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.World
 {
-    // One depth for everything that stands in the world (user, 23 Nov: "go with codex's cleaner long term approach";
-    // DeveloperNotes/DesignRoom/2026-11-23-depth-sorting.md): the Standing sorting layer, ordered by where each thing
+    // One depth for everything that stands in the world: the Standing sorting layer, ordered by where each thing
     // meets the ground. Rows are one art pixel deep, farther north drawn first, and each row has 8 slots (16 rows a unit
     // times 8 slots keeps every scene, all within 130 units of the origin, inside Unity's 16-bit order range). Static art
     // takes a slot from its x and a fixed z (TieDepth), so two things on one row always draw in the same order (a tie left
-    // to the renderer flipped as the hero walked). Moving bodies (the hero, enemies) take the middle slot, and their
+    // to the renderer can flip as the hero walks). Moving bodies (the hero, enemies) take the middle slot, and their
     // attachments (carried axe, grip fold, dust, spear) sit a slot or two either side, inside their own row.
     public static class Depth
     {

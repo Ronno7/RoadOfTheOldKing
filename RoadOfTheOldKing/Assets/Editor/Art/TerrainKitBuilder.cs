@@ -159,7 +159,7 @@ namespace RoadOfTheOldKing.EditorTools
             var sprites = ImportSprites(Root + "/BankJoins16.png", entries);
             foreach (var entry in entries)
             {
-                // Joined crests supersede the old independently painted face rows.
+                // Joined crests draw these edges; skip the independently painted face rows.
                 if (entry.name.StartsWith("ShoreFace_", StringComparison.Ordinal)) continue;
                 var tile = GetOrCreate<Tile>(Root + "/Tiles/" + entry.name + ".asset");
                 tile.sprite = sprites[entry.name];

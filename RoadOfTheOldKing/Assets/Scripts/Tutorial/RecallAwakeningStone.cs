@@ -42,15 +42,14 @@ namespace RoadOfTheOldKing.Tutorial
         [SerializeField] private Collider2D hitBody;
         [Header("Teaching cue")]
         [Tooltip("Progress milestones before the stone glints and the guide points at it (the first wolf's defeat; recovery " +
-            "is empty since the flask moved to the road's rats, 22 Nov). A throw that hits the stone awakens it at any time " +
-            "(user, 22 Nov: \"not waiting on anything\").")]
+            "is empty, as the flask is taught at the road's rats). A throw that hits the stone awakens it at any time.")]
         [SerializeField] private string requiredMilestone;
         [SerializeField, TextArea] private string awakenedNotice = "Recall awakened {recall}";
         [SerializeField] private string recoveryMilestone;
         [Header("Drawing the axe in")]
         [Tooltip("World area the hero can't walk into (the hedge corridor). Before awakening, a throw heading toward the " +
-            "stone inside it bends onto the stone and flies on until it strikes, so it never sticks out of reach " +
-            "(user, 22 Nov). Zero size: off.")]
+            "stone inside it bends onto the stone and flies on until it strikes, so it never sticks out of reach. " +
+            "Zero size: off.")]
         [FormerlySerializedAs("missReturnArea")]
         [SerializeField] private Rect pullArea;
         private PlayerControlLocks locks;
@@ -71,7 +70,7 @@ namespace RoadOfTheOldKing.Tutorial
         private void Awake()
         {
             // The player walks behind the carving: excused before the scene's load restore, so Continue accepts a spot
-            // there (installed in Start, it came after the resume check, which sent the player to their fire; 18 Nov).
+            // there (in Start it would follow the resume check, which would send the player to their fire).
             if (hitBody != null)
             {
                 var player = FindFirstObjectByType<PlayerHealth>();
@@ -95,7 +94,7 @@ namespace RoadOfTheOldKing.Tutorial
             var player = hit.Source.GetComponent<PlayerCombatController>();
             if (player == null || player.CanRecall || player.Weapon == null)
                 return false;
-            // Any hit awakens it; IsReady only times the glint and the guide's cue (user, 22 Nov).
+            // Any hit awakens it; IsReady only times the glint and the guide's cue.
             sequence = StartCoroutine(Awaken(player));
             return true;
         }
@@ -156,7 +155,7 @@ namespace RoadOfTheOldKing.Tutorial
                 float t = (glimmerPhase - spark * .38f) / .62f;
                 mark.enabled = t > 0f && t < 1f;
                 if (!mark.enabled) continue;
-                // Native centers of the approved wheel's upper-left/lower-right glyph marks,
+                // Native centers of the wheel's upper-left/lower-right glyph marks,
                 // relative to Top's bottom pivot. The actual stone and hit body never move.
                 mark.transform.localPosition = spark == 0 ? new Vector3(-3.5f / 16, 14.5f / 16) : new Vector3(2.5f / 16, 8.5f / 16);
                 int length = t > .25f && t < .75f ? (spark == 0 ? 5 : 3) : 1;

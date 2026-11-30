@@ -1,6 +1,6 @@
 Shader "RoadOfTheOldKing/InteriorDarkness"
 {
-    // Dark-interior cover (22 Oct rework): drawn over the whole interior after the world, it reads the URP 2D light at
+    // Dark-interior cover: drawn over the whole interior after the world, it reads the URP 2D light at
     // each pixel and turns opaque black only where no light reaches. The lantern and daylight are real Light2Ds with
     // wall shadows, so this matches their soft falloff and shadow edges exactly, and still hides unlit content
     // (world UI, effects) in the dark, which lighting alone would not.

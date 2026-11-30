@@ -132,8 +132,7 @@ def build_kit():
                 gem.putpixel((x, y), C["ink"] if d == 2 else C["gold"])
     kit["DividerGem"] = gem
     kit["HearthCrest"] = hearth_crest()
-    # Upgrade fires (user, 18 Nov: "a unique border for the upgrade bonfire UI and make the upgrade button glow gold
-    # or bronze"): the same frame size and slicing in bronze and gold, and a gold-edged selection bar.
+    # Upgrade fires have their own border: the same frame size and slicing in bronze and gold, and a gold-edged selection bar.
     kit["ForgePanel"] = forge_panel()                                                          # slice 12
     kit["ForgeCrest"] = forge_crest()
     kit["SelectedGold"] = frame(8, 8, 1, [C["gold"], C["inset"]])                              # slice 2

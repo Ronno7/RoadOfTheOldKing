@@ -199,7 +199,7 @@ namespace RoadOfTheOldKing.EditorTools
             var scene = SceneManager.GetActiveScene();
             var maps = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Tilemap>(true)).ToArray();
             var existing = maps.FirstOrDefault(m => m.name == PlanName && m.CompareTag("EditorOnly"));
-            if (existing != null) return existing; // Never reseed over the user's plan.
+            if (existing != null) return existing; // Never reseed over an authored plan.
             var source = maps.Where(m => m.name == LowlandsElevationAuthoring.ElevationName)
                 .OrderByDescending(m => m.GetUsedTilesCount()).FirstOrDefault();
             var grid = source != null ? source.layoutGrid : scene.GetRootGameObjects().Select(g => g.GetComponent<Grid>()).FirstOrDefault(g => g != null);

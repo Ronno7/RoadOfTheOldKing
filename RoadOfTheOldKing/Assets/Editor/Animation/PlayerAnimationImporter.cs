@@ -54,7 +54,7 @@ namespace RoadOfTheOldKing.EditorTools
             }
         };
 
-        // The user's PixelLab trader (16cfe365): standing views plus breathing-idle and walking-9, declared ready 17 Oct.
+        // The PixelLab trader (16cfe365): standing views plus breathing-idle and walking-9.
         public static readonly DirectionalAnimationImporter.Target Trader = new DirectionalAnimationImporter.Target
         {
             Name = "TravelingTrader", ArtRoot = "Assets/Art/Sprites/World/TravelingTrader",

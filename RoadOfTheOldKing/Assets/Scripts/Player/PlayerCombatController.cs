@@ -101,7 +101,7 @@ namespace RoadOfTheOldKing.Player
                 if (Weapon.IsAway)
                 {
                     throwIntent = ThrowIntent.Recall;
-                    // Drinking is a commitment: no Recall starts mid-swig (18 Nov). A dodge still allows one.
+                    // Drinking is a commitment: no Recall starts mid-swig. A dodge still allows one.
                     if (CanRecall && (flask == null || !flask.IsDrinking)) Weapon.TryPlayerRecall();
                 }
                 else if (CanStartAttack && Weapon.TryBeginThrow(AimDirection))
@@ -143,8 +143,8 @@ namespace RoadOfTheOldKing.Player
             }
             if (actionInputBlocked)
             {
-                // Only a dodge keeps a click: pressed in its last moments, it lands as the dodge ends (user, 18 Nov:
-                // "it should carry through for seamless combat"). Anything else that blocks attacks drops it.
+                // Only a dodge keeps a click: pressed in its last moments, it lands as the dodge ends, so dodge and
+                // attack flow together. Anything else that blocks attacks drops it.
                 bool onlyDodging = dash != null && dash.IsDashing && CanContinueAction && (flask == null || !flask.IsDrinking) &&
                     !Weapon.IsThrowing && !throwInput;
                 if (!onlyDodging) queuedLightUntil = -1f;
@@ -164,7 +164,7 @@ namespace RoadOfTheOldKing.Player
                 throwing ? throwAssistAngle : meleeAssistAngle);
 
         // While a throw is aimed the weapon (its guide line and the hero's facing) shows the direction the release will
-        // commit, so the line never promises a clear throw that assist then bends into an enemy (review, 23 Nov).
+        // commit, so the line never promises a clear throw that assist then bends into an enemy.
         private Vector2 ShownAim => throwIntent == ThrowIntent.Throw ? Assisted(true) : AimDirection;
 
         private void UpdateAim(CombatInputFrame frame)

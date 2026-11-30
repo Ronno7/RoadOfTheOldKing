@@ -4,13 +4,12 @@ using UnityEngine.Tilemaps;
 namespace RoadOfTheOldKing.World
 {
     // A prop's place in depth (Depth): on the Standing layer at its ground line, so it draws in front of everything
-    // standing farther north and behind everything farther south, the hero included, wherever he is (user, 23 Nov: "go
-    // with codex's cleaner long term approach"; the hero-relative orders before it left every tie to the renderer). The
+    // standing farther north and behind everything farther south, the hero included, wherever he is. The
     // ground line is its pivot or groundAnchor; the slot comes from its x. Set once, and again only if the prop moves.
     // A tilemap of standing tiles (the Tutorial's low stone walls) is drawn tile by tile in play, each tile on its own row:
     // a low wall, seen from above, is one tile deep everywhere. The map keeps its tiles for painting, collision and the
     // shadow bake. A groundAnchor instead fixes one line for a whole map: a prefab's overhead half (the stone bridge's
-    // near rail). Bushes and trees are prefabs, each placed by its own pivot (29 Nov: the painted ones were rebuilt).
+    // near rail). Bushes and trees are prefabs, each placed by its own pivot.
     [DisallowMultipleComponent, DefaultExecutionOrder(900)]
     public sealed class WorldPropDepth : MonoBehaviour
     {

@@ -13,9 +13,8 @@ using UnityEngine.UIElements;
 
 namespace RoadOfTheOldKing.UI
 {
-    // F3 overlay: performance, player, world and save state. Installs itself in every build (user, 23 Nov: "provide
-    // the F2 and F3 functions for all builds going forward, then only internal playtesters get access to F4"); reads,
-    // never writes, gameplay.
+    // F3 overlay: performance, player, world and save state. Installs itself in every build, unlike the F4 dev tools;
+    // reads, never writes, gameplay.
     public sealed class DebugPanel : MonoBehaviour
     {
         private const Key ToggleKey = Key.F3;

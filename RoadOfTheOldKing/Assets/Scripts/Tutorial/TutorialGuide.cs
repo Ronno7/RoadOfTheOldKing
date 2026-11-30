@@ -99,7 +99,7 @@ namespace RoadOfTheOldKing.Tutorial
 
         // The step the hint teaches: the first incomplete one after the furthest route landmark reached.
         // Lessons skipped before a landmark stay incomplete but stop following the player into later
-        // areas (playtest, 22 Oct); they still complete if done later.
+        // areas; they still complete if done later.
         public int HintIndex
         {
             get
@@ -188,7 +188,7 @@ namespace RoadOfTheOldKing.Tutorial
             if (progress != null && progress.Has(FlaskFight(lesson))) drinks++;
         }
 
-        // The fight the flask lesson follows: the road's rats since 22 Nov (user: take the flask out of the Recall courtyard).
+        // The fight the flask lesson follows: its milestone (the road's rats, outside the Recall courtyard), else the first wolf.
         private static string FlaskFight(TutorialStep step) =>
             step != null && !string.IsNullOrEmpty(step.milestone) ? step.milestone : "tutorial/enemy/first-wolf";
 
@@ -210,9 +210,9 @@ namespace RoadOfTheOldKing.Tutorial
                         flask != null && !flask.IsDrinking &&
                         (drinks >= 1 || player.Health.Health >= player.Health.MaxHealth || flask.Charges == 0);
                 case TutorialCondition.Looked: return looked || (progress != null && progress.Has(StepPrefix + "road"));
-                // A quick note (user, 15 Nov): zooming completes it, or it steps aside for the next lesson after 6 s. Without
-                // text of its own (since 23 Nov its words are on the zoom sign) there is nothing to read, so it never holds up
-                // the lessons after it (review, 23 Nov: the brush and axe cues waited for a later landmark).
+                // A quick note: zooming completes it, or it steps aside for the next lesson after 6 s. Without text of
+                // its own (its words are on the zoom sign) there is nothing to read, so it never holds up the lessons
+                // after it.
                 case TutorialCondition.Zoomed: return zoomed || zoomHintSeconds >= 6f || string.IsNullOrEmpty(step.hint);
                 case TutorialCondition.ReachArea: return player.IsAlive && ((Vector2)player.transform.position - step.area).sqrMagnitude <= step.radius * step.radius;
                 default: return false;
@@ -228,7 +228,7 @@ namespace RoadOfTheOldKing.Tutorial
             // No ✓ flash for steps a loaded save already satisfies.
             if (wasCurrent && restored && Time.time >= showAfter)
             {
-                // The sealed gate teaches the Recall throw now (user, 23 Nov: "shorten ... to just "Recall Awakened!"").
+                // The stone's receipt stays short: the sealed gate teaches the Recall throw.
                 completedHint = step.id == "stone" ? "Recall Awakened!" : null;
                 completedPosition = player.transform.position + Vector3.up * 2.5f;
                 completedUntil = Time.time + (step.id == "stone" ? 4f : step.id == "flask" ? 0f : completedHold);
@@ -266,10 +266,10 @@ namespace RoadOfTheOldKing.Tutorial
             { HudNotifications.ClearHint(); return; }
             var current = steps[index];
             // A step that teaches its fight (minShowSeconds) may appear in it and holds its text for that long; others step
-            // aside (user, 16 Nov: the wolf text "leaves too quickly").
+            // aside. The hold gives the player time to read it mid-fight.
             bool holding = index == shownIndex ? Time.time < shownUntil : current.minShowSeconds > 0f;
             if (fighting && !holding) { HudNotifications.ClearHint(); return; }
-            // ...and wait a moment before appearing (the same note: it "pops up too fast").
+            // ...and wait a moment before appearing, rather than popping up at once.
             if (Time.time - hintSince < current.appearDelay) { HudNotifications.ClearHint(); return; }
             // The throw lesson's axe, stuck in something, waits to be picked up; its sign is back where it was thrown.
             if (current.id == "throw" && combat.Weapon != null && combat.Weapon.IsAway)
@@ -279,19 +279,19 @@ namespace RoadOfTheOldKing.Tutorial
                 return;
             }
             // The bonfire owns proximity-sensitive [F] Light / [F] Rest prompts; route landmarks without text leave the
-            // way for the player to find (user, 15 Nov).
+            // way for the player to find.
             if (current.id == "rest" || string.IsNullOrEmpty(current.hint)) { HudNotifications.ClearHint(); return; }
-            // Spatial only: nothing until the hero is near the target (user, 16 Nov, the axe's hint).
+            // Spatial only: nothing until the hero is near the target (the axe's hint).
             if (current.nearRadius > 0f && (current.cueTarget == null ||
                 Vector2.Distance(player.transform.position, current.cueTarget.position) > current.nearRadius))
             { HudNotifications.ClearHint(); return; }
             if (shownIndex != index) { shownIndex = index; shownUntil = Time.time + current.minShowSeconds; }
             if (current.id == "move") moveHintSeconds += Time.deltaTime;
-            // Only time the player could read it counts toward the 6 s: behind the axe's prompt it isn't showing (18 Nov).
+            // Only time the player could read it counts toward the 6 s: behind the axe's prompt it isn't showing.
             if (current.condition == TutorialCondition.Zoomed && HudNotifications.HintOnScreen) zoomHintSeconds += Time.deltaTime;
             Vector3? position = current.cueAtPlayer ? player.transform.position + (Vector3)current.cueOffset :
                 current.cueTarget != null ? current.cueTarget.position + (Vector3)current.cueOffset : (Vector3?)null;
-            // A step with a near radius is spatial only (the axe's hint, user 16 Nov): off screen it waits, never at the bottom.
+            // A step with a near radius is spatial only (the axe's hint): off screen it waits, never at the bottom.
             HudNotifications.SetHint(current.hint, false, position, current.nearRadius > 0f);
         }
 
@@ -308,7 +308,7 @@ namespace RoadOfTheOldKing.Tutorial
         }
 
         // Default route for Tutorial.unity. Tune text and order in the Inspector; ids are save data.
-        // Hints stay short: a few words plus the key (user, 3 Oct). Controls only: route landmarks carry no directions.
+        // Hints stay short: a few words plus the key. Controls only: route landmarks carry no directions.
         public static List<TutorialStep> DefaultSteps() => new List<TutorialStep>
         {
             new TutorialStep("move", "Move {move}", TutorialCondition.Moved) { amount = 3f },

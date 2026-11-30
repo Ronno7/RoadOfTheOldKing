@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 
 namespace RoadOfTheOldKing.UI
 {
-    // Settings-style rows (user, 15 Nov: "add sliders where appropriate for sensible layout"): each row is a label with
+    // Settings-style rows, with sliders where a value suits one: each row is a label with
     // its control beside it, grouped under small headings, as most games' option screens do. Up/down chooses a row,
     // left/right changes it, Enter/A presses a button row; the mouse can pick a segment, an arrow or a swatch. Shared
     // by the settings page (pause and title) and the hoodie picker. Styles: option-* in MenuTheme.uss.

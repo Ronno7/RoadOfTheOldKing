@@ -9,7 +9,7 @@ namespace RoadOfTheOldKing.UI
     // "Press {interact}". Labels follow the last-used device (ActiveInput): keyboard/mouse names mirror
     // the adapters' keyboard bindings, controller names mirror GamepadLayout (Xbox names). On a PlayStation pad
     // every controller label and hint swaps the Xbox button words for its own (Cross, Circle, L1...). When
-    // rebinding arrives, update Set() from the actions instead of editing hint text.
+    // rebinding arrives, fill these tables from the actions instead of editing hint text.
     public static class ControlLabels
     {
         private static readonly Dictionary<string, string> keyboard = new Dictionary<string, string>
@@ -43,7 +43,7 @@ namespace RoadOfTheOldKing.UI
         public static string KeyboardLabel(string token) => keyboard.TryGetValue(token, out var label) ? label : token;
         public static string GamepadLabel(string token) => gamepad.TryGetValue(token, out var label) ? ForPad(label) : token;
 
-        // Plain menu hint lines (user rule, 4 Oct: key names stay out of buttons) for each device.
+        // Plain menu hint lines for each device; key names stay out of buttons.
         public static string Pick(string keyboardText, string gamepadText) => ActiveInput.UsingGamepad ? ForPad(gamepadText) : keyboardText;
 
         // Xbox button words as the pad in use names them.

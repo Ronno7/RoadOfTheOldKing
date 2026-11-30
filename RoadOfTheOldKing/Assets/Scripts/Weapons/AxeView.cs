@@ -140,7 +140,7 @@ namespace RoadOfTheOldKing.Weapons
             }
             wasFlying = flying;
             wasReturning = returning;
-            // The swing's own smear carries the reach and the blade's glint the charge (#104).
+            // The swing's own smear carries the reach and the blade's glint the charge.
             if (smear == null && weapon.isActiveAndEnabled)
                 smear = SwingSmear.Create(weapon, originalMaterial != null ? originalMaterial : blade != null ? blade.sharedMaterial : null,
                     bladeForwardExtent + ThrustPullback);
@@ -245,7 +245,7 @@ namespace RoadOfTheOldKing.Weapons
         }
 
         // An axe lodged in a sprite (the Recall stone, an enemy) draws just above it, so its buried blade
-        // never shows the sprite cutting through it (user, 22 Nov: "obvious clipping" at the stone).
+        // never shows the sprite cutting through it.
         private Transform sortedTarget;
         private SpriteRenderer[] sortedTargetRenderers;
 

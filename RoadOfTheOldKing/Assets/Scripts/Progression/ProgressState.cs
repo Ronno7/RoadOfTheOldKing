@@ -92,7 +92,7 @@ namespace RoadOfTheOldKing.Progression
     }
 
     // A discovered bonfire. Name, order and region are copied so fires in unloaded scenes can be listed.
-    // Saves from before 18 Nov have no region until the fire's scene is next loaded.
+    // Older saves have no region until the fire's scene is next loaded.
     [Serializable]
     public sealed class FireRecord
     {
@@ -111,7 +111,7 @@ namespace RoadOfTheOldKing.Progression
 
     public interface IResetOnRest { void ResetOnRest(); }
 
-    // Where Continue resumes (Dark Souls model, user 1 Oct): the exact spot the player left, with the health
+    // Where Continue resumes (Dark Souls model): the exact spot the player left, with the health
     // and flasks they had. Kept apart from ProgressState so the frequent position autosave writes this small
     // record without capturing the scene or rewriting the save. Death, rest, travel, return and New Game clear it.
     [Serializable]

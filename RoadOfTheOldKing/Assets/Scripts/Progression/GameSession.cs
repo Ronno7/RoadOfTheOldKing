@@ -11,10 +11,10 @@ namespace RoadOfTheOldKing.Progression
 {
     // Game-level session: one save for the whole game, kept across scene loads. It owns the progress
     // record, its store and scene-load restoration; CheckpointService owns rest/travel/exits/respawn,
-        // RewardService owns rewards, wallet, tools and purchases; SceneTransitions owns fades/loading, and scene
+    // RewardService owns rewards, wallet, tools and purchases; SceneTransitions owns fades/loading, and scene
     // participants own how their state is represented. Every playable scene holds the GameSession prefab
-    // so it can be played directly; the first instance persists and later copies remove themselves, so
-    // the save key and upgrade tiers always come from the prefab.
+    // so it can be played directly; the first instance persists and later copies remove themselves, so the
+    // first scene decides the save key (the Playground overrides it, so testing there never touches the real save).
     [DefaultExecutionOrder(-100), DisallowMultipleComponent]
     public sealed class GameSession : MonoBehaviour
     {
@@ -35,7 +35,7 @@ namespace RoadOfTheOldKing.Progression
         private IProgressStore store;
         private ResumePoint resume, pendingResume;
         private float nextResumeCheck;
-        // Resume persistence (21 Oct). `resume` is the in-memory truth Continue uses; these track whether the store
+        // Resume persistence. `resume` is the in-memory truth Continue uses; these track whether the store
         // still has to catch up. Only the newest change is pending: a write supersedes an older failed clear (it
         // overwrites the stored record) and a clear supersedes an older failed write. Automatic retries ride the
         // autosave tick with a small budget per change; quit, focus loss and Main Menu always try once more.
@@ -68,7 +68,7 @@ namespace RoadOfTheOldKing.Progression
         public string Status { get; private set; } = "";
         // The last save attempt failed or the save can't be read: only then do menus show Status.
         public bool SaveFailed { get; private set; }
-        // Each time permanent progress reaches disk: the HUD's save icon blinks (FromSoftware style, user 19 Nov).
+        // Each time permanent progress reaches disk: the HUD's save icon blinks (FromSoftware style).
         public static event Action ProgressSaved;
         internal PlayerHealth Player { get; private set; }
         internal PlayerCombatController Combat { get; private set; }
@@ -218,7 +218,7 @@ namespace RoadOfTheOldKing.Progression
             Checkpoints.Forget();
             Status = "";
             // Store the fresh record now. Until something else saves progress, quitting writes only the resume point,
-            // and a cold Continue would load default progress without the chosen cloak (found 15 Nov). Nothing is
+            // and a cold Continue would load default progress without the chosen cloak. Nothing is
             // captured: the scene still loaded belongs to the old run.
             Save("");
             return Load(SceneLoader.CanLoad(newGameScene) ? newGameScene : SceneLoader.ActivePath, null);
@@ -229,7 +229,7 @@ namespace RoadOfTheOldKing.Progression
         public bool Continue()
         {
             if (loading) return false;
-            // Continue retains the existing fresh-encounter behavior; visit snapshots are not saves.
+            // Continue starts with fresh encounters; visit snapshots are not saves.
             Visits.Clear();
             if (HasResumePoint && SceneLoader.CanLoad(resume.scenePath))
             {
@@ -268,10 +268,10 @@ namespace RoadOfTheOldKing.Progression
         private void OnApplicationQuit() => SaveOnExit();
 
         // Leaving the game (pause-menu Quit, or the window closing) keeps what Main Menu keeps: permanent progress and
-        // the exact spot. It used to keep only the spot, so lessons and milestones since the last save were lost.
+        // the exact spot, so lessons and milestones since the last save are not lost.
         public void SaveOnExit()
         {
-            // Dead or alive, as Retry does: a lesson finished just before dying is kept (18 Nov). The spot needs life.
+            // Dead or alive, as Retry does: a lesson finished just before dying is kept. The spot needs life.
             if (Player != null && !loading) CaptureAndSave("");
             RecordResume();
             FlushResume();
@@ -304,7 +304,7 @@ namespace RoadOfTheOldKing.Progression
         }
 
         // A checkpoint (lighting, resting, travel, a scene exit) replaces Continue's exact spot only once it is saved: after
-        // a failed save the stored checkpoint is still the old one, so the spot is the last good position (review, 23 Nov).
+        // a failed save the stored checkpoint is still the old one, so the spot is the last good position.
         internal void ClearResumeIfSaved()
         {
             if (!SaveFailed) ClearResume();

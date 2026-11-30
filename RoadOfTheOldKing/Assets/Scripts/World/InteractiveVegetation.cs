@@ -10,8 +10,8 @@ namespace RoadOfTheOldKing.World
     // One field, no per-plant objects/colliders/Update. Shader wind is independent of field size.
     // Meshes are spatially culled; only touched chunks upload indices after an actual cut.
     // Each chunk is a strip two art pixels deep and ChunkSize wide, drawn on the Standing layer at
-    // its row's order, so leaves sort against trees, props, enemies and the hero by their roots (user, 23 Nov: grass
-    // flickered against flowers and stones; the near-hero draw lifted a few leaves above things the rest stayed under).
+    // its row's order, so leaves sort against trees, props, enemies and the hero by their roots, and grass never
+    // flickers against flowers and stones.
     [ExecuteAlways, DisallowMultipleComponent, DefaultExecutionOrder(220)]
     public sealed class InteractiveVegetation : MonoBehaviour, IResetOnRest, ISceneVisitParticipant
     {
@@ -138,7 +138,7 @@ namespace RoadOfTheOldKing.World
             UploadMotion();
         }
 
-        // One draw for every leaf: the shader's old near-hero split stays off (an inverted window selects nothing).
+        // One draw for every leaf: the shader's near-hero split stays off (an inverted window selects nothing).
         private Material MakeMaterial(Texture texture)
         {
             var material=new Material(vegetationShader) { name="Vegetation (shared atlas)", mainTexture=texture, hideFlags=HideFlags.HideAndDontSave };

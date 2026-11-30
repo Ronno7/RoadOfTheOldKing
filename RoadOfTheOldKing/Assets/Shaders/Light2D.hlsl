@@ -1,7 +1,7 @@
 #ifndef ROAD_OF_THE_OLD_KING_LIGHT2D
 #define ROAD_OF_THE_OLD_KING_LIGHT2D
 
-// URP 2D lighting for custom sprite-like shaders (22 Oct): the same result as Sprite-Lit-Default without mask or normal
+// URP 2D lighting for custom sprite-like shaders: the same result as Sprite-Lit-Default without mask or normal
 // maps, so grass and characters light exactly like the tiles around them. Use from a pass tagged
 // "LightMode"="Universal2D" after #include_with_pragmas ".../2D/Include/ShapeLightShared.hlsl".
 #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/LightingUtility.hlsl"

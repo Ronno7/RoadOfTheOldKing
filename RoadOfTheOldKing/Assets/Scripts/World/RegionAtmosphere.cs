@@ -7,7 +7,7 @@ namespace RoadOfTheOldKing.World
 {
     public enum AtmosphereTier { Baseline, Restrained, Cinematic }
 
-    // A region's atmosphere (21 Oct). In play the player's setting picks the look: Restrained by default, Cinematic as
+    // A region's atmosphere. In play the player's setting picks the look: Restrained by default, Cinematic as
     // an option (AtmosphereSettings). Each look adds a grade (a higher-priority global Volume), a camera-fitted world
     // overlay and ambient motes over the scene's base grade. Everything built here is unsaved runtime content, so the
     // scene file only stores the looks. Baseline (base grade alone) remains for the Editor view and tooling.

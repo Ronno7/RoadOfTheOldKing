@@ -12,7 +12,7 @@ namespace RoadOfTheOldKing.UI
         public static bool IsPaused => leases > 0;
         // Whether a menu, cutscene or stopped clock has the game. A hit-stop freeze holds time for a few frames but
         // isn't a pause: input, held buttons and committed actions carry through it. Gameplay gates ask this, never
-        // Time.timeScale, which a freeze also sets to zero (that cancelled combos and charges until 18 Nov).
+        // Time.timeScale, which a freeze also sets to zero (reading it would cancel combos and charges).
         public static bool BlocksPlay => Time.timeScale <= 0f && (leases == 0 || leases > freezeLeases);
         public static float UnpausedTimeScale => IsPaused ? resumeSpeed : Time.timeScale;
         public static bool UnpausedAudio => audioLeases > 0 ? resumeAudio : AudioListener.pause;

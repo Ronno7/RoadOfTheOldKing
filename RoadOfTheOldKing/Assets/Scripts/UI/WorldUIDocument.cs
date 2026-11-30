@@ -43,7 +43,7 @@ namespace RoadOfTheOldKing.UI
         public void Place(Vector3 world) => transform.SetPositionAndRotation(world, Quaternion.identity);
 
         // Hidden, not display:none: an empty layout leaves the document without its world transform,
-        // and the first frame after showing again drew at 1 world unit per panel pixel.
+        // and the first frame after showing again would draw at 1 world unit per panel pixel.
         public void Show(bool show)
         {
             if (visible == show) return;

@@ -1,6 +1,6 @@
-// Open water with light glinting on it (#57). URP's Sprite-Lit-Default for the water tilemaps, plus WaterGlint.hlsl: where a
+// Open water with light glinting on it. URP's Sprite-Lit-Default for the water tilemaps, plus WaterGlint.hlsl: where a
 // glint crosses a water texel, the tint folds in the glint's tone, so the shared fragment draws that palette colour and
-// lights it like the rest of the water. Banks, edges and every other texel draw exactly as before.
+// lights it like the rest of the water. Banks, edges and every other texel draw exactly as Sprite-Lit-Default draws them.
 Shader "RoadOfTheOldKing/WaterSurface"
 {
     Properties

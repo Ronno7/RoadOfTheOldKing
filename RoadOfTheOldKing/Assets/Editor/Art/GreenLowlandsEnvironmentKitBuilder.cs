@@ -66,7 +66,7 @@ namespace RoadOfTheOldKing.EditorTools
             Debug.Log("Green Lowlands painting palette refreshed from regional and shared prefabs; scenes preserved.");
         }
 
-        // Tree import preserves the accepted regional source recipe.
+        // Tree import preserves the regional source recipe.
         // Scene placement and collision are deliberately outside this asset-only operation.
         [MenuItem("Road of the Old King/Advanced/Asset Maintenance/Shared/Refresh Tree Art")]
         public static void BuildRegionalTrees()

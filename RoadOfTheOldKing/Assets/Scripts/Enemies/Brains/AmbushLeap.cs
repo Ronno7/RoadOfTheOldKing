@@ -7,8 +7,8 @@ namespace RoadOfTheOldKing.Enemies
     // A dormant enemy hidden in cover (a breakable bush) springs at the player. When they pass near the cover, cut it or
     // wake the enemy any other way, the cover rustles and the enemy leaps out over its wake time, homing on the player,
     // and bites as it lands. The bite goes through the player's own hit rules, so a dodge still avoids it. Then it fights
-    // as usual, and after a rest it hides again. The Tutorial road's rats (user, 23 Nov: rats "never hurt the player,
-    // maybe design some sort of scripted event... like one of the rats jumping from a bush to attack the player").
+    // as usual, and after a rest it hides again. The Tutorial road's rats use it, so even a weak enemy can catch the
+    // player off guard.
     [DisallowMultipleComponent, RequireComponent(typeof(PursuitBrain), typeof(MeleeSpriteView), typeof(Rigidbody2D))]
     [DefaultExecutionOrder(20)] // After MeleeSpriteView, so the leap's pose wins.
     public sealed class AmbushLeap : MonoBehaviour
@@ -24,7 +24,7 @@ namespace RoadOfTheOldKing.Enemies
         [SerializeField, Min(0f)] private float biteStagger = .15f;
         [Tooltip("It lands this far short of the player's feet.")]
         [SerializeField, Min(0f)] private float landShort = .45f;
-        [Tooltip("Dust kicked up where it lands (PixelLab VFX, user 23 Nov).")]
+        [Tooltip("Dust kicked up where it lands (PixelLab VFX).")]
         [SerializeField] private RoadOfTheOldKing.World.SpriteBurst landingDust;
         [Tooltip("Peak height of the leap, in world units. Its length is the brain's wake duration.")]
         [SerializeField, Min(0f)] private float arcHeight = .7f;

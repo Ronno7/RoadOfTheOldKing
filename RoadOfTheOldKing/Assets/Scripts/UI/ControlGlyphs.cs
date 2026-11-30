@@ -5,8 +5,8 @@ using UnityEngine.UIElements;
 
 namespace RoadOfTheOldKing.UI
 {
-    // Controls drawn as icons instead of key names in brackets (user, 23 Nov: "find a better way to represent that";
-    // research: platform guidelines and shipped games show button glyphs that follow the device in use). Every key, mouse
+    // Controls drawn as icons instead of key names in brackets, as platform guidelines and shipped games show button
+    // glyphs that follow the device in use. Every key, mouse
     // and pad control is a drawn sprite (Kit.uss, Tools/Art/UI/ui_kit.py); a key without one falls back to a keycap
     // holding its name. Text with {tokens} lays out as words and glyphs, line by line, centred.
     public static class ControlGlyphs

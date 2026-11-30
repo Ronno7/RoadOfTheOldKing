@@ -17,7 +17,7 @@ P = {
     'O': hx("#282323"),  # charcoal outline (shared with the awareness "!")
     # health red (GameHud placeholder ramp)
     'r': hx("#D67060"), 'R': hx("#B24840"), 'q': hx("#7E2B2B"),
-    # stamina ochre-gold (user, 2 Oct)
+    # stamina ochre-gold
     'y': hx("#EBC35F"), 'Y': hx("#CF9535"), 'u': hx("#93611F"),
     # flask: red-orange draught, pale glass, cork, empty glass
     'h': hx("#F08A5D"), 'L': hx("#D9573F"), 'd': hx("#9C3A2C"),

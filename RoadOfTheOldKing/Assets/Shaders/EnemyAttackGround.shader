@@ -7,8 +7,7 @@ Shader "RoadOfTheOldKing/EnemyAttackGround"
     // A draw adds streaks racing in across the floor, in the Recall's cyan, beyond the rim as well as inside it.
     // An arc under a full circle draws as a wedge: its rim warms when the facing locks, and on impact a band crosses
     // from one side to the other, the swing itself, leaving scuffs that cool the same way.
-    // A charge draws as a dotted line down its path (user, 29 Nov: "I liked the subtle dots we had before"; the chalk
-    // rectangle "looks like shit"): the dots run out with the windup, warm when the charge commits, and go as the
+    // A charge draws as a dotted line down its path, lighter on the art than a solid shape: the dots run out with the windup, warm when the charge commits, and go as the
     // charger passes.
     Properties
     {

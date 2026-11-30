@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.World
 {
-    // A one-shot pixel effect made in PixelLab's VFX tool (user, 23 Nov: leaves from a cut bush, dust from a dodge or a
+    // A one-shot pixel effect made in PixelLab's VFX tool (leaves from a cut bush, dust from a dodge or a
     // landing, chips from split stone). Its frames play once where it is called, sorted with the world by their pivot,
     // then the object removes itself. Presentation only: it never touches gameplay.
     [CreateAssetMenu(menuName = "Road of the Old King/Sprite Burst")]
@@ -13,7 +13,7 @@ namespace RoadOfTheOldKing.World
         [Min(1f)] public float framesPerSecond = 14f;
         public string sortingLayer = "Player";
         public int sortingOrder;
-        [Tooltip("Below 1 draws the effect a touch see-through (the hero's dust, user, 29 Nov).")]
+        [Tooltip("Below 1 draws the effect a touch see-through (the hero's dust).")]
         [Range(0f, 1f)] public float opacity = 1f;
         [Tooltip("The last frames thin out in an ordered dither instead of drawing solid, like the swing smear. Needs Read/Write on the frames; otherwise they draw solid.")]
         [Min(0)] public int ditherFrames;

@@ -1,4 +1,4 @@
-/* Ardan UI kit (user, 17 Oct): one style for every panel, menu, HUD chip and prompt.
+/* Ardan UI kit: one style for every panel, menu, HUD chip and prompt.
    One UI pixel = 2 reference px on the 960x540 reference canvas (4 screen px at 1080p), so every size here is a
    multiple of 2. Kit sprites (Assets/Art/Sprites/UI/Kit, drawn by Tools/Art/UI/ui_kit.py) import at 50 PPU, so one
    sprite pixel is one UI pixel; 9-slice values below are in sprite pixels. Text is RotOK Pixel at 20 px (body: one
@@ -80,7 +80,7 @@
 }
 .kit-row.selected > .kit-cursor { display: flex; }
 
-/* Control glyphs (ControlGlyphs; user, 23 Nov): controls drawn as icons on a 12 UI px line, never "[F]" in brackets.
+/* Control glyphs (ControlGlyphs): controls drawn as icons on a 12 UI px line, never "[F]" in brackets.
    Every control is a drawn sprite, each its own width, its name in the icon capitals (ui_kit.py); a key without a
    sprite falls back to the keycap holding its name in gold. */
 .glyph-line { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; }

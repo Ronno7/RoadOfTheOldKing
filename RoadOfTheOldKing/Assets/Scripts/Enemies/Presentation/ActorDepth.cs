@@ -5,8 +5,8 @@ using UnityEngine;
 namespace RoadOfTheOldKing.Enemies
 {
     // An enemy's place in depth (Depth): its body on the Standing layer at its feet, in the middle slot of its row, like
-    // the hero, so it draws in front of everything standing farther north and behind everything farther south (user,
-    // 23 Nov: at a fixed order an enemy drew over props in front of it and under grass at its feet). Parts that follow
+    // the hero, so it draws in front of everything standing farther north and behind everything farther south (a fixed
+    // order would draw it over props in front of it and under grass at its feet). Parts that follow
     // the body (EnemyWeaponView's spear, EnemyImpactFeedback) take its order plus or minus a few slots, inside its row.
     // Nothing is written to the transform, whose interpolated Rigidbody2D would snap back to its last physics pose. A
     // corpse stays with EnemyCorpseSorting.

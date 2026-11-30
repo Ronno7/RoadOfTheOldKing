@@ -12,12 +12,10 @@ using UnityEngine.UIElements;
 
 namespace RoadOfTheOldKing.UI
 {
-    // F4, or both stick clicks on a pad: the runtime workbench (user, 28 Nov: "recreate it using our UI kit ... a really
-    // nice and intuitive UI for fast and efficient dev work / runtime testing, including features we actually use").
+    // F4, or both stick clicks on a pad: the runtime workbench for testing in play, built from the game's UI kit.
     // The kit's option rows at half the menus' scale, top left, with Hero, World and Items side by side so nothing
-    // scrolls (user: "why make the f4 panel one long thing i have to scroll through? why make it so big?"); Travel is a
-    // second page. Speeds take any value, typed or stepped (user: "what if I want to make my player movement speed
-    // custom?"). It pauses like any menu and reads its own keys and pad, since the menu input stands aside while it's
+    // scrolls and the panel stays small; Travel is a second page. Speeds take any value, typed or stepped.
+    // It pauses like any menu and reads its own keys and pad, since the menu input stands aside while it's
     // open. Every row calls DevRuntimeCommands, which editor automation can also call directly.
     [DefaultExecutionOrder(-300)]
     public sealed class DevToolsPanel : MonoBehaviour, IModalMenu

@@ -13,7 +13,7 @@ namespace RoadOfTheOldKing.UI
         public static void SetFlash(float scale) => FlashScale = Save(FlashKey, scale);
         public static void SetShake(float scale) => ShakeScale = Save(ShakeKey, scale);
 
-        // Reduce motion (29 Nov, for players sensitive to motion): the camera keeps still of its own accord (no look-ahead,
+        // Reduce motion (for players sensitive to motion): the camera keeps still of its own accord (no look-ahead,
         // sprint zoom or fight lean), trees sway less, water glints drift less often and no leaves blow.
         private const string MotionKey = "RoadOfTheOldKing.Settings.ReduceMotion";
         private static readonly int CalmId = Shader.PropertyToID("_TreeWindCalm");

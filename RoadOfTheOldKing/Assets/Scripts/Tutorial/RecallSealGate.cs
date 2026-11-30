@@ -5,8 +5,8 @@ using UnityEngine;
 namespace RoadOfTheOldKing.Tutorial
 {
     // The courtyard's north seal. With a seal release, Recall's first use opens it: throw the axe into the gate,
-    // then Recall it out (user, 22 Nov: new players didn't notice their new ability). Without one, it opens with
-    // the Recall unlock as before.
+    // then Recall it out, so new players notice their new ability. Without one, it opens with
+    // the Recall unlock.
     public sealed class RecallSealGate : MonoBehaviour, IProgressParticipant
     {
         [SerializeField] private RecallAwakeningStone stone;
@@ -72,7 +72,7 @@ namespace RoadOfTheOldKing.Tutorial
         {
             if (!Opened(state)) return;
             // A save from before the seal took a Recall (past the gate by its landmark) opens it without the seal's own
-            // milestone; record it, so the guide stops asking for the throw at an open gate (review, 23 Nov).
+            // milestone; record it, so the guide stops asking for the throw at an open gate.
             if (seal != null && !string.IsNullOrEmpty(seal.ProgressId)) state.Complete(seal.ProgressId);
             SetOpen();
         }

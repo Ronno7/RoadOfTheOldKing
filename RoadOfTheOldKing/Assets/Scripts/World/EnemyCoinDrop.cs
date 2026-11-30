@@ -7,8 +7,8 @@ using UnityEngine;
 namespace RoadOfTheOldKing.World
 {
     // Renewable per life. Pending/empty results belong to the current visit; collected coins belong to the save.
-    // An optional first-defeat bonus pays once ever, recorded like a coin cache (22 Oct: the orchard's locked coin
-    // pile became bonuses on its three scavengers, so coins are never visible but out of reach).
+    // An optional first-defeat bonus pays once ever, recorded like a coin cache: guards can carry a cache's coins (the
+    // orchard's three scavengers), so coins are never visible but out of reach.
     [RequireComponent(typeof(Damageable)), DisallowMultipleComponent]
     public sealed class EnemyCoinDrop : MonoBehaviour, ICoinPickupSource, IResetOnRest, ISceneVisitParticipant
     {

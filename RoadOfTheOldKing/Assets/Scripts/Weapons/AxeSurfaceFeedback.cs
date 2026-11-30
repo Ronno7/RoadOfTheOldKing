@@ -23,8 +23,8 @@ namespace RoadOfTheOldKing.Weapons
         [SerializeField] private Voice[] voices;
         [SerializeField, Range(0f, 1f)] private float volume = .32f;
         [SerializeField, Range(0f, 1f)] private float breakVolume = .42f;
-        [Tooltip("Grass the axe cuts (user, 29 Nov: \"cutting grass needs a placeholder sound effect too\"): the brush " +
-            "voice, lighter and higher, at most once per 0.1 s. A placeholder until the sound design days.")]
+        [Tooltip("Grass the axe cuts: the brush " +
+            "voice, lighter and higher, at most once per 0.1 s. A placeholder sound.")]
         [SerializeField, Range(0f, 1f)] private float grassVolume = .16f;
         [SerializeField, Range(1, 16)] private int strikeFlecks = 4;
         [SerializeField, Range(1, 24)] private int breakFlecks = 10;

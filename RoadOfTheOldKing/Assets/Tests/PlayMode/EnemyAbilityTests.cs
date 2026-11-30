@@ -1,6 +1,5 @@
-// Ported 18 Nov from the Tools/Verification snippet EnemyAbilityPlayModeChecks.cs.txt, logic unchanged: the test runner gives each
-// test an empty Play Mode scene with no GameSession, the setup these checks always needed. Run it from
-// Window > General > Test Runner > PlayMode. The body still reads like the snippet; tidy it when this area is next touched.
+// The test runner gives each test an empty Play Mode scene with no GameSession, the setup these checks need. Run it
+// from Window > General > Test Runner > PlayMode.
 #if UNITY_EDITOR
 using System;
 using System.Linq;
@@ -21,7 +20,7 @@ public sealed class EnemyAbilityTests
 
     private static object Run()
     {
-        // Empty, save-free Play Mode only. Synchronous policy/action/physics regression; no authored scene changes. Scavenger duel section 26 Oct; boar duel 28 Oct; boss bar 28 Oct.
+        // Empty, save-free Play Mode only. Synchronous policy/action/physics regression; no authored scene changes.
         if (!EditorApplication.isPlaying || UnityEngine.Object.FindFirstObjectByType<RoadOfTheOldKing.Progression.GameSession>() != null || RoadOfTheOldKing.Enemies.EnemyRegistry.Active.Count != 0)
             throw new Exception("Use an empty Play Mode scene without GameSession.");
         var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
@@ -88,18 +87,18 @@ public sealed class EnemyAbilityTests
             for(int i=0;i<30&&brain.State==RoadOfTheOldKing.Enemies.PredatorState.Lunge;i++)step(.02f);
             check(brain.State==RoadOfTheOldKing.Enemies.PredatorState.Recover&&!reaction.Armored,"lunge ends in an unarmored punish window");
             step((float)brainType.GetField("lungeRecovery",flags).GetValue(brain)+.01f);check(brain.State==RoadOfTheOldKing.Enemies.PredatorState.Reposition,"recovery returns the wolf to repositioning");
-            // Codex, 18 Nov: the lunge's chalk ends where its bite can still land (the leap keeps its tuned damping).
+            // The lunge's chalk ends where its bite can still land (the leap keeps its tuned damping).
             {var heroShape=player.GetComponent<Collider2D>();
              Func<float,bool> lungeAt=gap=>{reset();float lane=brain.LaneLength;move(home+Vector2.right*(lane+gap));float edge=heroShape.ClosestPoint(home).x-home.x;move(home+Vector2.right*(2f*(lane+gap)-edge));
               int before=player.Health.Health;attack(true,false);for(int i=0;i<150&&brain.Action.IsRunning;i++)step(.02f);return player.Health.Health<before;};
              check(!lungeAt(.05f),"a hero just past the lunge's chalk is safe (chalk "+brain.LaneLength.ToString("0.00")+")");check(lungeAt(-.15f),"a hero just inside the lunge's chalk is bitten");}
-            // Codex, 18 Nov: a poise break early in a missed lunge's recovery keeps the opening it owed (less the stagger).
+            // A poise break early in a missed lunge's recovery keeps the opening it owed (less the stagger).
             reset();move(home+Vector2.right*9);attack(true,false);for(int i=0;i<120&&brain.State!=RoadOfTheOldKing.Enemies.PredatorState.Recover;i++)step(.02f);
             step(.06f);hp.DebugReceiveHit(new RoadOfTheOldKing.Combat.CombatHit(victim,RoadOfTheOldKing.Combat.AttackKind.LightChop,30,Vector2.left,0f,.3f));
             step(.3f);reaction.Clear();step(.25f); // the stagger runs on Time.time, which a synchronous check never advances: end it by hand
             check(brain.State==RoadOfTheOldKing.Enemies.PredatorState.Staggered,"a poise break early in its recovery keeps the opening it owed");
             step(.15f);check(brain.State!=RoadOfTheOldKing.Enemies.PredatorState.Staggered,"and it acts again once that opening is spent (owed "+((float)brainType.GetField("owedRecovery",flags).GetValue(brain)).ToString("0.00")+", elapsed "+((float)brainType.GetField("elapsed",flags).GetValue(brain)).ToString("0.00")+", staggered "+reaction.IsStaggered+")");
-            // 18 Nov: a snap tracks through its whole windup, so its ground cue stays unlocked until the bite.
+            // A snap tracks through its whole windup, so its ground cue stays unlocked until the bite.
             reset();move(home+Vector2.right*.9f);attack(false,true);step(.1f);move(home+new Vector2(.6f,.6f));step(.02f);groundRender.Invoke(predatorGround,null);
             check(brain.State==RoadOfTheOldKing.Enemies.PredatorState.Windup&&Vector2.Dot(brain.AttackDirection,new Vector2(.6f,.6f).normalized)>.99f&&!brain.IsAttackLocked&&predatorMark.GetFloat("_Locked")==0f,"a tracking snap windup doesn't show the locked cue");
             reset();move(home+Vector2.right*.9f);attack(false,true);step(.28f);step(.02f);
@@ -115,7 +114,7 @@ public sealed class EnemyAbilityTests
             for(int i=0;i<30&&brain.State==RoadOfTheOldKing.Enemies.PredatorState.Lunge;i++)step(.02f);
             check(brain.State==RoadOfTheOldKing.Enemies.PredatorState.Windup&&!brain.IsFeint,"miss can chain a quick follow-up");
             check(brain.IsFollowUp,"the follow-up is marked as one");for(int i=0;i<80&&(brain.State==RoadOfTheOldKing.Enemies.PredatorState.Windup||brain.State==RoadOfTheOldKing.Enemies.PredatorState.Lunge);i++)step(.02f);
-            check(brain.State!=RoadOfTheOldKing.Enemies.PredatorState.Windup,"a missed follow-up never chains another (18 Nov)");
+            check(brain.State!=RoadOfTheOldKing.Enemies.PredatorState.Windup,"a missed follow-up never chains another");
             reset();move(home+Vector2.right*4);set("evadeDirection",Vector2.left);enter.Invoke(brain,new object[]{RoadOfTheOldKing.Enemies.PredatorState.Evade,.2f});step(.1f);
             check(body.position.x<home.x-.5f&&!reaction.Armored,"evade owns retreat movement without armor");step(.11f);
             check(brain.State==RoadOfTheOldKing.Enemies.PredatorState.Stalk,"evade returns control to the decision policy");
@@ -157,17 +156,17 @@ public sealed class EnemyAbilityTests
             for(int i=0;i<45&&charge.Phase==RoadOfTheOldKing.Enemies.EnemyAttackPhase.Active;i++){charge.Tick(.02f);Physics2D.Simulate(.02f);}
             var travel=Vector2.Distance(boarBody.position,boarHome);
             check(charge.Phase==RoadOfTheOldKing.Enemies.EnemyAttackPhase.Recovery&&travel>6&&travel<=8.01f&&player.Health.Health==player.Health.MaxHealth,"sidestep avoids bounded charge travel");
-            check(Mathf.Abs(travel-pursuit.ChargeDistance)<.15f,"the drawn charge ends where an open-ground charge stops (travel "+travel.ToString("0.00")+", drawn "+pursuit.ChargeDistance.ToString("0.00")+", speed x time "+(spec.chargeSpeed*spec.active).ToString("0.00")+", 18 Nov)");
+            check(Mathf.Abs(travel-pursuit.ChargeDistance)<.15f,"the drawn charge ends where an open-ground charge stops (travel "+travel.ToString("0.00")+", drawn "+pursuit.ChargeDistance.ToString("0.00")+", speed x time "+(spec.chargeSpeed*spec.active).ToString("0.00")+")");
             charge.Tick(spec.recovery-.01f);check(charge.IsRunning&&boarBody.linearVelocity==Vector2.zero,"charge recovery holds movement ownership");
             charge.Tick(.02f);check(!charge.IsRunning,"charge completion releases ownership");
-            // 18 Nov (Codex): the charge hurts no farther than its drawn tip. The hero's nearest edge stands just past it, then just inside.
+            // The charge hurts no farther than its drawn tip. The hero's nearest edge stands just past it, then just inside.
             {var heroShape=player.GetComponent<Collider2D>();float tip=spec.chargeSpeed*spec.active/(1f+Time.fixedDeltaTime*boarBody.linearDamping)+spec.reach;
              Func<float,bool> chargeAt=gap=>{resetBoar();move(boarHome+Vector2.right*(tip+gap));float edge=heroShape.ClosestPoint(boarHome).x-boarHome.x;move(boarHome+Vector2.right*(2f*(tip+gap)-edge));
               int before=player.Health.Health;pursuit.TryBeginAttack(spec,player,Vector2.right);charge.Tick(spec.windup);
               for(int i=0;i<60&&charge.Phase==RoadOfTheOldKing.Enemies.EnemyAttackPhase.Active;i++){charge.Tick(.02f);Physics2D.Simulate(.02f);}
               charge.Cancel();return player.Health.Health<before;};
              check(!chargeAt(.05f),"a hero just past the drawn tip is safe");check(chargeAt(-.15f),"a hero just inside the drawn tip is hit");
-             // Codex, 18 Nov: a thin post grazing the boar's shoulder on its final step ends the charge where it stands; the hit
+             // A thin post grazing the boar's shoulder on its final step ends the charge where it stands; the hit
              // must reach from there, not from the step it planned. The post sits clear of the line to the hero.
              float stopAt=tip-spec.reach;resetBoar();boarBody.position=boarHome+Vector2.right*stopAt;boar.transform.position=boarBody.position;Physics2D.SyncTransforms();
              float lateral=.8f*boarShape.bounds.extents.y;Vector2 face=System.Array.Find(Physics2D.RaycastAll(new Vector2(boarShape.bounds.center.x+5f,boarShape.bounds.center.y+lateral),Vector2.left,10f),h=>h.collider==boarShape).point; // its front at shoulder height
@@ -192,11 +191,11 @@ public sealed class EnemyAbilityTests
             for(int i=0;i<45&&charge.Phase==RoadOfTheOldKing.Enemies.EnemyAttackPhase.Active;i++){charge.Tick(.02f);Physics2D.Simulate(.02f);}
             check(charge.Phase==RoadOfTheOldKing.Enemies.EnemyAttackPhase.Recovery&&boarBody.position.x<boarHome.x+1.5f&&!charge.HasContact&&player.Health.Health==player.Health.MaxHealth&&!pursuit.IsWallStunned,"swept charge stops at thin, invisible walls without damage through them or a stun");
             wall.SetActive(false);
-            // Boar duel, 28 Oct: wall stun only head-on into a visible obstacle; armour only while charging; close tusk sweep; no follow-up.
+            // Boar duel: wall stun only head-on into a visible obstacle; armour only while charging; close tusk sweep; no follow-up.
             Func<GameObject,bool> chargeInto=(obstacle)=>{resetBoar();move(boarHome+Vector2.right*5);Physics2D.SyncTransforms();pursuit.TryBeginAttack(spec,player,Vector2.right);charge.Tick(spec.windup);
                 for(int i=0;i<45&&charge.Phase==RoadOfTheOldKing.Enemies.EnemyAttackPhase.Active;i++){charge.Tick(.02f);Physics2D.Simulate(.02f);}
                 bool stunned=charge.Phase==RoadOfTheOldKing.Enemies.EnemyAttackPhase.Recovery&&pursuit.IsWallStunned;obstacle.SetActive(false);return stunned;};
-            // It must draw where it is met (15 Nov): a white square scaled to the same .5 x 4 footprint as its collider.
+            // It must draw where it is met: a white square scaled to the same .5 x 4 footprint as its collider.
             var rock=new GameObject("Ability verification rock");created.Add(rock);rock.transform.position=boarHome+Vector2.right*3;rock.transform.localScale=new Vector3(.5f,4,1);rock.AddComponent<BoxCollider2D>().size=Vector2.one;rock.AddComponent<SpriteRenderer>().sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Sprites/WhiteSquare.png");Physics2D.SyncTransforms();
             resetBoar();move(boarHome+Vector2.right*5);pursuit.TryBeginAttack(spec,player,Vector2.right);charge.Tick(spec.windup);
             for(int i=0;i<45&&charge.Phase==RoadOfTheOldKing.Enemies.EnemyAttackPhase.Active;i++){charge.Tick(.02f);Physics2D.Simulate(.02f);}
@@ -204,7 +203,7 @@ public sealed class EnemyAbilityTests
             charge.Tick(spec.recovery+.05f);check(charge.IsRunning&&boarBody.linearVelocity==Vector2.zero,"wall stun outlasts the normal recovery");
             charge.Tick(spec.wallStunRecovery-spec.recovery);check(!charge.IsRunning&&!pursuit.IsWallStunned,"wall stun ends at its authored length");
             rock.SetActive(true);rock.transform.rotation=Quaternion.Euler(0,0,50);check(!chargeInto(rock),"a grazing wall contact does not stun");rock.transform.rotation=Quaternion.identity;
-            // Real props keep their art beside the collider (15 Nov): a boulder's on a sibling map next to its hidden collision
+            // Real props keep their art beside the collider: a boulder's on a sibling map next to its hidden collision
             // map, a fence's on an Art child. Each is placed so its face is square across the charge, 3 units out.
             var boulder=spawn("Assets/Prefabs/Environment/Shared/Boulder.prefab",boarHome+new Vector2(3,-.5f));Physics2D.SyncTransforms();
             check(chargeInto(boulder),"a head-on charge into a real boulder stuns the boar");charge.Tick(spec.wallStunRecovery+.05f);
@@ -215,12 +214,12 @@ public sealed class EnemyAbilityTests
             resetBoar();move(boarHome+Vector2.right*4);pursuitTick.Invoke(pursuit,new object[]{.02f});pursuitTick.Invoke(pursuit,new object[]{spec.trackingTime});
             check(charge.IsLocked&&charge.Phase==RoadOfTheOldKing.Enemies.EnemyAttackPhase.Windup&&!boarReaction.Armored,"the locked charge windup is still unarmoured");
             boarHp.DebugReceiveHit(new RoadOfTheOldKing.Combat.CombatHit(victim,RoadOfTheOldKing.Combat.AttackKind.LightChop,10,Vector2.left,3,.3f));
-            check(charge.IsRunning&&!boarReaction.IsStaggered,"one chop no longer stops the charge windup (3 Nov)");
+            check(charge.IsRunning&&!boarReaction.IsStaggered,"one chop doesn't stop the charge windup");
             boarHp.DebugReceiveHit(new RoadOfTheOldKing.Combat.CombatHit(victim,RoadOfTheOldKing.Combat.AttackKind.LightChop,25,Vector2.left,3,.3f));
             check(!charge.IsRunning&&boarReaction.IsStaggered,"a combo before the charge starts still interrupts it");
             resetBoar();move(boarHome+Vector2.right*4);pursuitTick.Invoke(pursuit,new object[]{.02f});
             boarHp.DebugReceiveHit(new RoadOfTheOldKing.Combat.CombatHit(victim,RoadOfTheOldKing.Combat.AttackKind.Throw,15,Vector2.left,3,.3f));
-            check(charge.IsRunning&&!boarReaction.IsStaggered&&boarHp.Health==boarHp.MaxHealth-15,"a thrown axe damages the boar without breaking its poise (28 Oct)");
+            check(charge.IsRunning&&!boarReaction.IsStaggered&&boarHp.Health==boarHp.MaxHealth-15,"a thrown axe damages the boar without breaking its poise");
             resetBoar();move(boarHome+Vector2.right);pursuitTick.Invoke(pursuit,new object[]{.02f});
             check(pursuit.State==RoadOfTheOldKing.Enemies.PursuitState.Windup&&pursuit.IsCloseAttack&&!pursuit.IsChargeAttack&&pursuit.AttackArc==150,"a close player draws the tusk sweep instead of a charge");
             pursuitTick.Invoke(pursuit,new object[]{.4f});check(charge.IsLocked&&!boarReaction.Armored,"the tusk sweep is never armoured");
@@ -266,7 +265,7 @@ public sealed class EnemyAbilityTests
             check(meleeSprite.sprite!=null&&meleeSprite.sprite.pixelsPerUnit==16,"shared animation set retains native scavenger presentation");
             var hurtbox=second.GetComponentInChildren<RoadOfTheOldKing.Enemies.EnemyHurtbox>();hurtbox.GetType().GetMethod("LateUpdate",flags).Invoke(hurtbox,null);
             check(hurtbox.CanReceiveHits&&ReferenceEquals(second.GetComponent<RoadOfTheOldKing.Enemies.IEnemyFacing>(),secondBrain),"body-hit coverage reads the narrow facing contract");
-            // Road Scavenger duel (26 Oct): step-in, one overhead follow-up, promised recovery and spacing during cooldown; no shared turn since 28 Oct.
+            // Road Scavenger duel: step-in, one overhead follow-up, promised recovery and spacing during cooldown; no shared turn.
             var duelist=spawn("Assets/Prefabs/Combat/RoadScavenger.prefab",new Vector2(1080,1000));
             var duel=duelist.GetComponent<RoadOfTheOldKing.Enemies.PursuitBrain>();var duelType=duel.GetType();
             CheckSpearLift(duel, check);
@@ -285,7 +284,7 @@ public sealed class EnemyAbilityTests
             var partner=spawn("Assets/Prefabs/Combat/RoadScavenger.prefab",duelHome+Vector2.right*4.4f);var partnerBrain=partner.GetComponent<RoadOfTheOldKing.Enemies.PursuitBrain>();
             duelType.GetField("target",flags).SetValue(partnerBrain,player);
             engage(Vector2.right*2.2f);duelType.GetMethod("Engage",flags).Invoke(partnerBrain,null);dstep(.02f);duelTick.Invoke(partnerBrain,new object[]{.02f});
-            check(duel.State==RoadOfTheOldKing.Enemies.PursuitState.Windup&&partnerBrain.State==RoadOfTheOldKing.Enemies.PursuitState.Windup,"two scavengers commit at once: no shared attack turn (Dark Souls style, 28 Oct)");
+            check(duel.State==RoadOfTheOldKing.Enemies.PursuitState.Windup&&partnerBrain.State==RoadOfTheOldKing.Enemies.PursuitState.Windup,"two scavengers commit at once: no shared attack turn");
             partner.SetActive(false);
             engage(Vector2.right*2.2f);dstep(.02f);
             check(duel.State==RoadOfTheOldKing.Enemies.PursuitState.Windup&&duel.IsChargeAttack&&!duel.IsCloseAttack,"in step range it commits to the step-in");
@@ -323,14 +322,14 @@ public sealed class EnemyAbilityTests
             engage(Vector2.right*1f);dstep(.02f);
             check(duel.IsCloseAttack&&!duel.IsFollowUp&&!duel.IsChargeAttack&&duel.State==RoadOfTheOldKing.Enemies.PursuitState.Windup,"a hugging player draws the overhead directly");
             duelHp.DebugReceiveHit(new RoadOfTheOldKing.Combat.CombatHit(victim,RoadOfTheOldKing.Combat.AttackKind.LightChop,10,Vector2.left,3,.3f));dstep(.02f);
-            check(duel.Action.IsRunning&&!duelReaction.IsStaggered,"one chop no longer interrupts a scavenger (3 Nov)");
+            check(duel.Action.IsRunning&&!duelReaction.IsStaggered,"one chop doesn't interrupt a scavenger");
             duelHp.DebugReceiveHit(new RoadOfTheOldKing.Combat.CombatHit(victim,RoadOfTheOldKing.Combat.AttackKind.LightChop,25,Vector2.left,3,.3f));dstep(.02f);
             check(!duel.Action.IsRunning&&duelReaction.IsStaggered,"a combo before the overhead locks interrupts it");
             engage(Vector2.right*2f);dstep(.02f);duelHp.DebugReceiveHit(new RoadOfTheOldKing.Combat.CombatHit(victim,RoadOfTheOldKing.Combat.AttackKind.LightChop,999,Vector2.left,0,0));
             check(duel.IsDefeated,"defeat ends the sequence");
             engage(Vector2.right*1f);for(int i=0;i<30&&!duelReaction.Armored;i++)dstep(.02f);duel.enabled=false;
             check(!duelReaction.Armored&&!duel.Action.IsRunning,"disable clears armour and the action");duel.enabled=true;
-            // Reading the player (3 Nov): a committed player draws a reacting enemy in, after a beat, and openings stay promises.
+            // Reading the player: a committed player draws a reacting enemy in, after a beat, and openings stay promises.
             // The stand-in target would block sight, as any body in the way does.
             move(duelHome+Vector2.down*40);
             var reader=spawn("Assets/Prefabs/Player/Player.prefab",duelHome+Vector2.right*30);
@@ -374,7 +373,7 @@ public sealed class EnemyAbilityTests
             check(authored("RoadScavenger","sidestepChance")>0f&&authored("ThornRat","sidestepChance")==0f&&authored("MossbackBoar","sidestepChance")==0f,"only scavengers sidestep throws");
             check(authored("BrokenWatcher","exposedCooldownRate")==1f&&authored("BrokenWatcher","exposedWindupScale")==1f&&authored("BrokenWatcher","sidestepChance")==0f,"the Watcher doesn't read the player");
             reader.SetActive(false);readAxeRoot.SetActive(false);
-            // Thorn Rat (28 Oct): dart, nip and retreat on the shared pursuit brain; two chops kill (3 Nov); no coins.
+            // Thorn Rat: dart, nip and retreat on the shared pursuit brain; two chops kill; no coins.
             var ratRoot=spawn("Assets/Prefabs/Combat/ThornRat.prefab",new Vector2(1120,1000));var rat=ratRoot.GetComponent<RoadOfTheOldKing.Enemies.PursuitBrain>();
             duelType.GetField("target",flags).SetValue(rat,player);var ratBody=ratRoot.GetComponent<Rigidbody2D>();var ratHp=ratRoot.GetComponent<RoadOfTheOldKing.Combat.Damageable>();var ratHome=ratBody.position;
             var nipSpec=(RoadOfTheOldKing.Enemies.EnemyAttackSpec)duelType.GetProperty("Settings",flags).GetValue(rat,null);
@@ -388,10 +387,10 @@ public sealed class EnemyAbilityTests
             check(rat.State==RoadOfTheOldKing.Enemies.PursuitState.Holding&&!rat.Action.IsRunning,"after the nip it backs off to its holding distance");
             var ratCooldown=(float)duelType.GetField("cooldown",flags).GetValue(rat);float ratBase=(float)duelType.GetField("attackCooldown",flags).GetValue(rat),ratSpread=(float)duelType.GetField("cooldownJitter",flags).GetValue(rat);check(ratSpread>0&&ratCooldown>=ratBase-.05f&&ratCooldown<=ratBase+ratSpread,"its cooldown carries a per-rat random spread");
             for(int i=0;i<120&&!rat.Action.IsRunning;i++)rstep(.02f);check(rat.Action.IsRunning,"it darts in again after the cooldown");
-            ratHp.DebugReceiveHit(new RoadOfTheOldKing.Combat.CombatHit(victim,RoadOfTheOldKing.Combat.AttackKind.LightChop,10,Vector2.left,3,.3f));check(!rat.IsDefeated&&ratHp.Health==ratHp.MaxHealth-10,"one light chop leaves a rat alive (3 Nov)");
+            ratHp.DebugReceiveHit(new RoadOfTheOldKing.Combat.CombatHit(victim,RoadOfTheOldKing.Combat.AttackKind.LightChop,10,Vector2.left,3,.3f));check(!rat.IsDefeated&&ratHp.Health==ratHp.MaxHealth-10,"one light chop leaves a rat alive");
             ratHp.DebugReceiveHit(new RoadOfTheOldKing.Combat.CombatHit(victim,RoadOfTheOldKing.Combat.AttackKind.LightChop,10,Vector2.left,3,.3f));check(rat.IsDefeated,"the second chop kills it");
             ratRoot.SetActive(false);
-            // Broken Watcher guardian (28 Oct): dormant until near or struck, rises without acting, slam at range, sweep up close.
+            // Broken Watcher guardian: dormant until near or struck, rises without acting, slam at range, sweep up close.
             var wRoot=spawn("Assets/Prefabs/Combat/BrokenWatcher.prefab",new Vector2(1160,1000));var watcher=wRoot.GetComponent<RoadOfTheOldKing.Enemies.PursuitBrain>();
             duelType.GetField("target",flags).SetValue(watcher,player);duelType.GetMethod("Start",flags).Invoke(watcher,null);var wHp=wRoot.GetComponent<RoadOfTheOldKing.Combat.Damageable>();var wHome=(Vector2)wRoot.transform.position;
             Action<float> wstep=dt=>{duelTick.Invoke(watcher,new object[]{dt});if(dt>0)Physics2D.Simulate(dt);};
@@ -401,7 +400,7 @@ public sealed class EnemyAbilityTests
             move(wHome+Vector2.down*5);wstep(.02f);check(watcher.IsWaking&&!watcher.Action.IsRunning,"coming near wakes it");
             move(wHome+Vector2.down*3.2f);wstep(wakeTime*.5f);check(watcher.IsWaking&&!watcher.Action.IsRunning,"it cannot attack while it rises, even with the player in reach");
             wstep(wakeTime);wstep(.02f);check(watcher.IsAware&&watcher.State==RoadOfTheOldKing.Enemies.PursuitState.Windup&&!watcher.IsCloseAttack&&watcher.AttackArc==360&&watcher.ImpactShake>0,"risen, it slams: a full circle that shakes the screen, answered by backing off");
-            // 18 Nov: the slam is a full circle, so it pushes a player standing behind it away, not along its facing into it.
+            // The slam is a full circle, so it pushes a player standing behind it away, not along its facing into it.
             { var pb=player.GetComponent<Rigidbody2D>();player.HealAtRest();int before=player.Health.Health;move(wHome+Vector2.up*2.5f);pb.linearVelocity=Vector2.zero;
               for(int i=0;i<150&&player.Health.Health==before;i++){wstep(.02f);if(player.Health.Health==before)pb.linearVelocity=Vector2.zero;}
               check(player.Health.Health<before&&pb.linearVelocity.y>.01f,"a slam pushes a player behind it away from it (push "+pb.linearVelocity+")"); }
@@ -409,7 +408,7 @@ public sealed class EnemyAbilityTests
             move(wHome+Vector2.down*9);wHp.DebugReceiveHit(new RoadOfTheOldKing.Combat.CombatHit(victim,RoadOfTheOldKing.Combat.AttackKind.Throw,15,Vector2.up,0,0));wstep(.02f);check(watcher.IsWaking,"striking it from range wakes it");
             watcher.ResetOnRest();move(wHome+Vector2.down*1.2f);wstep(.02f);wstep(wakeTime+.02f);wstep(.02f);
             check(watcher.State==RoadOfTheOldKing.Enemies.PursuitState.Windup&&watcher.IsCloseAttack&&watcher.AttackArc==170,"up close it sweeps: a wide arc answered by stepping back");
-            // Boss bar (28 Oct): engaged from the wake until rest; the overhead bar is replaced; a fall stays engaged so the HUD can drain it.
+            // Boss bar: engaged from the wake until rest; the overhead bar is replaced; a fall stays engaged so the HUD can drain it.
             var bossBar=wRoot.GetComponent<RoadOfTheOldKing.Enemies.BossHealthBar>();var bossUpdate=bossBar.GetType().GetMethod("Update",flags);
             check(bossBar!=null&&!wRoot.GetComponent<RoadOfTheOldKing.Enemies.EnemyHealthIndicator>().enabled,"the Watcher is a named boss and its overhead bar is off");
             bossUpdate.Invoke(bossBar,null);check(RoadOfTheOldKing.Enemies.BossHealthBar.Engaged==bossBar&&bossBar.BossName=="Broken Watcher","the boss bar shows once it has risen");

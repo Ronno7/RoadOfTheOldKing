@@ -9,7 +9,7 @@ using UnityEngine.UIElements;
 
 namespace RoadOfTheOldKing.UI
 {
-    // A conversation (user, 17 Oct: more engaging than a popup shop): lines type out in a low kit box while the
+    // A conversation, more engaging than a popup shop: lines type out in a low kit box while the
     // world keeps moving and the camera leans in a little, then optional choices. A/Enter finishes a line, then
     // turns it; B/Escape finishes, skips ahead, or leaves at the choices. The speaker owns the content and calls
     // Open/Say; choices run their own actions. Holds a control lease like the other menus.
@@ -79,7 +79,7 @@ namespace RoadOfTheOldKing.UI
             locks.Lock(this); MenuStack.Push(this);
             var zoom = Camera.main != null ? Camera.main.GetComponent<CameraZoom2D>() : null;
             if (zoom != null) zoom.SetOverride(this, closeUpSize);
-            // Framing suspends free look: a look held up before talking left the hero's feet at the box's edge (18 Nov).
+            // Framing suspends free look, so a look held up before talking can't leave the hero's feet at the box's edge.
             if (Camera.main != null && Camera.main.TryGetComponent(out RoadOfTheOldKing.Cameras.CameraFollow2D follow)) follow.SetFraming(this, heroOnScreen);
             Say(say, then);
             return true;

@@ -19,7 +19,7 @@ namespace RoadOfTheOldKing.Enemies
         public float impactShake;
         [Tooltip("Drags a player it can see toward it through the windup, at this speed in units per second. Zero: none.")]
         public float drawSpeed;
-        [Tooltip("An area blow that also hurts other enemies it catches (user, 28 Nov: the boar's charge and the Watcher's slam). They take the hit and the push but never turn on each other.")]
+        [Tooltip("An area blow that also hurts other enemies it catches (the boar's charge, the Watcher's slam). They take the hit and the push but never turn on each other.")]
         public bool hitsEnemies;
     }
 

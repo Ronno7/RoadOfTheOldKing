@@ -51,7 +51,7 @@ namespace RoadOfTheOldKing.Enemies
             if (direction.magnitude > reach ||
                 (direction.sqrMagnitude > .001f && Vector2.Angle(facing, direction) > arc * .5f) || !clear(point)) return false;
             // A full circle (the Watcher's slam) pushes away from its centre wherever the player stands; along the
-            // facing, a player circling behind was pushed into the boss (18 Nov). An arc pushes along its swing.
+            // facing, a player circling behind would be pushed into the boss. An arc pushes along its swing.
             Vector2 push = arc >= 360f && direction.sqrMagnitude > .0001f ? direction.normalized : facing;
             target.Health.ReceiveHit(new CombatHit(source, AttackKind.EnemyMelee, damage, push,
                 knockback, stagger, false, point));

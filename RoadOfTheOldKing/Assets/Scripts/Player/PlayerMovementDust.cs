@@ -8,7 +8,7 @@ namespace RoadOfTheOldKing.Player
     //  Skid: when speed is shed hard (stop, reversal, sharp turn, wall bump, knockback) a cloud is
     //        thrown forward along the old heading, scaled by how fast we were going.
     // Whole-pixel specks, a touch see-through, that keep their footprint and thin out in an ordered dither as they fade,
-    // like the swing smear (user, 29 Nov: "add dithering and slight opacity to player dust effects").
+    // like the swing smear.
     [DefaultExecutionOrder(-100)] // sample before PlayerMovement rewrites the velocity this step
     [DisallowMultipleComponent, RequireComponent(typeof(PlayerMovement), typeof(Rigidbody2D))]
     public sealed class PlayerMovementDust : MonoBehaviour
@@ -18,9 +18,9 @@ namespace RoadOfTheOldKing.Player
         [SerializeField] private Color[] colors = { new Color32(0xDF, 0xC2, 0x91, 0xFF), new Color32(0xF1, 0xDE, 0xB0, 0xFF) };
         [Tooltip("Offset from the transform (ground pivot) to where the feet meet the ground.")]
         [SerializeField] private Vector2 footOffset = new Vector2(0f, 0.06f);
-        [Tooltip("Dust starts this far below the feet, so it kicks up around them instead of over the legs (user, 29 Nov: \"lower it by a few pixels\"). The front and back split stays at the feet.")]
+        [Tooltip("Dust starts this far below the feet, so it kicks up around them instead of over the legs. The front and back split stays at the feet.")]
         [SerializeField, Min(0f)] private float drop = 3f / 16f;
-        [Tooltip("User, 29 Nov: \"slightly more translucent, like 70-80% opacity\".")]
+        [Tooltip("Opacity of the dust; below 1 it is a little see-through.")]
         [SerializeField, Range(0f, 1f)] private float opacity = 0.75f;
 
         [Header("Trail (grows with speed)")]

@@ -38,7 +38,7 @@ namespace RoadOfTheOldKing.Player
             "shoulder. The holds' mirroring puts this side at the sprite's left in every facing. 0 turns the split off.")]
         [SerializeField, Min(0)] private int innerColumns = 9;
         [Tooltip("Per octant (E, NE, N, NW, W, SW, S, SE): tuck the inner blade behind the body. Only the views " +
-            "facing the camera (S, SE); in E and NE the axe stays whole in his right hand, in front of him (user, 16 Nov).")]
+            "facing the camera (S, SE); in E and NE the axe stays whole in his right hand, in front of him.")]
         [SerializeField] private bool[] tuckInnerBlade = { false, false, false, false, false, false, true, true };
 
         private PlayerSpriteAnimator animator;
@@ -176,7 +176,7 @@ namespace RoadOfTheOldKing.Player
         }
 
         // Every hold with a hand grips at hand height (11 px), so the hand sits at one place on the handle in
-        // every facing (user, 23 Nov): on the silhouette edge, except east, which runs in line with his back half.
+        // every facing: on the silhouette edge, except east, which runs in line with his back half.
         // North, north-west and south-west draw the axe behind him with the hand over his cloak; north shows a
         // strip of handle along his right side with the head over his shoulder. West, where his body hides the
         // hand, stands 4 px higher so the head clears his hood. East and west mirror each other. Blades point

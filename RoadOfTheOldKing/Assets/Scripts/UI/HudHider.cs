@@ -5,9 +5,8 @@ using UnityEngine.UIElements;
 
 namespace RoadOfTheOldKing.UI
 {
-    // F2 "Hide HUD": clean frames for screenshots and footage, in every build (user, 23 Nov: "provide the F2 and F3
-    // functions for all builds going forward, then only internal playtesters get access to F4"). F4's Hide HUD toggle uses
-    // the same switch. Hides the HUD and world-space panels (prompts, enemy bars), the old TextMesh labels and the cursor.
+    // F2 "Hide HUD": clean frames for screenshots and footage, in every build. F4's Hide HUD toggle uses
+    // the same switch. Hides the HUD and world-space panels (prompts, enemy bars), legacy TextMesh labels and the cursor.
     // Menus, dialogue and the inscription reader use the pause-menu panel and stay; scene fades stay.
     // Hides each panel's top element, which no game code styles, and re-scans every frame for new panels.
     public sealed class HudHider : MonoBehaviour

@@ -1,5 +1,5 @@
-// Trees bending in the wind (user, 18 Nov: "an RPG world should feel alive"; #99; 29 Nov: whole-pixel moves read as
-// "chunks of a tree jittering around", so the motion is smooth). URP's Sprite-Lit-Default with two additions:
+// Trees bending in the wind, so the world feels alive. The motion is smooth, because whole-pixel steps read as a tree
+// jittering in chunks. URP's Sprite-Lit-Default with two additions:
 //  - the vertex widens the sprite's quad sideways by _Pad pixels, so a leaning crown is never cut off, and finds the
 //    tree's root, so every tree has its own phase;
 //  - the fragment shifts each pixel row of the crown sideways by a continuous amount: none at the crown's base, the most

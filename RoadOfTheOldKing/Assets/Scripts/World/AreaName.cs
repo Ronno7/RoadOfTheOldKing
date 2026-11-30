@@ -63,7 +63,7 @@ namespace RoadOfTheOldKing.World
         }
 
         // Queued while this run hasn't seen it; remembered and saved only once its banner shows (Remember), so a scene
-        // exit crossed while it waits behind another banner doesn't lose it for the save (18 Nov).
+        // exit crossed while it waits behind another banner doesn't lose it for the save.
         private static bool FirstVisit(string name, GameSession game)
         {
             if (game == null) return seenWithoutSession.Add(name);

@@ -186,7 +186,7 @@ namespace RoadOfTheOldKing.EditorTools
             DevPlayFromHere.Disarm();
             ClearSave();
             PlayerPrefs.Save();
-            // Until 18 Nov a Play Mode start scene set in the editor was cleared here for good.
+            // Put back the Play Mode start scene set in the editor, so this session doesn't clear it for good.
             string previous = SessionState.GetString(PreviousStart, "");
             SessionState.EraseString(PreviousStart);
             if (!string.IsNullOrEmpty(previous)) EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(previous);

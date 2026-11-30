@@ -1,6 +1,5 @@
-// Ported 18 Nov from the Tools/Verification snippet ResumePersistenceChecks.cs.txt, logic unchanged: the test runner gives each
-// test an empty Play Mode scene with no GameSession, the setup these checks always needed. Run it from
-// Window > General > Test Runner > PlayMode. The body still reads like the snippet; tidy it when this area is next touched.
+// The test runner gives each test an empty Play Mode scene with no GameSession, the setup these checks need. Run it
+// from Window > General > Test Runner > PlayMode.
 #if UNITY_EDITOR
 using System;
 using System.Linq;
@@ -17,7 +16,7 @@ public sealed class ResumePersistenceTests
         CheckRun.Expect(Run());
     }
 
-    // 18 Nov: the Steam demo and the playtest build share PlayerPrefs on one Windows account. Each profile starting
+    // The Steam demo and the playtest build share PlayerPrefs on one Windows account. Each profile starting
     // over (New Game clears its store) must leave the other's progress, resume point and older keys alone. The keys
     // follow SaveProfile's rule on a disposable root, so no real save is read or written.
     [UnityEngine.TestTools.UnityTest]
@@ -67,7 +66,7 @@ public sealed class ResumePersistenceTests
 
     private static object Run()
     {
-        // Resume persistence under store failure (21 Oct). Empty, unsaved Play Mode scene without a GameSession; run through
+        // Resume persistence under store failure. Empty, unsaved Play Mode scene without a GameSession; run through
         // FixtureRunner (Runner.Skip 0). Builds the GameSession under an inactive holder so its key and legacy list are set
         // before its first Awake (Awake loads, and can migrate, the store), verifies that isolation, then swaps the store for
         // in-memory doubles. The real PlayerPrefsProgressStore is also driven over a split cache/durable backend whose flush
@@ -130,7 +129,7 @@ public sealed class ResumePersistenceTests
             // 1. A failed write keeps the in-memory resume for Continue and stays pending.
             set("failSaves",1);game.RecordResume();
             check(game.HasResumePoint&&writePending()&&stored()==null&&get("saveCalls")==1,"Failed write keeps in-memory resume, marked pending, nothing stored");
-            // 2. The original defect: an unchanged snapshot skipped all later writes. Now the tick's retry repeats it.
+            // 2. An unchanged snapshot must not skip all later writes: the tick's retry repeats the pending one.
             tick();check(get("saveCalls")==1,"Unchanged periodic snapshot adds no extra write of its own");
             retry();check(!writePending()&&stored()!=null&&stored().x==3&&stored().y==4&&get("saveCalls")==2,"Autosave retry stores the pending resume");
             tick();retry();check(get("saveCalls")==2,"Stored, unchanged resume causes no further writes");
@@ -171,7 +170,7 @@ public sealed class ResumePersistenceTests
             set("failSaves",0);
 
             // 5b. A checkpoint (lighting, resting, travel, a scene exit) replaces Continue's spot only once it's saved: a failed
-            // save keeps the last good spot (review, 23 Nov).
+            // save keeps the last good spot.
             Action clearIfSaved=()=>type.GetMethod("ClearResumeIfSaved",flags).Invoke(game,null);
             move(new Vector2(18,4));game.RecordResume();set("failProgressSaves",1);
             type.GetMethod("CaptureAndSave",flags).Invoke(game,new object[]{"Bonfire lit."});clearIfSaved();

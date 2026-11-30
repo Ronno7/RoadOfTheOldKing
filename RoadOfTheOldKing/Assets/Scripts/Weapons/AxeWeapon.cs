@@ -206,8 +206,8 @@ namespace RoadOfTheOldKing.Weapons
         {
             if (!isActiveAndEnabled || State != AxeState.Held || IsThrowing || IsCatching || !owner.CanStartAttack)
                 return false;
-            // Starting needs stamina above zero but costs nothing; the cleave pays on release (user, 22 Oct), so
-            // taps shorter than the minimum charge no longer drain stamina. Only a release makes a cleave, and
+            // Starting needs stamina above zero but costs nothing; the cleave pays on release, so
+            // taps shorter than the minimum charge drain no stamina. Only a release makes a cleave, and
             // charging pauses recovery, so holding or cancelling still cannot earn anything.
             if (!owner.Stamina.TrySpend(0f))
                 return false;
@@ -221,7 +221,7 @@ namespace RoadOfTheOldKing.Weapons
             if (State != AxeState.Charging)
                 return false;
             // The cost follows the charge on the same curve as the damage (half at the shortest cleave, all
-            // at full charge), so a quick cleave never buys more damage per stamina than a full one (user, 28 Oct).
+            // at full charge), so a quick cleave never buys more damage per stamina than a full one.
             float cost = settings.cleaveStaminaCost * Mathf.Lerp(0.5f, 1f, Charge01);
             if (elapsed < settings.minimumCharge || !owner.Stamina.TrySpend(cost))
             {
@@ -320,7 +320,7 @@ namespace RoadOfTheOldKing.Weapons
         }
 
         // This return was the player's own Recall, not an automatic distance return or a script: what a lesson that
-        // teaches Recall waits for (review, 23 Nov: walking away from the lodged axe opened the Tutorial's seal).
+        // teaches Recall waits for (so walking away from the lodged axe doesn't open the Tutorial's seal).
         public bool PlayerRecalled { get; private set; }
 
         // Free Recall: automatic distance returns and scripted sequences.
@@ -460,7 +460,7 @@ namespace RoadOfTheOldKing.Weapons
         private int Exhausted(int damage) => exhaustedAttack ? Mathf.Max(1, Mathf.RoundToInt(damage * settings.exhaustedDamageMultiplier)) : damage;
 
         // Things that bend an outward throw toward a point: the Recall stone draws the axe in before Recall
-        // exists, so a throw at it can never stick out of reach (user, 22 Nov).
+        // exists, so a throw at it can never stick out of reach.
         private static readonly System.Collections.Generic.List<IAxeFlightPull> flightPulls =
             new System.Collections.Generic.List<IAxeFlightPull>();
         public static void AddFlightPull(IAxeFlightPull pull) { if (pull != null && !flightPulls.Contains(pull)) flightPulls.Add(pull); }

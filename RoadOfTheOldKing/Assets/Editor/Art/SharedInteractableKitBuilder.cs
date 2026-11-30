@@ -6,7 +6,7 @@ using static RoadOfTheOldKing.EditorTools.TileKitAssets;
 
 namespace RoadOfTheOldKing.EditorTools
 {
-    // Imports accepted shared interaction art; preserves prefabs and scene wiring.
+    // Imports the shared interaction art; preserves prefabs and scene wiring.
     public static class SharedInteractableKitBuilder
     {
         public const string Root = "Assets/Art/Sprites/World/Shared/Interactables";

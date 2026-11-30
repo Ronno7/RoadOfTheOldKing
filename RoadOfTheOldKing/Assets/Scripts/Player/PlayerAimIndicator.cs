@@ -16,8 +16,7 @@ namespace RoadOfTheOldKing.Player
         [SerializeField, Min(0.01f)] private float strokeWidth = 0.045f;
         [SerializeField] private Color color = new Color(0.96f, 0.89f, 0.66f, 0.9f);
         // Above everything drawn in front of the hero (roof fronts and canopies, "Above Player" maps up to 500) but
-        // under the region atmosphere (1000) and darkness: the chevron is a reading aid, never hidden by scenery
-        // (user, 18 Nov: "aim indicator is getting layered behind the world art").
+        // under the region atmosphere (1000) and darkness: the chevron is a reading aid, never hidden by scenery.
         private const int OverlayOrder = 600;
         private static int OverlayLayer => SortingLayer.NameToID("Player");
         private PlayerCombatController combat;
@@ -77,7 +76,7 @@ namespace RoadOfTheOldKing.Player
         private void Draw(LineRenderer line, Vector3 a, Vector3 b, Vector3 c, float width, int order)
         {
             line.startWidth = line.endWidth = width;
-            // The Player layer, over all standing art (the hero's own body sorts in depth on Standing since 23 Nov).
+            // The Player layer, over all standing art (the hero's own body sorts in depth on Standing).
             line.sortingLayerID = OverlayLayer;
             line.sortingOrder = order;
             line.SetPosition(0, a);

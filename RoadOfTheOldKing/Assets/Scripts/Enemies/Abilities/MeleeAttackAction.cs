@@ -119,8 +119,8 @@ namespace RoadOfTheOldKing.Enemies
             else body.linearVelocity = Vector2.zero;
             // A charge hurts from where its body really is after this step: the body's damping takes its share of the
             // step, and a step that ends the charge (time up, or anything in its path, even a post grazing its shoulder)
-            // doesn't move at all, since Enter zeroes the velocity. Reaching from the planned step hit up to three art
-            // pixels past the drawn warning (18 Nov).
+            // doesn't move at all, since Enter zeroes the velocity. Reaching from the planned step would hit up to three
+            // art pixels past the drawn warning.
             Vector2 reachFrom = next;
             if (IsCharge)
                 reachFrom = blocked || clock.Elapsed >= spec.active ? body.position
@@ -176,9 +176,9 @@ namespace RoadOfTheOldKing.Enemies
             if (other.GetComponentInParent<IEnemy>() != null || other.GetComponentInParent<PlayerHealth>() != null ||
                 other.GetComponentInParent<IHitReceiver>() != null) return false;
             // The wall must be drawn where it was met. Props keep their art beside or under the collider, not
-            // above it: tile props on a sibling map next to a hidden collision map, sprite props on an Art child
-            // (found 15 Nov; boars never stunned on boulders, logs or fences). So look at the collider's own object
-            // and parents, then everything under its parent, for art covering the point just inside the obstacle.
+            // above it: tile props on a sibling map next to a hidden collision map, sprite props on an Art child.
+            // So look at the collider's own object and parents, then everything under its parent, for art covering
+            // the point just inside the obstacle.
             Vector2 point = hit.point + Direction * .1f;
             for (var t = other.transform; t != null; t = t.parent)
             {

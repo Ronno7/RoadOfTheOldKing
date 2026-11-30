@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.World
 {
-    // A lived-in home (22 Oct): a thin column of smoke from the chimney, using the bonfire's emitter and smoke
+    // A lived-in home: a thin column of smoke from the chimney, using the bonfire's emitter and smoke
     // material. Place this on a child at the chimney top; the smoke draws just above the roof it rises from.
     [DisallowMultipleComponent]
     public sealed class ChimneySmoke : MonoBehaviour

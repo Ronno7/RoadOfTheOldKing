@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.Player
 {
-    // The hero's hoodie colour (user, 22 Oct): chosen once per New Game, kept in the save as RRGGBB. EnemyFlash
+    // The hero's hoodie colour: chosen once per New Game, kept in the save as RRGGBB. EnemyFlash
     // recolours the body's blues to it; empty keeps the drawn blue. Recolor is the same rule on the CPU, for previews.
     public static class HoodieColor
     {

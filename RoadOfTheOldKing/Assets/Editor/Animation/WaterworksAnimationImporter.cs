@@ -169,7 +169,7 @@ namespace RoadOfTheOldKing.EditorTools
                     else for (int width = 0; width < 13; width++)
                         for (int phase = 0; phase < 4; phase++)
                         {
-                            // Approved sheet rows 6..18; top 16 pixels form seamless one-unit reaches.
+                            // Sheet rows 6..18; top 16 pixels form seamless one-unit reaches.
                             var frame = new Texture2D(48, 16, TextureFormat.RGBA32, false);
                             try
                             {
@@ -221,7 +221,7 @@ namespace RoadOfTheOldKing.EditorTools
                             try
                             {
                                 var pixels = texture.GetPixels(phase * 96, 0, 96, 52);
-                                // Crop the reviewed waterline downward; retain the fixed frame and bed pivot.
+                                // Crop the waterline downward; retain the fixed frame and bed pivot.
                                 for (int y = 22 - level; y < 52; y++)
                                     for (int x = 0; x < 96; x++) pixels[y * 96 + x] = Color.clear;
                                 frame.SetPixels(pixels); frame.Apply();
@@ -238,7 +238,7 @@ namespace RoadOfTheOldKing.EditorTools
 
         private static void WriteSprites(string destination, Dictionary<string, byte[]> pending, Func<string, Vector2> pivot)
         {
-            // Check every destination before writing; accepted or hand-edited art is never replaced.
+            // Check every destination before writing; existing art that differs is never replaced.
             foreach (var pair in pending)
             {
                 string path = destination + "/" + pair.Key + ".png";

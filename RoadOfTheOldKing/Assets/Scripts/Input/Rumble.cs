@@ -4,7 +4,7 @@ using UnityEngine.InputSystem.LowLevel;
 
 namespace RoadOfTheOldKing.Input
 {
-    // Controller rumble (user, 18 Nov: the game should feel better on a controller). One pulse at a time: a stronger
+    // Controller rumble, so play feels better on a pad. One pulse at a time: a stronger
     // pulse arriving mid-pulse raises both motors and runs to the later end. Only while the controller is the active
     // device; a pause silences it, and losing focus or quitting stops it. Scale is the Vibration setting (0 = off),
     // saved outside the save slot like the other settings.

@@ -11,7 +11,7 @@ using Object = UnityEngine.Object;
 
 namespace RoadOfTheOldKing.EditorTools
 {
-    // Compact twelve-design kit. Approved sample pixels are copied unchanged.
+    // Compact twelve-design kit. Source sample pixels are copied unchanged.
     internal static class MeadowDetailKitBuilder
     {
         internal const string Root = "Assets/Art/Tiles/Shared/DetailDecoration/Meadow";

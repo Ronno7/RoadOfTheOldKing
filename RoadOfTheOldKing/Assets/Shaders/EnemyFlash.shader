@@ -1,6 +1,6 @@
 Shader "RoadOfTheOldKing/EnemyFlash"
 {
-    // Character sprite (player and enemies) with a hit flash. Lit by URP 2D lights like the world around it (22 Oct);
+    // Character sprite (player and enemies) with a hit flash. Lit by URP 2D lights like the world around it;
     // the flash is applied after lighting so it stays a clear, full-strength cue in any light.
     Properties
     {

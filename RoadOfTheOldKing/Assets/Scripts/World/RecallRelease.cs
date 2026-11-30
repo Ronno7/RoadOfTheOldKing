@@ -82,7 +82,7 @@ namespace RoadOfTheOldKing.World
         private void FixedUpdate()
         {
             if (attempt != null && !ValidAttempt()) attempt = null;
-            // Only the player's own Recall: an automatic return after walking away doesn't teach it (review, 23 Nov).
+            // Only the player's own Recall: an automatic return after walking away doesn't teach it.
             if (releaseWhenRecalled && !IsReleased && attempt != null && attempt.State == AxeState.Returning &&
                 attempt.PlayerRecalled && !string.IsNullOrWhiteSpace(progressId)) Release();
             if (!IsMoving) return;

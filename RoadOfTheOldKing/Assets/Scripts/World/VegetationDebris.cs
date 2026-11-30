@@ -35,7 +35,7 @@ namespace RoadOfTheOldKing.World
         public VegetationDebris(Transform parent,VegetationLayout layout,Shader shader)
         {
             Texture atlas=Texture2D.whiteTexture;
-            // Reuse two accepted grass leaves; flowers/reeds also shed these leafy fragments.
+            // Reuse two grass leaves; flowers/reeds also shed these leafy fragments.
             foreach(var species in layout.species)
             {
                 if(species==null||species.leaves==null)continue;

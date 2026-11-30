@@ -3,7 +3,7 @@ using UnityEngine;
 namespace RoadOfTheOldKing.World
 {
     // One bounded smoke emitter, no particle objects or per-frame allocations. Owned by BonfireSpriteView for fires
-    // and by ChimneySmoke for lived-in houses (22 Oct); the flame/material remain unchanged.
+    // and by ChimneySmoke for lived-in houses; it leaves the flame and the shared material untouched.
     internal sealed class BonfireSmoke
     {
         private readonly GameObject root;
@@ -55,7 +55,7 @@ namespace RoadOfTheOldKing.World
             renderer.receiveShadows = false;
         }
 
-        // An upgrade fire's smoke, lit by its gold flame, reads one step lighter (#90).
+        // An upgrade fire's smoke, lit by its gold flame, reads one step lighter.
         public void SetBright(bool bright)
         {
             var block = new MaterialPropertyBlock();

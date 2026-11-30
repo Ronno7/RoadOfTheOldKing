@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.EditorTools
 {
-    // Current placement catalog and the shared native-source sampler. No legacy rebuild command.
+    // Placement catalog and the shared native-source sampler.
     public static class EnvironmentArtCatalog
     {
         public const string Root = "Assets/Art/Tiles/Tutorial/Environment";

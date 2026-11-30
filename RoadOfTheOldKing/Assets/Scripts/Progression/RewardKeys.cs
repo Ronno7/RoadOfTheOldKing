@@ -3,7 +3,7 @@ namespace RoadOfTheOldKing.Progression
     // What a world reward grants. Values are save data (RewardChest serializes them): append only.
     public enum RewardKind { SunShard, HeartFragment, BronzeCoins, Tool }
 
-    // The one owner of reward save keys (17 Oct refactor). Every key below is shipped save data:
+    // The one owner of reward save keys. Every key below is shipped save data:
     // never rename a prefix. Heart fragments keep theirs in HeartFragmentProgression.
     public static class RewardKeys
     {

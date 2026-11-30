@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.Tutorial
 {
-    // A sign read like a Souls message (user, 23 Nov): walk up, press interact, and its lesson shows in a small box at the
+    // A sign read like a Souls message: walk up, press interact, and its lesson shows in a small box at the
     // bottom of the screen, controls drawn as glyphs. The world keeps running; interact again or walk away to close it.
     // Rereadable in any order; it changes nothing.
     [DisallowMultipleComponent]

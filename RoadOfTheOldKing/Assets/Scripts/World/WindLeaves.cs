@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 namespace RoadOfTheOldKing.World
 {
-    // Visual-only wind (user, 18 Nov: "tree sway and occasional visual-only wind"). When the breeze's slow swell crests
+    // Visual-only wind. When the breeze's slow swell crests
     // over a tree (the swell TreeWind.shader sways its crown with), a few leaves lift off the crown and drift east on the
     // breeze, falling and fluttering, then thin out in the dust's ordered dither. Only trees on screen shed leaves, and none
     // with Reduce motion on. Presentation only; nothing is saved.

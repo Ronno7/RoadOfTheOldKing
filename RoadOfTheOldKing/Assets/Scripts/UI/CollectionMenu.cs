@@ -221,7 +221,7 @@ namespace RoadOfTheOldKing.UI
             overlay.Q<Button>("collection-close").text = "Leave";
             ControlGlyphs.Bind(hint, "");
             var rows = new List<PauseMenuAction>();
-            // Finite stock: a bought offer leaves the list (user, 17 Oct) rather than staying as "sold out".
+            // Finite stock: a bought offer leaves the list rather than staying as "sold out".
             foreach (var offer in trader.Offers)
             {
                 if (offer == null || offer.Merchant != trader || offer.IsSold(GameSession.Instance.Progress)) continue;

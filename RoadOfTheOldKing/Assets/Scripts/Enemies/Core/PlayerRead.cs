@@ -37,7 +37,7 @@ namespace RoadOfTheOldKing.Enemies
         }
 
         // A blow actually coming: a light chop or a released cleave. Holding a charge is not one, so
-        // evasion keys on the release rather than the charge start (playtest, 22 Oct).
+        // evasion keys on the release rather than the charge start.
         public bool Striking
         {
             get

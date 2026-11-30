@@ -1,13 +1,14 @@
 namespace RoadOfTheOldKing.Input
 {
-    // The fixed controller layout (user, 16 Oct): Souls-style triggers. Bindings use the generic
+    // The fixed controller layout: Souls-style triggers. Bindings use the generic
     // Gamepad layout, so Xbox, PlayStation and other standard pads all work; ControlLabels shows
-    // Xbox names. Adapters bind these paths beside their keyboard/mouse bindings, so both stay live.
+    // Xbox names, or PlayStation names on a PlayStation pad. Adapters bind these paths beside their
+    // keyboard/mouse bindings, so both stay live.
     public static class GamepadLayout
     {
         public const string Move = "<Gamepad>/leftStick";
         public const string Aim = "<Gamepad>/rightStick";
-        // Dark Souls: tap to dodge (on release), hold to sprint (PlayerMovementInput). The stick click no longer sprints.
+        // Dark Souls: tap to dodge (on release), hold to sprint (PlayerMovementInput).
         public const string Dash = "<Gamepad>/buttonEast";
         public const string LightAttack = "<Gamepad>/rightShoulder";
         public const string Cleave = "<Gamepad>/rightTrigger";

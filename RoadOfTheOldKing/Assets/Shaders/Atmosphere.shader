@@ -1,7 +1,7 @@
 Shader "RoadOfTheOldKing/Atmosphere"
 {
     // World-anchored atmosphere over the finished scene: drifting cloud shade, sunlit breaks, light shafts and mist
-    // that a mask can confine (e.g. to water). The far-edge haze was removed at the user's request (22 Oct). Drawn on one camera-fitted quad
+    // that a mask can confine (e.g. to water). Drawn on one camera-fitted quad
     // above the world and below world UI. Pixel snap and tone steps keep the result on the 16-PPU grid.
     Properties
     {

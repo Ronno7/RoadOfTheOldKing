@@ -3,7 +3,7 @@ using UnityEngine;
 namespace RoadOfTheOldKing.Enemies
 {
     // The attack warning, drawn on the ground (see EnemyAttackGround.shader), each shape following the attack until it locks.
-    // In chalk: a lane with arrows for a charge, a wedge for a swing (user, 3 Nov, chalk chosen; Ghost Steps removed 28 Nov).
+    // In chalk: a lane with arrows for a charge, a wedge for a swing.
     // A heavy enemy draws its own ring or wedge, with cracks.
     // It reads the brain and drives nothing.
     [DisallowMultipleComponent]

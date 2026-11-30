@@ -14,7 +14,7 @@ namespace RoadOfTheOldKing.World
         protected virtual float PickupDistance => 1.5f;
         private readonly List<RaycastHit2D> accessHits = new List<RaycastHit2D>(8);
 
-        // Opt-in for new physical interactions; existing pickups keep their authored behavior.
+        // Opt-in clear-reach check: only pickups that call it need a clear line from the player.
         protected bool HasClearAccess(PlayerHealth player) => WorldAccess.IsClear(player, transform, accessHits);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

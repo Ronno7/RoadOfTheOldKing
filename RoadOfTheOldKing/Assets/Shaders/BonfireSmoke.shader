@@ -2,7 +2,7 @@ Shader "RoadOfTheOldKing/BonfireSmoke"
 {
     Properties
     {
-        // An upgrade fire's smoke, lit by its gold flame, sits one step lighter on the ruin ramp (#90).
+        // An upgrade fire's smoke, lit by its gold flame, sits one step lighter on the ruin ramp.
         [Toggle] _Bright ("Brighter (upgrade fire)", Float) = 0
     }
     SubShader

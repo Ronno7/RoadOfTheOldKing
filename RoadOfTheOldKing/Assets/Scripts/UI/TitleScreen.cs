@@ -10,13 +10,13 @@ using UnityEngine.UIElements;
 
 namespace RoadOfTheOldKing.UI
 {
-    // Title screen (foundation): Continue resumes at the last rest, New Game starts over (confirmed when a
+    // Title screen: Continue resumes at the last rest, New Game starts over (confirmed when a
     // save exists), Settings opens the shared settings page, Quit leaves. Presentation only; GameSession loads the scenes.
     // Keyboard/controller input comes from the PauseMenuInput beside it; Escape or B steps back from the confirmation.
-    // Opening (user, 17 Oct): when the game boots into this scene, the logo waits for any button before the menu
+    // Opening: when the game boots into this scene, the logo waits for any button before the menu
     // appears. New Game plays the text prologue (pages from a TextAsset) before the run starts; Escape/Start skips it.
     // The prologue touches no save: an existing one is only erased when the run actually starts.
-    // After it, the hoodie picker (user, 22 Oct; reworked 15 Nov): swatches plus hue, saturation and brightness bars over a
+    // After it, the hoodie picker: swatches plus hue, saturation and brightness bars over a
     // live preview of the hero, fixed for the run. Settings and the picker are option pages (OptionList).
     [DisallowMultipleComponent, RequireComponent(typeof(UIDocument), typeof(PauseMenuInput))]
     public sealed class TitleScreen : MonoBehaviour, IModalMenu
@@ -39,7 +39,7 @@ namespace RoadOfTheOldKing.UI
         }
 
         [Header("Backdrop")]
-        [Tooltip("The README paintings, cycling behind the logo and menu (user, 15 Nov), at the whole screen-pixel scale that fills the width.")]
+        [Tooltip("The README paintings, cycling behind the logo and menu, at the whole screen-pixel scale that fills the width.")]
         [SerializeField] private Banner[] backdrop = System.Array.Empty<Banner>();
         [SerializeField, Min(1f)] private float backdropHold = 8f;
         [SerializeField, Min(.1f)] private float backdropFade = 1.2f;
@@ -92,7 +92,7 @@ namespace RoadOfTheOldKing.UI
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() { bootScene = null; pressed = false; }
 
-        // Before the first scene's Awake/OnEnable: an AfterSceneLoad hook ran too late, so the gate never showed.
+        // Before the first scene's Awake/OnEnable: an AfterSceneLoad hook runs too late for the gate to show.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void RecordBootScene() => bootScene = SceneManager.GetActiveScene().path;
 
@@ -123,7 +123,7 @@ namespace RoadOfTheOldKing.UI
             if (backdrop.Length > 0) backdropFront.Show(backdrop[0], backdropOpacity);
             // The prologue covers the menu and takes clicks too: a click turns the page like A/Enter.
             prologueRoot.RegisterCallback<PointerDownEvent>(_ => { if (page == Page.Prologue) AdvancePrologue(); });
-            // Any key, button or click opens the menu (onAnyButtonPress), so the prompt says so (user, 22 Nov: "start screen says press enter but any button works").
+            // Any key, button or click opens the menu (onAnyButtonPress), so the prompt says so.
             ControlGlyphs.Bind(press, "Press {anybutton}");
             ControlGlyphs.Bind(root.Q<Label>("prologue-hint"), "{select} Next");
             ControlGlyphs.Bind(root.Q<Label>("prologue-skip"), "{skip} Skip");
@@ -160,8 +160,8 @@ namespace RoadOfTheOldKing.UI
 
         // Rows of the main page that other pages return to.
         private const int NewGameRow = 1, SettingsRow = 2;
-        // The prologue read again from the title's settings (user, 28 Nov; 29 Nov: "it doesnt need to be one of the main
-        // options"): it returns to that row and never touches the save.
+        // The prologue read again from the title's settings rather than the main page: it returns to that row and never
+        // touches the save.
         private bool replayingPrologue;
         private int replayRow;
 
@@ -171,8 +171,8 @@ namespace RoadOfTheOldKing.UI
             page = Page.Press;
             // Hidden but still laid out, so the logo stays put when the menu appears.
             panel.style.visibility = Visibility.Hidden; SetVisible(press, true);
-            // A mouse button reveals on its release: revealed on the press, the release landed on the row now under the
-            // cursor (18 Nov). Keys and pad buttons reveal at once; their submit is guarded by revealedFrame.
+            // A mouse button reveals on its release: revealed on the press, the release would land on the row now under the
+            // cursor. Keys and pad buttons reveal at once; their submit is guarded by revealedFrame.
             anyButton = InputSystem.onAnyButtonPress.CallOnce(control =>
             {
                 if (control.device is Mouse && control is UnityEngine.InputSystem.Controls.ButtonControl button) revealOnRelease = button;
@@ -371,7 +371,7 @@ namespace RoadOfTheOldKing.UI
             RecolorHood();
         }
 
-        // A random cloak (user, 18 Nov: "random color button on color selection screen"), on the bars' own steps and out of
+        // A random cloak, on the bars' own steps and out of
         // their grey and near-black ends, so every roll looks like a pick.
         private void RandomHood()
         {
@@ -520,7 +520,7 @@ namespace RoadOfTheOldKing.UI
 
             // The panel's own scale when it has one; otherwise worked out from its settings the way Unity does, including
             // the screen match mode (the title's panel uses Expand, the smaller of the two ratios; on 21:9 the
-            // width-matched figure left bars at the sides, found 15 Nov).
+            // width-matched figure would leave bars at the sides).
             private float PixelsPerPoint()
             {
                 if (element.panel != null && element.panel.scaledPixelsPerPoint > 0f) return element.panel.scaledPixelsPerPoint;

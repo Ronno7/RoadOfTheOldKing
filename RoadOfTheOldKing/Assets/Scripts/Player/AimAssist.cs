@@ -4,9 +4,9 @@ using UnityEngine;
 
 namespace RoadOfTheOldKing.Player
 {
-    // Controller aim assist (user, 18 Nov: controller only): a committed swing or throw bends toward the live
+    // Aim assist, on a controller only: a committed swing or throw bends toward the live
     // enemy nearest the aim line, within a cone and a range. Enemies only, so puzzle throws and breakables keep
-    // the exact aim. Only enemies in plain view: a wall the axe couldn't pass leaves the aim alone (review, 23 Nov).
+    // the exact aim. Only enemies in plain view: a wall the axe couldn't pass leaves the aim alone.
     // Without a candidate the aim is returned unchanged.
     internal static class AimAssist
     {
