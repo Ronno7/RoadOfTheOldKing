@@ -227,7 +227,7 @@ namespace RoadOfTheOldKing.World
                 float dt=Application.IsPlaying(gameObject)?Time.deltaTime:0f;
                 if(dt>0)
                 {
-                    clock+=dt;
+                    clock=Time.time; // URP's _Time.y, the trees' clock (TreeWind.shader): one breeze, not one per scene load
                     UpdateTouches(dt); debris?.Tick(dt);
                 }
                 if(dt>0)UploadMotion();

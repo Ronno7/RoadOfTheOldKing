@@ -29,6 +29,7 @@ Shader "RoadOfTheOldKing/SluiceDrain"
             #pragma multi_compile_local _ PIXELSNAP_ON
             #pragma multi_compile _ ETC1_EXTERNAL_ALPHA
             #include "UnitySprites.cginc"
+            #include "WaterGlint.hlsl"
             struct drain_v2f
             {
                 float4 vertex : SV_POSITION;
@@ -56,7 +57,10 @@ Shader "RoadOfTheOldKing/SluiceDrain"
             {
                 float2 pixel = floor(IN.world * 16) / 16;
                 float edge = _Waterline + floor((sin(pixel.x * 1.7) + sin(pixel.x * .63)) * 1.5) / 16;
-                fixed4 c = SampleSpriteTexture(IN.texcoord) * IN.color;
+                fixed4 texel = SampleSpriteTexture(IN.texcoord);
+                fixed4 c = texel * IN.color;
+                // The water's glints (WaterSurface) carry on while it recedes.
+                if (texel.a > .5 && GlintWater(texel.rgb) && WaterGlint(IN.world, _Time.y) > .5) c.rgb = GlintTone(texel.rgb) * IN.color.rgb;
                 float2 basinUV=(pixel+.03125-_BasinBounds.xy)/max(_BasinBounds.zw,.001);
                 float inBasin=step(0,basinUV.x)*step(0,basinUV.y)*step(basinUV.x,1)*step(basinUV.y,1);
                 fixed4 bed=tex2D(_BasinDepth,basinUV);

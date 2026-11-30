@@ -527,28 +527,8 @@ namespace RoadOfTheOldKing.EditorTools
                     string family = System.IO.Path.GetFileNameWithoutExtension(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(t.gameObject));
                     if (families.Contains(family)) Project(PathOf(t), Shape(t));
                 }
-                // The arrival and Hayfields forests are stamped Tilemaps, not prefab instances.
-                // Each centre trunk slice owns one tree's foot, elevation and placement jitter.
-                var treeSprites = AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GetAssetPath(
-                    AssetDatabase.LoadAssetAtPath<Tile>("Assets/Art/Tiles/Shared/Environment/Trees/Tiles/Oak_1_0.asset").sprite))
-                    .OfType<Sprite>().Where(s => s.name == "Oak" || s.name == "Birch" || s.name == "Apple_Tree")
-                    .ToDictionary(s => s.name);
-                // Forest-edge bushes (15 Nov) are stamped the same way, one Hedgerow per centre base slice.
-                treeSprites["Hedgerow"] = AssetDatabase.LoadAllAssetsAtPath("Assets/Art/Tiles/Tutorial/Environment/TutorialStructures16.png")
-                    .OfType<Sprite>().Single(s => s.name == "Hedgerow");
-                foreach (var map in maps.Where(m => (m.name == "Forest trunks" || m.name == "Forest edge undergrowth") && m.gameObject.activeInHierarchy &&
-                    m.GetComponent<TilemapRenderer>() != null && m.GetComponent<TilemapRenderer>().enabled))
-                    foreach (var c in map.cellBounds.allPositionsWithin)
-                    {
-                        var slice = map.GetSprite(c);
-                        if (slice == null || !slice.name.EndsWith("_1_0", StringComparison.Ordinal)) continue;
-                        if (!treeSprites.TryGetValue(slice.name.Substring(0, slice.name.Length - 4), out var sprite)) continue;
-                        var shape = new HashSet<Vector2Int>();
-                        AddSprite(shape, sprite, map.transform.localToWorldMatrix *
-                            Matrix4x4.Translate(map.CellToLocal(c) + map.tileAnchor) * map.GetTransformMatrix(c) *
-                            Matrix4x4.Translate(new Vector3((sprite.pivot.x - 24) / Ppu, (sprite.pivot.y - 8) / Ppu)));
-                        Project(PathOf(map.transform) + " " + c, shape);
-                    }
+                // Every tree and forest-edge bush is a prefab instance (29 Nov: the painted forests and undergrowth were
+                // rebuilt as real ones), projected above with the other families.
                 foreach (var r in world.Find("Gameplay").GetComponentsInChildren<SpriteRenderer>(true))
                 {
                     if (!r.enabled || !r.gameObject.activeInHierarchy || r.sprite == null) continue;
@@ -690,25 +670,8 @@ namespace RoadOfTheOldKing.EditorTools
                     if (renderer != null && renderer.enabled && renderer.gameObject.activeInHierarchy && renderer.sprite != null)
                         Project(PathOf(baseTransform), Shape(baseTransform), true);
                 }
-                // Trunk slices identify individual trees even where neighboring crowns overwrite
-                // slices. A whole row can straddle different elevations, so it cannot share a foot.
-                var treeSprites = AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GetAssetPath(
-                    AssetDatabase.LoadAssetAtPath<Tile>("Assets/Art/Tiles/Shared/Environment/Trees/Tiles/Oak_1_0.asset").sprite))
-                    .OfType<Sprite>().Where(s => s.name == "Oak" || s.name == "Birch").ToDictionary(s => s.name);
-                treeSprites["Hedgerow"] = AssetDatabase.LoadAllAssetsAtPath("Assets/Art/Tiles/Tutorial/Environment/TutorialStructures16.png")
-                    .OfType<Sprite>().Single(s => s.name == "Hedgerow");
-                Transform woodland = Deep(world, "Boundary Woodland"), backdrop = Deep(world, "Camera Backdrop - scenery only");
-                foreach (var map in maps.Where(m => m.transform.parent == woodland || m.transform.parent == backdrop))
-                    foreach (var c in map.cellBounds.allPositionsWithin)
-                    {
-                        var slice = map.GetSprite(c);
-                        if (slice == null || !slice.name.EndsWith("_1_0")) continue;
-                        var sprite = treeSprites[slice.name.Substring(0, slice.name.Length - 4)];
-                        var shape = new HashSet<Vector2Int>();
-                        AddSprite(shape, sprite, map.transform.localToWorldMatrix * Matrix4x4.Translate(
-                            map.CellToLocal(c) + map.tileAnchor + new Vector3((sprite.pivot.x - 24) / Ppu, (sprite.pivot.y - 8) / Ppu)));
-                        Project(PathOf(map.transform) + " " + c, shape);
-                    }
+                // Every tree and undergrowth bush is a prefab instance (29 Nov: the painted woodland, backdrop and hedges were
+                // rebuilt as real ones), projected above with the other families.
                 foreach (var r in world.GetComponentsInChildren<SpriteRenderer>(true))
                     if (r.enabled && r.gameObject.activeInHierarchy && r.sprite != null &&
                         (r.sprite.name == "Target_New" || r.sprite.name == "Target_Worn" || r.sprite.name == "Practice_Dummy" ||
@@ -716,8 +679,8 @@ namespace RoadOfTheOldKing.EditorTools
                         Project(PathOf(r.transform), Shape(r.transform));
                 Project("Recall stone", Shape(Deep(world, "Recall Stone")));
                 var gate = Deep(world, "Recall Seal Gate");
+                // The arch replaced the masonry surrounds (#102, 24 Nov); its shadow covers what their footprint did.
                 Project("Seal arch", Shape(gate.Find("Seal arch")));
-                Footprint(Shape(gate.Find("Masonry surrounds")));
                 Project("Opening gate", Shape(gate.Find("Sealed timber gate")), false, gate, true, "Gate-shadow");
                 var controller = new SerializedObject(gate.GetComponent<RoadOfTheOldKing.Tutorial.RecallSealGate>());
                 controller.FindProperty("groundShadow").objectReferenceValue = gate.Find("Gate-shadow").GetComponent<SpriteRenderer>();

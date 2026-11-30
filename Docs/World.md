@@ -41,12 +41,12 @@ Art and collision are independent: a water or cliff tile isn't an obstacle until
 | Environment | Trees, buildings, rocks, ruins |
 | Detail / Decoration | Ground accents, small props |
 | Collision | Invisible boundaries and footprints |
-| Above Player | Forest canopy, lintels, bridge rails |
+| Above Player | Lintels, bridge rails |
 | Gameplay / Encounters | GameObjects: pickups, puzzles, bonfires, enemies |
 
 Every scene shares one hierarchy. The region root (a Grid) holds `Collision`, the ground and path maps, `Terrain`, `Scenery`, `Gameplay`, `Encounters` and editor-only `Authoring` guides. `Player`, `Game Session`, `Cameras` and `Lighting` sit at the scene root.
 
-Props, buildings and single trees are prefabs with one sprite and a collision footprint. Everything that stands sorts on one **Standing** layer by where it meets the ground (`Depth`: one-pixel rows, a slot and a fixed tiebreak), so nothing swaps as the hero walks: `WorldPropDepth` places props, bush and wall tile maps tile by tile; forests painted as tile maps stay tile maps for painting, collision and shadows, but in play `ForestStamps` draws each tree as one sprite at its ground line; the hero and enemies sort by their feet (`HeroDepth`, `ActorDepth`). Only the pieces the hero walks under (bridge rails, the Lowlands' old arches, door lintels) keep an overhead layer.
+Props, buildings and every tree and hedge, forests included, are prefabs with one sprite and a collision footprint. Everything that stands sorts on one **Standing** layer by where it meets the ground (`Depth`: one-pixel rows, a slot and a fixed tiebreak), so nothing swaps as the hero walks: `WorldPropDepth` places props once (trees never move, so they settle and stop), and wall tile maps tile by tile; the hero and enemies sort by their feet (`HeroDepth`, `ActorDepth`). Trees and hedges sway on the grass's breeze (`TreeWind.shader`). Only the pieces the hero walks under (bridge rails, the Lowlands' old arches, door lintels) keep an overhead layer.
 
 ## Elevation
 
@@ -73,6 +73,7 @@ Art is native 16×16 at 16 pixels per unit, point filtered. RuleTiles pick the r
 ## Water
 
 - **Animated tiles:** ripples, falls and foam each loop four frames with no custom script.
+- **Glints:** `WaterSurface.shader` draws short dashes of the next lighter water tone that grow, shrink and drift on the breeze; it touches only the water palette, so banks stay exact.
 - **Draining:** `SluiceWaterReveal` retreats the water by a baked bed-depth map, so shallow edges appear first. It's a shader over the existing art rather than a fluid simulation. Collision swaps when the reveal ends, and rest or load settles straight to the saved state.
 
 ## Interactive vegetation

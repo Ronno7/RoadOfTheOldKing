@@ -1,0 +1,1469 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17eaa39b64de89d46bffdf8a6a0704a2, type: 3}
+  m_Name: PlaygroundVegetation
+  m_EditorClassIdentifier: RoadOfTheOldKing::RoadOfTheOldKing.World.VegetationLayout
+  density: {fileID: 0}
+  origin: {x: 0, y: 0}
+  seed: 2911
+  species:
+  - leaves:
+    - sprite: {fileID: 114144901, guid: 0d3d501988b4ace46892881628c3eca3, type: 3}
+      offset: {x: -0.03125, y: 0}
+      restAngle: 4
+      phaseOffset: 0
+      flipX: 0
+    - sprite: {fileID: 1564539887, guid: 0d3d501988b4ace46892881628c3eca3, type: 3}
+      offset: {x: 0.03125, y: 0}
+      restAngle: -6
+      phaseOffset: 0.7
+      flipX: 0
+    flexibility: 1
+    debrisColor: {r: 0.49803922, g: 0.61960787, b: 0.49411765, a: 1}
+  - leaves:
+    - sprite: {fileID: 1523964933, guid: 0d3d501988b4ace46892881628c3eca3, type: 3}
+      offset: {x: -0.03125, y: 0}
+      restAngle: 3
+      phaseOffset: 0.2
+      flipX: 0
+    - sprite: {fileID: -1647900331, guid: 0d3d501988b4ace46892881628c3eca3, type: 3}
+      offset: {x: 0.03125, y: 0}
+      restAngle: -5
+      phaseOffset: 1
+      flipX: 0
+    flexibility: 1
+    debrisColor: {r: 0.49803922, g: 0.61960787, b: 0.49411765, a: 1}
+  - leaves:
+    - sprite: {fileID: 1804716582, guid: 0d3d501988b4ace46892881628c3eca3, type: 3}
+      offset: {x: 0, y: 0}
+      restAngle: 0
+      phaseOffset: 0
+      flipX: 0
+    flexibility: 0.4
+    debrisColor: {r: 0.3764706, g: 0.44705883, b: 0.3019608, a: 1}
+  - leaves:
+    - sprite: {fileID: 114144901, guid: 0d3d501988b4ace46892881628c3eca3, type: 3}
+      offset: {x: -0.0625, y: 0}
+      restAngle: 8
+      phaseOffset: 0.4
+      flipX: 0
+    - sprite: {fileID: -1647900331, guid: 0d3d501988b4ace46892881628c3eca3, type: 3}
+      offset: {x: 0.0625, y: 0}
+      restAngle: -10
+      phaseOffset: 1.3
+      flipX: 0
+    flexibility: 1
+    debrisColor: {r: 0.49803922, g: 0.61960787, b: 0.49411765, a: 1}
+  - leaves:
+    - sprite: {fileID: 603266353, guid: 0d3d501988b4ace46892881628c3eca3, type: 3}
+      offset: {x: 0, y: 0}
+      restAngle: 0
+      phaseOffset: 0.3
+      flipX: 0
+    flexibility: 0.65
+    debrisColor: {r: 0.30980393, g: 0.4392157, b: 0.3137255, a: 1}
+  plants:
+  - position: {x: -35.4375, y: -6.5}
+    species: 0
+    phase: 5.3122725
+  - position: {x: -33.4375, y: -6.8125}
+    species: 1
+    phase: 3.010122
+  - position: {x: -32.8125, y: -6.4375}
+    species: 3
+    phase: 6.1479707
+  - position: {x: -28.25, y: -6.625}
+    species: 1
+    phase: 4.359636
+  - position: {x: -26.25, y: -6.375}
+    species: 0
+    phase: 0.39874676
+  - position: {x: -25.625, y: -6.1875}
+    species: 2
+    phase: 4.0777497
+  - position: {x: -24.6875, y: -6.3125}
+    species: 1
+    phase: 5.306899
+  - position: {x: -22.1875, y: -6.75}
+    species: 0
+    phase: 1.8061091
+  - position: {x: -20.0625, y: -6.8125}
+    species: 2
+    phase: 3.8862517
+  - position: {x: -18.8125, y: -6.3125}
+    species: 0
+    phase: 0.41874388
+  - position: {x: -18.4375, y: -6.6875}
+    species: 1
+    phase: 0.04487435
+  - position: {x: -17.9375, y: -6.25}
+    species: 1
+    phase: 1.9533315
+  - position: {x: -17.0625, y: -6.3125}
+    species: 0
+    phase: 5.790468
+  - position: {x: -16.5, y: -6.375}
+    species: 0
+    phase: 3.383063
+  - position: {x: -13.8125, y: -6.25}
+    species: 1
+    phase: 5.3019404
+  - position: {x: -13.0625, y: -6.3125}
+    species: 1
+    phase: 5.8015466
+  - position: {x: -12.6875, y: -6.5625}
+    species: 0
+    phase: 1.3990178
+  - position: {x: -12, y: -6.1875}
+    species: 0
+    phase: 2.5382311
+  - position: {x: -10.4375, y: -6.6875}
+    species: 0
+    phase: 4.2098823
+  - position: {x: -9.4375, y: -6.5625}
+    species: 0
+    phase: 1.0078278
+  - position: {x: -8.625, y: -6.75}
+    species: 0
+    phase: 0.027175102
+  - position: {x: -34.6875, y: -5.625}
+    species: 0
+    phase: 5.569123
+  - position: {x: -34.5, y: -5.6875}
+    species: 0
+    phase: 0.8575013
+  - position: {x: -33.6875, y: -5.5}
+    species: 0
+    phase: 2.5271978
+  - position: {x: -32.5625, y: -5.5625}
+    species: 0
+    phase: 2.9627082
+  - position: {x: -29.4375, y: -5.9375}
+    species: 0
+    phase: 3.4553108
+  - position: {x: -27, y: -6.0625}
+    species: 0
+    phase: 0.3337372
+  - position: {x: -26.4375, y: -6}
+    species: 3
+    phase: 5.5619926
+  - position: {x: -24.1875, y: -5.625}
+    species: 2
+    phase: 6.151656
+  - position: {x: -23, y: -5.9375}
+    species: 0
+    phase: 4.271475
+  - position: {x: -21.8125, y: -5.8125}
+    species: 0
+    phase: 1.8758734
+  - position: {x: -20, y: -5.5}
+    species: 4
+    phase: 2.492468
+  - position: {x: -18.9375, y: -6.0625}
+    species: 2
+    phase: 2.9537153
+  - position: {x: -17.8125, y: -5.625}
+    species: 1
+    phase: 1.4759051
+  - position: {x: -17.125, y: -5.5625}
+    species: 1
+    phase: 4.6630015
+  - position: {x: -14.625, y: -6}
+    species: 0
+    phase: 2.6250708
+  - position: {x: -13.4375, y: -5.8125}
+    species: 0
+    phase: 4.0182333
+  - position: {x: -11.125, y: -5.625}
+    species: 0
+    phase: 5.792238
+  - position: {x: -10.5, y: -5.625}
+    species: 0
+    phase: 6.009418
+  - position: {x: -9.6875, y: -5.625}
+    species: 0
+    phase: 4.8541265
+  - position: {x: -9.25, y: -5.9375}
+    species: 1
+    phase: 3.516388
+  - position: {x: -8.1875, y: -5.6875}
+    species: 0
+    phase: 5.2032614
+  - position: {x: -6.9375, y: -5.75}
+    species: 0
+    phase: 3.0138133
+  - position: {x: -35.375, y: -4.9375}
+    species: 2
+    phase: 0.11139904
+  - position: {x: -34.0625, y: -4.8125}
+    species: 2
+    phase: 1.2466488
+  - position: {x: -33.5, y: -5}
+    species: 3
+    phase: 1.2507999
+  - position: {x: -31.8125, y: -5.25}
+    species: 1
+    phase: 3.9645143
+  - position: {x: -31.375, y: -5.1875}
+    species: 0
+    phase: 5.227591
+  - position: {x: -30.625, y: -5.125}
+    species: 1
+    phase: 5.5464873
+  - position: {x: -29.875, y: -4.875}
+    species: 0
+    phase: 1.2457916
+  - position: {x: -28.75, y: -5}
+    species: 1
+    phase: 5.649905
+  - position: {x: -27, y: -5.125}
+    species: 0
+    phase: 3.2316775
+  - position: {x: -26.625, y: -5.1875}
+    species: 0
+    phase: 2.0897386
+  - position: {x: -25.5625, y: -5.0625}
+    species: 1
+    phase: 2.9217896
+  - position: {x: -23, y: -5.0625}
+    species: 0
+    phase: 3.1662593
+  - position: {x: -19.9375, y: -5.0625}
+    species: 0
+    phase: 0.332276
+  - position: {x: -18.875, y: -5}
+    species: 1
+    phase: 2.275525
+  - position: {x: -18.625, y: -5.3125}
+    species: 0
+    phase: 3.9633012
+  - position: {x: -17.4375, y: -5.375}
+    species: 0
+    phase: 4.1958747
+  - position: {x: -17.25, y: -5.3125}
+    species: 0
+    phase: 5.546996
+  - position: {x: -13.3125, y: -5.0625}
+    species: 0
+    phase: 4.258056
+  - position: {x: -12, y: -4.875}
+    species: 0
+    phase: 1.9330767
+  - position: {x: -10.75, y: -4.875}
+    species: 0
+    phase: 1.3541503
+  - position: {x: -7.8125, y: -4.8125}
+    species: 0
+    phase: 3.007589
+  - position: {x: -6.8125, y: -4.9375}
+    species: 0
+    phase: 1.8117545
+  - position: {x: -35, y: -4.5625}
+    species: 0
+    phase: 4.782475
+  - position: {x: -34.25, y: -4.4375}
+    species: 0
+    phase: 1.2895526
+  - position: {x: -33.5, y: -4.625}
+    species: 0
+    phase: 2.976497
+  - position: {x: -32.3125, y: -4.3125}
+    species: 0
+    phase: 3.5463884
+  - position: {x: -30.125, y: -4.375}
+    species: 1
+    phase: 4.8005104
+  - position: {x: -29.3125, y: -4.1875}
+    species: 1
+    phase: 4.4633913
+  - position: {x: -28.375, y: -4.5625}
+    species: 0
+    phase: 2.0569465
+  - position: {x: -27.5625, y: -4.5}
+    species: 0
+    phase: 0.2261153
+  - position: {x: -27.1875, y: -4.375}
+    species: 1
+    phase: 2.1468327
+  - position: {x: -26.3125, y: -4.5625}
+    species: 0
+    phase: 0.044593774
+  - position: {x: -25.4375, y: -4.1875}
+    species: 0
+    phase: 1.8226166
+  - position: {x: -24.75, y: -4.4375}
+    species: 0
+    phase: 4.9555526
+  - position: {x: -24, y: -4.375}
+    species: 0
+    phase: 3.2003372
+  - position: {x: -23.5, y: -4.1875}
+    species: 0
+    phase: 4.4011025
+  - position: {x: -22.5625, y: -4.3125}
+    species: 1
+    phase: 1.9907377
+  - position: {x: -21.8125, y: -4.125}
+    species: 0
+    phase: 1.3795593
+  - position: {x: -19.0625, y: -4.4375}
+    species: 0
+    phase: 3.2885313
+  - position: {x: -16.75, y: -4.5625}
+    species: 1
+    phase: 1.480785
+  - position: {x: -14.5, y: -4.1875}
+    species: 1
+    phase: 3.2271938
+  - position: {x: -13.875, y: -4.25}
+    species: 1
+    phase: 5.5082
+  - position: {x: -12.75, y: -4.1875}
+    species: 3
+    phase: 2.292014
+  - position: {x: -11.9375, y: -4.125}
+    species: 0
+    phase: 3.528433
+  - position: {x: -9.625, y: -4.25}
+    species: 0
+    phase: 4.131846
+  - position: {x: -9.125, y: -4.4375}
+    species: 1
+    phase: 5.112396
+  - position: {x: -8.625, y: -4.4375}
+    species: 1
+    phase: 0.3035051
+  - position: {x: -7.75, y: -4.0625}
+    species: 0
+    phase: 3.1108377
+  - position: {x: -6.6875, y: -4.5}
+    species: 1
+    phase: 4.201832
+  - position: {x: -6, y: -4.0625}
+    species: 1
+    phase: 4.1085577
+  - position: {x: -34, y: -3.6875}
+    species: 0
+    phase: 3.4628036
+  - position: {x: -32.875, y: -3.625}
+    species: 0
+    phase: 1.0723103
+  - position: {x: -31.375, y: -3.875}
+    species: 1
+    phase: 5.650874
+  - position: {x: -30.625, y: -3.875}
+    species: 0
+    phase: 1.0192629
+  - position: {x: -29.625, y: -3.75}
+    species: 1
+    phase: 5.0171423
+  - position: {x: -28.375, y: -3.9375}
+    species: 0
+    phase: 6.266199
+  - position: {x: -27.875, y: -3.875}
+    species: 0
+    phase: 4.104703
+  - position: {x: -27.0625, y: -3.5625}
+    species: 2
+    phase: 5.77588
+  - position: {x: -26.3125, y: -3.6875}
+    species: 0
+    phase: 0.05626386
+  - position: {x: -25.875, y: -3.6875}
+    species: 2
+    phase: 5.695471
+  - position: {x: -24.9375, y: -3.6875}
+    species: 1
+    phase: 3.8065577
+  - position: {x: -23.4375, y: -3.625}
+    species: 0
+    phase: 1.9814373
+  - position: {x: -21.75, y: -3.9375}
+    species: 3
+    phase: 3.7313054
+  - position: {x: -21.1875, y: -3.875}
+    species: 0
+    phase: 2.2460084
+  - position: {x: -20.5, y: -3.625}
+    species: 1
+    phase: 1.8001465
+  - position: {x: -19.6875, y: -3.625}
+    species: 1
+    phase: 5.651642
+  - position: {x: -16.6875, y: -3.875}
+    species: 0
+    phase: 2.5310855
+  - position: {x: -14.9375, y: -3.375}
+    species: 0
+    phase: 0.55054176
+  - position: {x: -13.5625, y: -3.75}
+    species: 0
+    phase: 2.9703484
+  - position: {x: -12.8125, y: -3.4375}
+    species: 0
+    phase: 3.4204733
+  - position: {x: -10.625, y: -3.625}
+    species: 1
+    phase: 2.450249
+  - position: {x: -9.4375, y: -3.3125}
+    species: 2
+    phase: 5.660743
+  - position: {x: -9, y: -3.3125}
+    species: 1
+    phase: 5.3463755
+  - position: {x: -8.625, y: -3.8125}
+    species: 0
+    phase: 3.5738754
+  - position: {x: -7.375, y: -3.9375}
+    species: 2
+    phase: 4.1453404
+  - position: {x: -6.6875, y: -3.8125}
+    species: 4
+    phase: 3.2262125
+  - position: {x: -6.4375, y: -3.5625}
+    species: 0
+    phase: 0.11982794
+  - position: {x: -34.1875, y: -2.6875}
+    species: 0
+    phase: 4.357283
+  - position: {x: -30.5625, y: -2.875}
+    species: 1
+    phase: 0.0054493407
+  - position: {x: -29.875, y: -2.6875}
+    species: 0
+    phase: 3.6665275
+  - position: {x: -24.0625, y: -2.6875}
+    species: 1
+    phase: 0.4157825
+  - position: {x: -20, y: -3.0625}
+    species: 0
+    phase: 0.5133815
+  - position: {x: -19.1875, y: -2.875}
+    species: 3
+    phase: 0.1176761
+  - position: {x: -17.0625, y: -2.875}
+    species: 0
+    phase: 2.0791984
+  - position: {x: -16.125, y: -2.8125}
+    species: 1
+    phase: 1.1785527
+  - position: {x: -14.875, y: -2.6875}
+    species: 0
+    phase: 4.7595115
+  - position: {x: -12.0625, y: -3}
+    species: 1
+    phase: 4.086081
+  - position: {x: -11.25, y: -2.6875}
+    species: 0
+    phase: 2.1780467
+  - position: {x: -10.6875, y: -2.875}
+    species: 1
+    phase: 6.0949726
+  - position: {x: -9.75, y: -2.625}
+    species: 1
+    phase: 3.1199288
+  - position: {x: -8.5, y: -2.625}
+    species: 0
+    phase: 1.1073537
+  - position: {x: -7.875, y: -2.625}
+    species: 1
+    phase: 5.74689
+  - position: {x: -6.125, y: -2.9375}
+    species: 0
+    phase: 6.003192
+  - position: {x: -33.25, y: -2.5}
+    species: 0
+    phase: 5.628332
+  - position: {x: -32.625, y: -2.0625}
+    species: 1
+    phase: 1.3609444
+  - position: {x: -29.9375, y: -2.125}
+    species: 0
+    phase: 3.9370544
+  - position: {x: -29.4375, y: -1.875}
+    species: 2
+    phase: 4.6098866
+  - position: {x: -28.5625, y: -2.375}
+    species: 0
+    phase: 2.2185147
+  - position: {x: -21.125, y: -2.3125}
+    species: 4
+    phase: 0.8409501
+  - position: {x: -19.25, y: -2}
+    species: 0
+    phase: 1.6080579
+  - position: {x: -18.3125, y: -2.3125}
+    species: 0
+    phase: 0.6933199
+  - position: {x: -17.0625, y: -1.9375}
+    species: 0
+    phase: 3.8724976
+  - position: {x: -16.25, y: -1.875}
+    species: 1
+    phase: 3.3560061
+  - position: {x: -15.375, y: -1.9375}
+    species: 1
+    phase: 0.98217213
+  - position: {x: -10.5625, y: -2.0625}
+    species: 0
+    phase: 3.8194737
+  - position: {x: -10.0625, y: -1.9375}
+    species: 1
+    phase: 3.8599093
+  - position: {x: -9.1875, y: -2.3125}
+    species: 0
+    phase: 4.76293
+  - position: {x: -8.5, y: -2.1875}
+    species: 0
+    phase: 6.0783005
+  - position: {x: -7.875, y: -2.4375}
+    species: 0
+    phase: 3.11607
+  - position: {x: -6.625, y: -2.1875}
+    species: 1
+    phase: 0.3447934
+  - position: {x: -5.9375, y: -2.1875}
+    species: 3
+    phase: 3.8357902
+  - position: {x: -34.375, y: -1.625}
+    species: 2
+    phase: 0.91816163
+  - position: {x: -31.1875, y: -1.3125}
+    species: 0
+    phase: 1.3996555
+  - position: {x: -30.5625, y: -1.3125}
+    species: 0
+    phase: 3.0507789
+  - position: {x: -29.8125, y: -1.4375}
+    species: 0
+    phase: 6.043659
+  - position: {x: -29.375, y: -1.375}
+    species: 3
+    phase: 5.1538424
+  - position: {x: -28.75, y: -1.625}
+    species: 1
+    phase: 2.8362002
+  - position: {x: -27.4375, y: -1.5}
+    species: 1
+    phase: 3.7915406
+  - position: {x: -27.25, y: -1.625}
+    species: 0
+    phase: 4.025909
+  - position: {x: -26.3125, y: -1.5}
+    species: 0
+    phase: 3.1617765
+  - position: {x: -25.8125, y: -1.4375}
+    species: 1
+    phase: 1.7336378
+  - position: {x: -23.75, y: -1.5625}
+    species: 1
+    phase: 3.1817605
+  - position: {x: -21.5625, y: -1.4375}
+    species: 0
+    phase: 1.109508
+  - position: {x: -18.625, y: -1.6875}
+    species: 1
+    phase: 2.342752
+  - position: {x: -17.5, y: -1.4375}
+    species: 1
+    phase: 0.7769197
+  - position: {x: -16.6875, y: -1.5625}
+    species: 0
+    phase: 3.2106605
+  - position: {x: -14.125, y: -1.5625}
+    species: 0
+    phase: 5.1494427
+  - position: {x: -12.6875, y: -1.625}
+    species: 1
+    phase: 3.7699578
+  - position: {x: -12.25, y: -1.25}
+    species: 4
+    phase: 6.197988
+  - position: {x: -11, y: -1.625}
+    species: 2
+    phase: 0.07233934
+  - position: {x: -10.625, y: -1.1875}
+    species: 0
+    phase: 0.24282286
+  - position: {x: -10, y: -1.125}
+    species: 0
+    phase: 5.380448
+  - position: {x: -9.125, y: -1.5}
+    species: 0
+    phase: 2.0356522
+  - position: {x: -7.3125, y: -1.25}
+    species: 1
+    phase: 4.0546656
+  - position: {x: -5.9375, y: -1.375}
+    species: 1
+    phase: 0.27767253
+  - position: {x: -32.5625, y: -0.5}
+    species: 1
+    phase: 3.4544296
+  - position: {x: -32.1875, y: -0.75}
+    species: 4
+    phase: 2.7422798
+  - position: {x: -31.5, y: -0.8125}
+    species: 0
+    phase: 1.7375184
+  - position: {x: -30.75, y: -0.75}
+    species: 1
+    phase: 5.8465405
+  - position: {x: -29.6875, y: -0.625}
+    species: 0
+    phase: 4.5980797
+  - position: {x: -29.25, y: -0.5625}
+    species: 0
+    phase: 5.443622
+  - position: {x: -28.75, y: -0.625}
+    species: 0
+    phase: 0.34862286
+  - position: {x: -25.1875, y: -0.75}
+    species: 1
+    phase: 5.777064
+  - position: {x: -22.1875, y: -0.6875}
+    species: 0
+    phase: 4.174904
+  - position: {x: -21.125, y: -0.5625}
+    species: 0
+    phase: 2.0440505
+  - position: {x: -20.375, y: -0.625}
+    species: 3
+    phase: 1.8129445
+  - position: {x: -19.9375, y: -0.5}
+    species: 1
+    phase: 4.8301854
+  - position: {x: -18.9375, y: -0.5625}
+    species: 0
+    phase: 0.82115513
+  - position: {x: -17.4375, y: -0.6875}
+    species: 1
+    phase: 0.20233952
+  - position: {x: -16.4375, y: -0.9375}
+    species: 0
+    phase: 5.1838284
+  - position: {x: -14.5625, y: -0.875}
+    species: 0
+    phase: 3.2161603
+  - position: {x: -12.0625, y: -0.9375}
+    species: 0
+    phase: 1.1822786
+  - position: {x: -11.0625, y: -0.4375}
+    species: 1
+    phase: 5.404092
+  - position: {x: -10.6875, y: -0.8125}
+    species: 1
+    phase: 4.835336
+  - position: {x: -9, y: -0.8125}
+    species: 1
+    phase: 1.9536262
+  - position: {x: -8.5625, y: -0.9375}
+    species: 0
+    phase: 5.160167
+  - position: {x: -7.6875, y: -0.625}
+    species: 0
+    phase: 3.6737509
+  - position: {x: -7, y: -0.4375}
+    species: 0
+    phase: 4.6106944
+  - position: {x: -34.75, y: 0.1875}
+    species: 0
+    phase: 6.21046
+  - position: {x: -33.9375, y: 0.25}
+    species: 0
+    phase: 5.747672
+  - position: {x: -33.6875, y: 0.25}
+    species: 1
+    phase: 0.8741674
+  - position: {x: -32.6875, y: 0.3125}
+    species: 3
+    phase: 4.8241777
+  - position: {x: -31.9375, y: 0.1875}
+    species: 0
+    phase: 1.3188481
+  - position: {x: -31.625, y: -0.25}
+    species: 0
+    phase: 1.1179769
+  - position: {x: -30.9375, y: 0.25}
+    species: 0
+    phase: 1.6680462
+  - position: {x: -30.1875, y: -0.125}
+    species: 0
+    phase: 1.864356
+  - position: {x: -29.0625, y: 0.1875}
+    species: 0
+    phase: 4.780398
+  - position: {x: -26.8125, y: -0.25}
+    species: 0
+    phase: 0.08460337
+  - position: {x: -26.5625, y: 0.125}
+    species: 3
+    phase: 4.914143
+  - position: {x: -25.6875, y: 0.3125}
+    species: 1
+    phase: 1.7517818
+  - position: {x: -24.625, y: 0.1875}
+    species: 0
+    phase: 1.778297
+  - position: {x: -23.6875, y: 0.25}
+    species: 0
+    phase: 3.5786476
+  - position: {x: -22.8125, y: -0.0625}
+    species: 1
+    phase: 2.0194948
+  - position: {x: -21.1875, y: -0.1875}
+    species: 3
+    phase: 4.118334
+  - position: {x: -19.9375, y: 0.25}
+    species: 0
+    phase: 3.0286162
+  - position: {x: -18.8125, y: 0.1875}
+    species: 1
+    phase: 5.8027816
+  - position: {x: -18.125, y: 0.1875}
+    species: 0
+    phase: 0.8898661
+  - position: {x: -17.5, y: 0}
+    species: 1
+    phase: 3.279685
+  - position: {x: -15.6875, y: 0}
+    species: 0
+    phase: 3.9431486
+  - position: {x: -14.5625, y: -0}
+    species: 1
+    phase: 0.037099216
+  - position: {x: -13.8125, y: -0.1875}
+    species: 0
+    phase: 3.921169
+  - position: {x: -13.625, y: -0.1875}
+    species: 0
+    phase: 2.4816008
+  - position: {x: -12.75, y: -0.125}
+    species: 0
+    phase: 2.4619288
+  - position: {x: -11.4375, y: 0.1875}
+    species: 0
+    phase: 4.020634
+  - position: {x: -10.8125, y: 0.125}
+    species: 0
+    phase: 3.1368148
+  - position: {x: -9.875, y: -0.3125}
+    species: 0
+    phase: 3.253317
+  - position: {x: -9.25, y: 0.1875}
+    species: 0
+    phase: 2.835476
+  - position: {x: -8.0625, y: -0.1875}
+    species: 0
+    phase: 1.2886567
+  - position: {x: -6.4375, y: 0.125}
+    species: 0
+    phase: 5.927217
+  - position: {x: -35.3125, y: 0.8125}
+    species: 0
+    phase: 0.5927134
+  - position: {x: -34.5625, y: 0.9375}
+    species: 1
+    phase: 0.29141843
+  - position: {x: -33.5, y: 0.8125}
+    species: 2
+    phase: 3.4913895
+  - position: {x: -32.5, y: 0.625}
+    species: 2
+    phase: 5.365836
+  - position: {x: -31.8125, y: 0.625}
+    species: 0
+    phase: 2.2126536
+  - position: {x: -31.1875, y: 0.5625}
+    species: 0
+    phase: 2.9692996
+  - position: {x: -29.875, y: 0.5}
+    species: 0
+    phase: 4.7269516
+  - position: {x: -29.4375, y: 0.4375}
+    species: 0
+    phase: 0.44307622
+  - position: {x: -28.375, y: 0.75}
+    species: 0
+    phase: 0.6022421
+  - position: {x: -27.8125, y: 0.9375}
+    species: 0
+    phase: 1.0184271
+  - position: {x: -26, y: 0.9375}
+    species: 0
+    phase: 4.79309
+  - position: {x: -25.75, y: 0.8125}
+    species: 0
+    phase: 3.2124374
+  - position: {x: -23.8125, y: 0.875}
+    species: 0
+    phase: 5.3038244
+  - position: {x: -23.25, y: 0.6875}
+    species: 0
+    phase: 3.6303344
+  - position: {x: -22.875, y: 0.5625}
+    species: 0
+    phase: 3.1464663
+  - position: {x: -19, y: 0.9375}
+    species: 0
+    phase: 1.5595219
+  - position: {x: -18.125, y: 0.625}
+    species: 0
+    phase: 2.66858
+  - position: {x: -17.375, y: 0.5625}
+    species: 4
+    phase: 1.4700098
+  - position: {x: -16.5, y: 0.75}
+    species: 0
+    phase: 4.451605
+  - position: {x: -14.8125, y: 0.375}
+    species: 0
+    phase: 5.9472823
+  - position: {x: -14.125, y: 0.75}
+    species: 1
+    phase: 2.742509
+  - position: {x: -11.1875, y: 1}
+    species: 0
+    phase: 4.4070144
+  - position: {x: -9.25, y: 0.8125}
+    species: 0
+    phase: 2.9056897
+  - position: {x: -35.5625, y: 1.5625}
+    species: 0
+    phase: 6.132379
+  - position: {x: -33.3125, y: 1.25}
+    species: 0
+    phase: 6.0996017
+  - position: {x: -30.375, y: 1.625}
+    species: 0
+    phase: 0.40798685
+  - position: {x: -29.25, y: 1.625}
+    species: 0
+    phase: 1.2473826
+  - position: {x: -27.875, y: 1.6875}
+    species: 3
+    phase: 6.0118856
+  - position: {x: -26.5, y: 1.625}
+    species: 2
+    phase: 2.5458622
+  - position: {x: -25.625, y: 1.625}
+    species: 0
+    phase: 3.0594351
+  - position: {x: -24.3125, y: 1.4375}
+    species: 1
+    phase: 5.544849
+  - position: {x: -22.75, y: 1.6875}
+    species: 1
+    phase: 3.839603
+  - position: {x: -22, y: 1.125}
+    species: 0
+    phase: 4.795122
+  - position: {x: -21.5, y: 1.6875}
+    species: 0
+    phase: 1.7244469
+  - position: {x: -20.1875, y: 1.125}
+    species: 0
+    phase: 4.4711328
+  - position: {x: -18.6875, y: 1.3125}
+    species: 0
+    phase: 0.46703684
+  - position: {x: -15.375, y: 1.6875}
+    species: 1
+    phase: 5.494319
+  - position: {x: -13.4375, y: 1.625}
+    species: 0
+    phase: 0.7451798
+  - position: {x: -12.875, y: 1.75}
+    species: 1
+    phase: 3.0630755
+  - position: {x: -11.0625, y: 1.25}
+    species: 0
+    phase: 2.3320043
+  - position: {x: -9.625, y: 1.125}
+    species: 0
+    phase: 0.93807334
+  - position: {x: -8.0625, y: 1.75}
+    species: 1
+    phase: 3.7002425
+  - position: {x: -7.4375, y: 1.125}
+    species: 0
+    phase: 4.420985
+  - position: {x: -31.75, y: 2.125}
+    species: 0
+    phase: 1.1251696
+  - position: {x: -31.0625, y: 1.9375}
+    species: 1
+    phase: 4.194205
+  - position: {x: -30.5625, y: 2.375}
+    species: 1
+    phase: 3.9990425
+  - position: {x: -28.9375, y: 2.375}
+    species: 0
+    phase: 2.0178866
+  - position: {x: -28, y: 2.0625}
+    species: 1
+    phase: 4.6138787
+  - position: {x: -26.625, y: 2.4375}
+    species: 0
+    phase: 1.4541779
+  - position: {x: -25.875, y: 2.0625}
+    species: 0
+    phase: 0.049426574
+  - position: {x: -25, y: 2.3125}
+    species: 1
+    phase: 0.6870813
+  - position: {x: -24.0625, y: 1.9375}
+    species: 0
+    phase: 4.5584683
+  - position: {x: -23.4375, y: 2.375}
+    species: 0
+    phase: 3.4985979
+  - position: {x: -20.9375, y: 2.125}
+    species: 1
+    phase: 4.329121
+  - position: {x: -20.875, y: 2.0625}
+    species: 2
+    phase: 2.5123272
+  - position: {x: -19.5625, y: 1.875}
+    species: 1
+    phase: 0.8947452
+  - position: {x: -19.1875, y: 2}
+    species: 0
+    phase: 2.9071276
+  - position: {x: -16.4375, y: 2.1875}
+    species: 0
+    phase: 0.4691005
+  - position: {x: -15.625, y: 2}
+    species: 0
+    phase: 2.6411452
+  - position: {x: -12.6875, y: 2.4375}
+    species: 1
+    phase: 3.4222033
+  - position: {x: -8.9375, y: 1.875}
+    species: 0
+    phase: 5.351265
+  - position: {x: -6.1875, y: 2.4375}
+    species: 0
+    phase: 6.230782
+  - position: {x: -35, y: 2.75}
+    species: 0
+    phase: 3.0943391
+  - position: {x: -34.375, y: 2.625}
+    species: 0
+    phase: 5.356662
+  - position: {x: -33.375, y: 2.9375}
+    species: 0
+    phase: 4.337555
+  - position: {x: -31.8125, y: 2.9375}
+    species: 0
+    phase: 6.0192237
+  - position: {x: -31.625, y: 3.1875}
+    species: 0
+    phase: 3.7684968
+  - position: {x: -28.625, y: 2.6875}
+    species: 1
+    phase: 2.5645673
+  - position: {x: -26.4375, y: 2.5625}
+    species: 3
+    phase: 3.3687353
+  - position: {x: -25, y: 2.8125}
+    species: 0
+    phase: 6.1603537
+  - position: {x: -23.1875, y: 2.625}
+    species: 1
+    phase: 0.9305909
+  - position: {x: -22.5625, y: 3.125}
+    species: 0
+    phase: 3.5520062
+  - position: {x: -20.625, y: 2.875}
+    species: 0
+    phase: 3.571749
+  - position: {x: -19.125, y: 2.875}
+    species: 0
+    phase: 4.9595866
+  - position: {x: -17.4375, y: 2.5625}
+    species: 1
+    phase: 1.7516828
+  - position: {x: -16.4375, y: 3}
+    species: 3
+    phase: 6.261872
+  - position: {x: -15.8125, y: 2.625}
+    species: 0
+    phase: 5.2275014
+  - position: {x: -14.5, y: 2.875}
+    species: 0
+    phase: 0.9856418
+  - position: {x: -12.125, y: 3.125}
+    species: 1
+    phase: 4.752672
+  - position: {x: -11, y: 2.8125}
+    species: 1
+    phase: 4.643352
+  - position: {x: -9.125, y: 2.6875}
+    species: 3
+    phase: 6.1919966
+  - position: {x: -6.1875, y: 2.875}
+    species: 1
+    phase: 5.0139675
+  - position: {x: -35.5625, y: 3.4375}
+    species: 1
+    phase: 3.9587054
+  - position: {x: -34.9375, y: 3.6875}
+    species: 0
+    phase: 6.2793393
+  - position: {x: -34, y: 3.6875}
+    species: 2
+    phase: 3.1698496
+  - position: {x: -33.375, y: 3.6875}
+    species: 4
+    phase: 5.7249084
+  - position: {x: -32.625, y: 3.625}
+    species: 0
+    phase: 1.5705769
+  - position: {x: -31.8125, y: 3.4375}
+    species: 1
+    phase: 4.682992
+  - position: {x: -29.875, y: 3.5}
+    species: 0
+    phase: 4.237421
+  - position: {x: -27.25, y: 3.625}
+    species: 1
+    phase: 5.0942044
+  - position: {x: -25.6875, y: 3.75}
+    species: 0
+    phase: 3.949393
+  - position: {x: -24.8125, y: 3.75}
+    species: 2
+    phase: 3.3861446
+  - position: {x: -24.1875, y: 3.625}
+    species: 0
+    phase: 0.009337578
+  - position: {x: -23.375, y: 3.4375}
+    species: 1
+    phase: 4.187492
+  - position: {x: -22.6875, y: 3.8125}
+    species: 1
+    phase: 2.0139987
+  - position: {x: -20.625, y: 3.875}
+    species: 2
+    phase: 3.256501
+  - position: {x: -19.3125, y: 3.8125}
+    species: 0
+    phase: 0.77227277
+  - position: {x: -16.875, y: 3.6875}
+    species: 0
+    phase: 2.0980349
+  - position: {x: -14.5, y: 3.875}
+    species: 0
+    phase: 0.08811129
+  - position: {x: -9.9375, y: 3.4375}
+    species: 1
+    phase: 2.0895538
+  - position: {x: -6.0625, y: 3.5625}
+    species: 0
+    phase: 4.270236
+  - position: {x: -34.8125, y: 4.0625}
+    species: 0
+    phase: 4.7300296
+  - position: {x: -34.5, y: 4.5}
+    species: 3
+    phase: 6.269265
+  - position: {x: -33.75, y: 4}
+    species: 1
+    phase: 4.2478747
+  - position: {x: -29.875, y: 4.5625}
+    species: 0
+    phase: 5.3319287
+  - position: {x: -29.4375, y: 4.3125}
+    species: 0
+    phase: 3.6574771
+  - position: {x: -27.625, y: 4.1875}
+    species: 1
+    phase: 2.9423122
+  - position: {x: -26.625, y: 4.5625}
+    species: 0
+    phase: 2.1922264
+  - position: {x: -25.6875, y: 4.5625}
+    species: 0
+    phase: 3.543396
+  - position: {x: -25.0625, y: 4.375}
+    species: 0
+    phase: 2.3204157
+  - position: {x: -24, y: 4.5625}
+    species: 1
+    phase: 6.0520034
+  - position: {x: -22.5, y: 4.5625}
+    species: 0
+    phase: 1.432916
+  - position: {x: -22, y: 4.0625}
+    species: 1
+    phase: 4.0404215
+  - position: {x: -20.25, y: 4.375}
+    species: 1
+    phase: 3.9651008
+  - position: {x: -20.1875, y: 4.5625}
+    species: 0
+    phase: 3.3220353
+  - position: {x: -18.5, y: 4.5625}
+    species: 1
+    phase: 3.622587
+  - position: {x: -16.4375, y: 4.4375}
+    species: 0
+    phase: 3.1864567
+  - position: {x: -14.75, y: 4.25}
+    species: 0
+    phase: 5.275863
+  - position: {x: -14.375, y: 4.1875}
+    species: 1
+    phase: 5.9282646
+  - position: {x: -13.4375, y: 4.1875}
+    species: 1
+    phase: 1.8158216
+  - position: {x: -7.5, y: 4.375}
+    species: 0
+    phase: 1.5356842
+  - position: {x: -34.75, y: 5.125}
+    species: 0
+    phase: 1.3616095
+  - position: {x: -34.3125, y: 4.8125}
+    species: 0
+    phase: 0.4703504
+  - position: {x: -30.3125, y: 5}
+    species: 0
+    phase: 4.1892486
+  - position: {x: -27.1875, y: 4.75}
+    species: 1
+    phase: 2.1203606
+  - position: {x: -26.0625, y: 5.0625}
+    species: 0
+    phase: 4.279173
+  - position: {x: -25.0625, y: 5.3125}
+    species: 0
+    phase: 4.0875726
+  - position: {x: -23.3125, y: 4.75}
+    species: 1
+    phase: 0.35529178
+  - position: {x: -22.5625, y: 5}
+    species: 0
+    phase: 1.5795072
+  - position: {x: -22.125, y: 5.0625}
+    species: 0
+    phase: 3.260409
+  - position: {x: -21.375, y: 5.3125}
+    species: 0
+    phase: 3.147637
+  - position: {x: -20.25, y: 4.8125}
+    species: 0
+    phase: 5.7037644
+  - position: {x: -19.4375, y: 5.125}
+    species: 0
+    phase: 5.89611
+  - position: {x: -18.3125, y: 5}
+    species: 1
+    phase: 0.28876248
+  - position: {x: -17.8125, y: 4.8125}
+    species: 0
+    phase: 3.1424875
+  - position: {x: -16, y: 5.25}
+    species: 2
+    phase: 0.5058584
+  - position: {x: -15.8125, y: 4.9375}
+    species: 1
+    phase: 3.6005385
+  - position: {x: -13.75, y: 5.25}
+    species: 0
+    phase: 1.9672564
+  - position: {x: -13.5625, y: 5.25}
+    species: 0
+    phase: 5.302096
+  - position: {x: -8.9375, y: 4.6875}
+    species: 0
+    phase: 5.3794274
+  - position: {x: -6.875, y: 5.25}
+    species: 0
+    phase: 3.5274067
+  - position: {x: -6.125, y: 5}
+    species: 2
+    phase: 1.9136113
+  - position: {x: -34.8125, y: 5.5}
+    species: 1
+    phase: 5.346102
+  - position: {x: -32.75, y: 6}
+    species: 2
+    phase: 4.878469
+  - position: {x: -29.25, y: 5.625}
+    species: 1
+    phase: 5.287162
+  - position: {x: -27, y: 5.875}
+    species: 4
+    phase: 4.8213677
+  - position: {x: -26.5625, y: 6}
+    species: 1
+    phase: 2.6300356
+  - position: {x: -25.6875, y: 5.8125}
+    species: 0
+    phase: 0.3558193
+  - position: {x: -23.5625, y: 5.625}
+    species: 2
+    phase: 4.8699117
+  - position: {x: -21.875, y: 5.625}
+    species: 0
+    phase: 3.2821577
+  - position: {x: -20.375, y: 5.8125}
+    species: 1
+    phase: 5.33251
+  - position: {x: -19.5625, y: 5.6875}
+    species: 1
+    phase: 6.262017
+  - position: {x: -19.1875, y: 5.9375}
+    species: 0
+    phase: 5.1808686
+  - position: {x: -18.6875, y: 5.6875}
+    species: 0
+    phase: 2.1051097
+  - position: {x: -15.9375, y: 5.5}
+    species: 0
+    phase: 3.1415086
+  - position: {x: -15.75, y: 5.9375}
+    species: 0
+    phase: 0.9835654
+  - position: {x: -13.5625, y: 5.9375}
+    species: 2
+    phase: 2.1622396
+  - position: {x: -8.5, y: 5.4375}
+    species: 0
+    phase: 4.1973033
+  - position: {x: -6.5625, y: 5.6875}
+    species: 2
+    phase: 1.3435608
+  - position: {x: -32.625, y: 6.5}
+    species: 3
+    phase: 5.594741
+  - position: {x: -31.375, y: 6.6875}
+    species: 3
+    phase: 3.3290336
+  - position: {x: -30.5625, y: 6.625}
+    species: 0
+    phase: 1.0915611
+  - position: {x: -28.75, y: 6.25}
+    species: 1
+    phase: 0.7205618
+  - position: {x: -27.4375, y: 6.375}
+    species: 1
+    phase: 5.241657
+  - position: {x: -26.375, y: 6.4375}
+    species: 1
+    phase: 5.073749
+  - position: {x: -25.625, y: 6.25}
+    species: 0
+    phase: 1.7388643
+  - position: {x: -25.125, y: 6.6875}
+    species: 0
+    phase: 3.826672
+  - position: {x: -23.625, y: 6.75}
+    species: 2
+    phase: 4.2490077
+  - position: {x: -23.0625, y: 6.375}
+    species: 0
+    phase: 3.230394
+  - position: {x: -22.25, y: 6.375}
+    species: 0
+    phase: 2.0443335
+  - position: {x: -21.3125, y: 6.6875}
+    species: 0
+    phase: 2.4133666
+  - position: {x: -20.3125, y: 6.1875}
+    species: 1
+    phase: 5.352411
+  - position: {x: -17.875, y: 6.4375}
+    species: 0
+    phase: 4.863414
+  - position: {x: -16.875, y: 6.4375}
+    species: 4
+    phase: 3.9315522
+  - position: {x: -16.5, y: 6.6875}
+    species: 2
+    phase: 3.3903487
+  - position: {x: -14.8125, y: 6.625}
+    species: 0
+    phase: 3.159988
+  - position: {x: -12.5625, y: 6.625}
+    species: 2
+    phase: 4.8079286
+  - position: {x: -11.3125, y: 6.75}
+    species: 2
+    phase: 4.8802123
+  - position: {x: -10.75, y: 6.6875}
+    species: 4
+    phase: 2.238567
+  - position: {x: -8.9375, y: 6.6875}
+    species: 1
+    phase: 5.7090735
+  - position: {x: -6.625, y: 6.375}
+    species: 2
+    phase: 2.883511
+  - position: {x: -34.4375, y: 6.875}
+    species: 1
+    phase: 2.0566733
+  - position: {x: -32.375, y: 7.4375}
+    species: 2
+    phase: 5.744007
+  - position: {x: -31.125, y: 6.875}
+    species: 1
+    phase: 5.8902955
+  - position: {x: -29.9375, y: 7.25}
+    species: 1
+    phase: 5.9758177
+  - position: {x: -27.8125, y: 7.25}
+    species: 0
+    phase: 5.319041
+  - position: {x: -25.4375, y: 7.3125}
+    species: 0
+    phase: 0.30966076
+  - position: {x: -24.6875, y: 7.375}
+    species: 1
+    phase: 0.7261691
+  - position: {x: -24.5, y: 7.375}
+    species: 1
+    phase: 0.4266899
+  - position: {x: -23.625, y: 7.4375}
+    species: 0
+    phase: 1.2126861
+  - position: {x: -22.9375, y: 7.3125}
+    species: 0
+    phase: 1.6431183
+  - position: {x: -21.75, y: 7.125}
+    species: 0
+    phase: 5.6989307
+  - position: {x: -21.4375, y: 7.0625}
+    species: 1
+    phase: 5.2384667
+  - position: {x: -19.125, y: 7.1875}
+    species: 0
+    phase: 5.0923257
+  - position: {x: -17.875, y: 6.9375}
+    species: 0
+    phase: 4.815202
+  - position: {x: -16.9375, y: 6.9375}
+    species: 0
+    phase: 4.7783103
+  - position: {x: -16.4375, y: 7.125}
+    species: 0
+    phase: 5.2560053
+  - position: {x: -15.3125, y: 7.3125}
+    species: 0
+    phase: 5.7928333
+  - position: {x: -14.0625, y: 7.25}
+    species: 1
+    phase: 0.861041
+  - position: {x: -13.0625, y: 6.9375}
+    species: 0
+    phase: 4.087665
+  - position: {x: -11.375, y: 7.375}
+    species: 0
+    phase: 1.0592644
+  - position: {x: -10.25, y: 7.1875}
+    species: 0
+    phase: 4.3145404
+  - position: {x: -9.6875, y: 7.3125}
+    species: 0
+    phase: 5.5922194
+  - position: {x: -9.0625, y: 7.25}
+    species: 1
+    phase: 3.8616345
+  - position: {x: -7.6875, y: 7.125}
+    species: 0
+    phase: 4.593608
+  - position: {x: -6.9375, y: 7}
+    species: 1
+    phase: 3.1078253
+  - position: {x: -6.1875, y: 7.0625}
+    species: 2
+    phase: 2.6020374
+  - position: {x: -35.5, y: 7.875}
+    species: 0
+    phase: 2.651916
+  - position: {x: -33.6875, y: 7.9375}
+    species: 0
+    phase: 5.123387
+  - position: {x: -31.875, y: 8.125}
+    species: 4
+    phase: 3.9561212
+  - position: {x: -31.1875, y: 7.6875}
+    species: 2
+    phase: 4.5497923
+  - position: {x: -30.625, y: 7.6875}
+    species: 0
+    phase: 3.6550064
+  - position: {x: -29.8125, y: 7.875}
+    species: 0
+    phase: 6.038502
+  - position: {x: -28.75, y: 8.1875}
+    species: 1
+    phase: 5.935199
+  - position: {x: -28.0625, y: 7.625}
+    species: 1
+    phase: 4.0134225
+  - position: {x: -26.75, y: 8.125}
+    species: 1
+    phase: 2.7430344
+  - position: {x: -26.125, y: 7.9375}
+    species: 1
+    phase: 6.2067513
+  - position: {x: -25.875, y: 8.125}
+    species: 0
+    phase: 0.9689635
+  - position: {x: -23, y: 7.625}
+    species: 0
+    phase: 1.7263091
+  - position: {x: -22.3125, y: 8.125}
+    species: 1
+    phase: 3.6420252
+  - position: {x: -21.3125, y: 7.6875}
+    species: 0
+    phase: 0.15079337
+  - position: {x: -19.3125, y: 8.0625}
+    species: 0
+    phase: 6.1343937
+  - position: {x: -18.5, y: 7.6875}
+    species: 1
+    phase: 5.1801243
+  - position: {x: -17.6875, y: 7.75}
+    species: 0
+    phase: 2.2984395
+  - position: {x: -16.0625, y: 7.6875}
+    species: 0
+    phase: 3.4839354
+  - position: {x: -15.25, y: 8.1875}
+    species: 1
+    phase: 5.1607656
+  - position: {x: -14.6875, y: 7.9375}
+    species: 1
+    phase: 2.556645
+  - position: {x: -13.8125, y: 8.125}
+    species: 0
+    phase: 4.0143113
+  - position: {x: -11.1875, y: 8}
+    species: 0
+    phase: 5.2176247
+  - position: {x: -10.25, y: 7.625}
+    species: 0
+    phase: 1.3970604
+  - position: {x: -9.875, y: 7.9375}
+    species: 1
+    phase: 2.310405
+  - position: {x: -8.25, y: 8.125}
+    species: 1
+    phase: 0.45165494
+  - position: {x: -7.5625, y: 8.0625}
+    species: 4
+    phase: 2.8951669
