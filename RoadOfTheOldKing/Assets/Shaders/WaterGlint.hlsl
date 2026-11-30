@@ -13,6 +13,9 @@
 #define GLINT_CHANCE 0.65               // that a cell lights in a given cycle
 #define GLINT_DRIFT 0.12                // world units a second, east: about two art pixels
 
+// The Reduce motion setting shared with TreeWind. Keep the cycle clock running when the setting changes.
+float _TreeWindCalm;
+
 float3 GlintHash(float3 p)
 {
     p = frac(p * float3(0.1031, 0.1030, 0.0973));
@@ -46,10 +49,13 @@ float WaterGlint(float2 world, float t)
     float age = clock - cycle * period;
     float3 pick = GlintHash(float3(cell, cycle + 0.5));          // a fresh place and size every cycle
     float3 place = GlintHash(float3(cell.yx, cycle + 17.25));
-    if (age > life || pick.x > GLINT_CHANCE) return 0.0;
+    float motion = lerp(1.0, 1.0 / 3.0, saturate(_TreeWindCalm));
+    if (age > life || pick.x > GLINT_CHANCE * motion) return 0.0;
     float size = lerp(3.0, 5.0, pick.y) / 16.0;
     float room = GLINT_CELL.x - GLINT_DRIFT * life - size - 2.0 / 16.0;   // never drifts out of its cell
-    float centre = cell.x * GLINT_CELL.x + 1.0 / 16.0 + 0.5 * size + place.x * room + GLINT_DRIFT * age;
+    // Calm glints follow the middle third of the same path, at a third of the usual speed.
+    float travel = lerp(life * 0.5, age, motion);
+    float centre = cell.x * GLINT_CELL.x + 1.0 / 16.0 + 0.5 * size + place.x * room + GLINT_DRIFT * travel;
     float rows = GLINT_CELL.y * 16.0;
     float row = cell.y * rows + 1.0 + floor(place.y * (rows - 2.0));
     if (floor(world.y * 16.0) != row) return 0.0;

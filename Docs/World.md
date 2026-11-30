@@ -73,7 +73,7 @@ Art is native 16×16 at 16 pixels per unit, point filtered. RuleTiles pick the r
 ## Water
 
 - **Animated tiles:** ripples, falls and foam each loop four frames with no custom script.
-- **Glints:** `WaterSurface.shader` draws short dashes of the next lighter water tone that grow, shrink and drift on the breeze; it touches only the water palette, so banks stay exact.
+- **Glints** drift, grow and fade across the water in the next lighter shade. Reduce motion makes them rarer and slower.
 - **Draining:** `SluiceWaterReveal` retreats the water by a baked bed-depth map, so shallow edges appear first. It's a shader over the existing art rather than a fluid simulation. Collision swaps when the reveal ends, and rest or load settles straight to the saved state.
 
 ## Interactive vegetation

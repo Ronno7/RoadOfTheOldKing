@@ -351,15 +351,18 @@ namespace RoadOfTheOldKing.EditorTools
             if(region.HasValue)
             {
                 if(layout==null||layout.plants==null)throw new InvalidOperationException("A region bake needs an existing layout to keep.");
-                foreach(var kept in layout.plants.Where(p=>!inside(p.position)))
-                {
-                    plants.Add(kept);
-                    var keptCell=Vector2Int.FloorToInt(kept.position/Spacing);
-                    if(!buckets.TryGetValue(keptCell,out var keptList))buckets.Add(keptCell,keptList=new List<Vector2>());
-                    keptList.Add(kept.position);
-                }
+                plants.AddRange(layout.plants.Where(p => !inside(p.position)));
             }
             int keptCount=plants.Count;
+            var painted = TutorialVegetationBuilder.PaintedFlowers(SceneManager.GetActiveScene());
+            plants.AddRange(painted.Where(p => !region.HasValue || inside(p.position)));
+            foreach (var placed in plants)
+            {
+                var cell = Vector2Int.FloorToInt(placed.position / Spacing);
+                if (!buckets.TryGetValue(cell, out var positions)) buckets.Add(cell, positions = new List<Vector2>());
+                positions.Add(placed.position);
+            }
+            int fixedCount = plants.Count;
             var input=density.GetPixels32();
             for(int y=0;y<Height;y++)for(int x=0;x<Width;x++)for(int slot=0;slot<4;slot++)
             {
@@ -380,7 +383,7 @@ namespace RoadOfTheOldKing.EditorTools
             }
             // A broken scene mask must not silently erase an accepted field. An all-black density
             // remains a deliberate way to clear it, but nonempty authoring input needs some roots.
-            if(!region.HasValue&&plants.Count==0&&input.Any(p=>p.r>0))
+            if(!region.HasValue&&plants.Count==fixedCount&&input.Any(p=>p.r>0))
                 throw new InvalidDataException("Nonempty Lowlands density produced zero plants. Check scene masks; existing layout was not changed.");
             if(layout==null){layout=ScriptableObject.CreateInstance<VegetationLayout>();AssetDatabase.CreateAsset(layout,LayoutPath);}
             Undo.RecordObject(layout,"Bake Lowlands vegetation");
@@ -424,15 +427,17 @@ namespace RoadOfTheOldKing.EditorTools
             int invalid=0,overlap=0;var buckets=new Dictionary<Vector2Int,List<Vector2>>();
             var canopyBounds=layout.species.Select(CanopyBounds).ToArray();
             var restBounds=VegetationPropOcclusion.Rest(layout.species);
+            var painted = new HashSet<Vector2>(TutorialVegetationBuilder.PaintedFlowers(SceneManager.GetActiveScene()).Select(p => p.position));
             foreach(var p in layout.plants)
             {
+                if (p.species == TutorialVegetationBuilder.FlowerSpecies && painted.Remove(p.position)) continue;
                 if(p.species<0||p.species>=layout.species.Length||
                    !mask.Allows(p.position,canopyBounds[p.species],restBounds[p.species]))invalid++;
                 if(!FarEnough(p.position,buckets))overlap++;
                 var c=Vector2Int.FloorToInt(p.position/Spacing);
                 if(!buckets.TryGetValue(c,out var list))buckets.Add(c,list=new List<Vector2>());list.Add(p.position);
             }
-            return invalid+" invalid roots, "+overlap+" spacing violations.";
+            return (invalid + painted.Count) + " missing or invalid roots, " + overlap + " spacing violations.";
         }
     }
 }

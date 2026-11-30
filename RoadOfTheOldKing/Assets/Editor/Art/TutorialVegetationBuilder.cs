@@ -28,6 +28,29 @@ namespace RoadOfTheOldKing.EditorTools
         const int Size = 100;
         const float Spacing = .3125f;
         const float SurfaceClearance = .375f;
+        internal const string FlowerMapName = "Flower placements";
+        internal const int FlowerSpecies = 2;
+
+        // The painted 16px stamp has a one-pixel clear border. The vegetation atlas holds its
+        // same 14px image with a bottom-centre pivot, seven pixels below the tile centre.
+        internal static List<VegetationLayout.Plant> PaintedFlowers(Scene scene)
+        {
+            var flowers = new List<VegetationLayout.Plant>();
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                var source = root.transform.Find("Authoring/" + FlowerMapName);
+                if (source == null || !source.TryGetComponent<Tilemap>(out var map)) continue;
+                foreach (var cell in map.cellBounds.allPositionsWithin)
+                {
+                    if (map.GetTile(cell)?.name != "MeadowFlowers_0") continue;
+                    flowers.Add(new VegetationLayout.Plant {
+                        species = FlowerSpecies,
+                        position = map.GetCellCenterWorld(cell) - Vector3.up * (7f / 16f)
+                    });
+                }
+            }
+            return flowers;
+        }
 
 
         public static void Bake()
@@ -98,14 +121,16 @@ namespace RoadOfTheOldKing.EditorTools
             mask.rests = VegetationPropOcclusion.Rest(layout.species);
             int invalid = 0, overlaps = 0;
             var occupied = new Dictionary<Vector2Int, List<Vector2>>();
+            var painted = new HashSet<Vector2>(PaintedFlowers(mask.scene).Select(p => p.position));
             foreach (var plant in layout.plants)
             {
+                if (plant.species == FlowerSpecies && painted.Remove(plant.position)) continue;
                 if (plant.species < 0 || plant.species >= layout.species.Length ||
                     !mask.Allows(plant.position, SurfaceClearance) || mask.InFrontOfProp(plant.position, plant.species)) invalid++;
                 if (!FarEnough(plant.position, occupied)) overlaps++;
                 AddPosition(plant.position, occupied);
             }
-            return "Layout validation: " + invalid + " excluded/invalid roots, " + overlaps + " spacing violations.";
+            return "Layout validation: " + (invalid + painted.Count) + " missing or invalid roots, " + overlaps + " spacing violations.";
         }
 
         static VegetationLayout.Plant[] BuildPlants(Mask mask, Color32[] pixels,
@@ -138,6 +163,7 @@ namespace RoadOfTheOldKing.EditorTools
                     AddPosition(p, occupied);
                 }
             }
+            plants.AddRange(PaintedFlowers(mask.scene));
             return plants.ToArray();
         }
 
@@ -406,11 +432,11 @@ namespace RoadOfTheOldKing.EditorTools
                 mask.allowed[x + y * Size] = grass.HasTile(grass.WorldToCell(new Vector3(x + .5f, y + .5f)));
             foreach (var map in zone.GetComponentsInChildren<Tilemap>(false))
             {
-                if (map == grass || !Visible(map)) continue;
+                if (map == grass || (!Visible(map) && map.name != FlowerMapName)) continue;
                 string relative = AnimationUtility.CalculateTransformPath(map.transform, zone.transform);
                 if (relative.StartsWith("Ground/", StringComparison.Ordinal) || relative.StartsWith("Paths/", StringComparison.Ordinal) ||
                     relative.StartsWith("Terrain/", StringComparison.Ordinal) || relative == "Paths" || relative == "Terrain" ||
-                    map.name == "Detail Decoration")
+                    map.name == "Detail Decoration" || map.name == FlowerMapName)
                 {
                     bool water = relative.IndexOf("Water", StringComparison.OrdinalIgnoreCase) >= 0;
                     foreach (var cell in map.cellBounds.allPositionsWithin)
