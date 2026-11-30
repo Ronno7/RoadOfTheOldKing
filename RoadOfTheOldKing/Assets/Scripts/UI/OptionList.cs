@@ -278,6 +278,7 @@ namespace RoadOfTheOldKing.UI
         }
 
         private readonly VisualElement container;
+        private readonly ScrollView scroll;
         private readonly Label description;
         private readonly List<Row> rows = new List<Row>();
         private int selected = -1;
@@ -288,6 +289,9 @@ namespace RoadOfTheOldKing.UI
         {
             this.container = container;
             this.description = description;
+            scroll = container as ScrollView;
+            if (scroll != null)
+                scroll.contentViewport.RegisterCallback<GeometryChangedEvent>(_ => RevealSelection());
         }
 
         public IReadOnlyList<Row> Rows => rows;
@@ -305,7 +309,10 @@ namespace RoadOfTheOldKing.UI
                 if (row.Selectable)
                 {
                     var captured = row;
-                    row.Element.RegisterCallback<PointerEnterEvent>(_ => Select(captured));
+                    // A scroll can move a new row under a stationary mouse. Only a moving pointer takes selection
+                    // from keyboard or pad on a scrolling page.
+                    if (scroll == null) row.Element.RegisterCallback<PointerEnterEvent>(_ => Select(captured));
+                    else row.Element.RegisterCallback<PointerMoveEvent>(e => { if (e.deltaPosition.sqrMagnitude > 0f) Select(captured); });
                 }
                 rows.Add(row);
                 container.Add(row.Element);
@@ -316,6 +323,7 @@ namespace RoadOfTheOldKing.UI
                 if (rows[i].Selectable) { if (n == select) { index = i; break; } n++; }
             if (index < 0) index = Next(-1, 1);
             Highlight(index);
+            scroll?.schedule.Execute(RevealSelection); // A freshly rebuilt page receives its geometry after Show.
             // Rows draw before their element is attached; once more so states on the row itself (dimmed) show.
             RefreshAll();
         }
@@ -330,7 +338,11 @@ namespace RoadOfTheOldKing.UI
         {
             if (rows.Count == 0) return;
             int next = Next(selected, direction > 0 ? 1 : -1);
-            if (next >= 0) Highlight(next);
+            if (next >= 0)
+            {
+                Highlight(next);
+                RevealSelection();
+            }
         }
 
         // repeat: a held left/right firing again, which only rows that run on (bars, numbers) take.
@@ -345,12 +357,20 @@ namespace RoadOfTheOldKing.UI
         internal void Select(Row row)
         {
             int index = rows.IndexOf(row);
-            if (index >= 0 && row.Selectable) Highlight(index);
+            if (index >= 0 && index != selected && row.Selectable) Highlight(index);
         }
 
         internal void RowChanged(Row row)
         {
             RefreshAll();
+        }
+
+        private void RevealSelection()
+        {
+            if (scroll == null || SelectedRow == null || !(scroll.contentViewport.layout.height > 0f)) return;
+            // Wrapping from Back to the first option also reveals its group heading.
+            if (selected == Next(-1, 1)) scroll.scrollOffset = Vector2.zero;
+            else scroll.ScrollTo(SelectedRow.Element);
         }
 
         private int Next(int from, int step)

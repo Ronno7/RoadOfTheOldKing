@@ -43,6 +43,7 @@ namespace RoadOfTheOldKing.Weapons
         private SwingSmear smear;
         private Vector3 originalBladeScale;
         private float bladeForwardExtent = 0.45f;
+        private const float ThrustPullback = .15f;
         private bool wasFlying;
         private bool wasReturning;
         private Material originalMaterial;
@@ -141,7 +142,8 @@ namespace RoadOfTheOldKing.Weapons
             wasReturning = returning;
             // The swing's own smear carries the reach and the blade's glint the charge (#104).
             if (smear == null && weapon.isActiveAndEnabled)
-                smear = SwingSmear.Create(weapon, originalMaterial != null ? originalMaterial : blade != null ? blade.sharedMaterial : null);
+                smear = SwingSmear.Create(weapon, originalMaterial != null ? originalMaterial : blade != null ? blade.sharedMaterial : null,
+                    bladeForwardExtent + ThrustPullback);
             if (weapon.ThrowPhase == ThrowPhase.Aim && weapon.Owner != null)
                 DrawThrowAim();
             else if (guide != null)
@@ -205,8 +207,8 @@ namespace RoadOfTheOldKing.Weapons
                     angle += Mathf.Sin(Time.time * 35f) * weapon.Charge01 * 8f;
                     break;
                 case AxeState.Cleaving:
-                    angle += 360f * weapon.AttackProgress;
-                    offset = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)) * 1.1f;
+                    angle = weapon.CleaveAngle(weapon.AttackProgress);
+                    offset = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)) * (weapon.CleaveRadius - bladeForwardExtent);
                     break;
                 case AxeState.Flying:
                 case AxeState.Returning:
@@ -296,33 +298,34 @@ namespace RoadOfTheOldKing.Weapons
             float direction = weapon.ComboIndex == 1 ? -1f : 1f;
             float aimAngle = Mathf.Atan2(weapon.AttackDirection.y, weapon.AttackDirection.x) * Mathf.Rad2Deg;
             float halfArc = weapon.LightArc * 0.5f;
-            float slashTime = weapon.LightSwingProgress;
+            float sweepProgress = weapon.LightBladeProgress;
             if (weapon.IsLightThrust)
             {
                 // Place the tip at the lane end, accounting for the long halberd sprite.
-                float extension = Mathf.Max(0.15f, weapon.LightReach - bladeForwardExtent);
+                float extension = weapon.LightReach - bladeForwardExtent;
+                float pulled = Mathf.Min(ThrustPullback, extension);
                 float radius = weapon.LightPhase == MeleePhase.Windup
-                    ? Mathf.Lerp(0.5f, 0.15f, progress / weapon.LightWindupFraction)
-                    : weapon.LightPhase == MeleePhase.Active ? Mathf.Lerp(0.15f, extension, slashTime)
+                    ? Mathf.Lerp(0.5f, pulled, progress / weapon.LightWindupFraction)
+                    : weapon.LightPhase == MeleePhase.Active ? Mathf.Lerp(pulled, extension, sweepProgress)
                     : Mathf.Lerp(extension, 0.5f, Mathf.SmoothStep(0f, 1f,
                         Mathf.InverseLerp(weapon.LightSwingEndFraction, 1f, progress)));
                 offset = (Vector3)weapon.AttackDirection * radius;
                 return aimAngle;
             }
-            float sweepProgress = 1f - Mathf.Pow(1f - slashTime, 3f);
             float sweepAngle = aimAngle + Mathf.Lerp(-halfArc, halfArc, sweepProgress) * direction;
             float poseAngle = sweepAngle;
-            float reach = Mathf.Max(0.25f, weapon.LightReach - 0.45f);
+            // The sprite pivots at the grip. Extend during windup so the tip sweeps the hit radius for the whole active arc.
+            float reach = weapon.LightReach - bladeForwardExtent;
             float poseRadius;
 
             if (progress < weapon.LightWindupFraction)
             {
                 float windup = Mathf.InverseLerp(0f, weapon.LightWindupFraction, progress);
                 poseAngle = aimAngle - Mathf.Lerp(halfArc * 0.65f, halfArc, windup) * direction;
-                poseRadius = Mathf.Lerp(0.5f, 0.6f, windup);
+                poseRadius = Mathf.Lerp(0.5f, reach, windup);
             }
             else if (progress <= weapon.LightSwingEndFraction)
-                poseRadius = Mathf.Lerp(0.6f, reach, sweepProgress);
+                poseRadius = reach;
             else
             {
                 float recovery = Mathf.SmoothStep(0f, 1f,

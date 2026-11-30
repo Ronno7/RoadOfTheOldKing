@@ -119,6 +119,14 @@ namespace RoadOfTheOldKing.Player
             return set.heights[loop ? (frame % count + count) % count : Mathf.Clamp(frame, 0, count - 1)];
         }
 
+        // Carried items follow the drawn figure, measured against its standing view in the same direction.
+        public int LiftFrom(DirectionalSpriteAnimation standing, int octant, int frame)
+        {
+            if (standing == null) return 0;
+            int height = Height(octant, frame), rest = standing.Height(octant, 0);
+            return height < 0 || rest < 0 ? 0 : Mathf.Clamp(height - rest, -2, 2);
+        }
+
         public void SetFrames(int octant, Sprite[] sprites, int[] heights = null)
         {
             if (directions == null || directions.Length != DirectionCount)

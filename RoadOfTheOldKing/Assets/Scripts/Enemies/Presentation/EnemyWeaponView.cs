@@ -41,12 +41,16 @@ namespace RoadOfTheOldKing.Enemies
         [SerializeField] private int overheadRaise = 8;
         [Tooltip("Octants counterclockwise from east: E, NE, N, NW, W, SW, S, SE.")]
         [SerializeField] private Hold[] holds = DefaultHolds();
+        [Tooltip("Optional set of eight grips for the body's run clip, in the same order.")]
+        [SerializeField] private Hold[] runningHolds = Array.Empty<Hold>();
 
         private PursuitBrain brain;
+        private MeleeSpriteView bodyView;
 
         private void Awake()
         {
             brain = GetComponent<PursuitBrain>();
+            bodyView = GetComponent<MeleeSpriteView>();
             if (body == null || weapon == null || level == null || diagonal == null || holds == null || holds.Length != 8)
             {
                 Debug.LogError("Enemy weapon view needs the body, weapon renderer, both drawings and eight holds.", this);
@@ -69,8 +73,11 @@ namespace RoadOfTheOldKing.Enemies
         // The pose for this frame, in body pixels. Recovery keeps the locked lane: the opening shows.
         private void Pose(int facing, out Vector2Int grip, out int pointing, out bool inFront)
         {
-            var hold = holds[facing];
-            grip = hold.grip; pointing = hold.pointing; inFront = hold.inFront;
+            bool animatedBody = bodyView != null && bodyView.isActiveAndEnabled;
+            var hold = animatedBody && bodyView.ShowingRun && runningHolds?.Length == 8
+                ? runningHolds[facing] : holds[facing];
+            int lift = animatedBody ? bodyView.GaitLift : 0;
+            grip = hold.grip + Vector2Int.up * lift; pointing = hold.pointing; inFront = hold.inFront;
             if (brain.IsDefeated)
             {
                 // Dropped beside the body, lying level.
@@ -82,7 +89,7 @@ namespace RoadOfTheOldKing.Enemies
             // Between attacks it stays levelled at the player, where the next windup begins.
             if (state == PursuitState.Holding)
             {
-                grip = new Vector2Int(0, attackHeight); pointing = facing;
+                grip = new Vector2Int(0, attackHeight + lift); pointing = facing;
                 inFront = facing == 0 || facing >= 4;
                 return;
             }

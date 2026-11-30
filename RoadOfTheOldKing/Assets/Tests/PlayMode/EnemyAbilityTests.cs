@@ -5,6 +5,8 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using RoadOfTheOldKing.Enemies;
+using RoadOfTheOldKing.Player;
 using UnityEngine;
 using UnityEditor;
 
@@ -267,6 +269,7 @@ public sealed class EnemyAbilityTests
             // Road Scavenger duel (26 Oct): step-in, one overhead follow-up, promised recovery and spacing during cooldown; no shared turn since 28 Oct.
             var duelist=spawn("Assets/Prefabs/Combat/RoadScavenger.prefab",new Vector2(1080,1000));
             var duel=duelist.GetComponent<RoadOfTheOldKing.Enemies.PursuitBrain>();var duelType=duel.GetType();
+            CheckSpearLift(duel, check);
             duelType.GetField("target",flags).SetValue(duel,player);
             var duelTick=duelType.GetMethod("Tick",flags);var duelBody=duelist.GetComponent<Rigidbody2D>();
             var duelHp=duelist.GetComponent<RoadOfTheOldKing.Combat.Damageable>();var duelReaction=duelist.GetComponent<RoadOfTheOldKing.Combat.HitReaction>();
@@ -422,6 +425,57 @@ public sealed class EnemyAbilityTests
             Physics2D.simulationMode=simulation;UnityEngine.Random.state=random;
         }
         return "PASS "+passed.Count+"\n"+string.Join("\n",passed.ToArray());
+    }
+
+    private static void CheckSpearLift(PursuitBrain brain, Action<bool, string> check)
+    {
+        const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        var body = brain.GetComponent<MeleeSpriteView>();
+        var spear = brain.GetComponent<EnemyWeaponView>();
+        var weapon = brain.transform.Find("Weapon");
+        var bodyUpdate = typeof(MeleeSpriteView).GetMethod("LateUpdate", flags);
+        var weaponUpdate = typeof(EnemyWeaponView).GetMethod("LateUpdate", flags);
+        var setState = typeof(PursuitBrain).GetMethod("SetState", flags);
+        var animationField = typeof(MeleeSpriteView).GetField("animations", flags);
+        var authored = body.Animations;
+        var settings = UnityEngine.Object.Instantiate(authored);
+        var walk = ScriptableObject.CreateInstance<DirectionalSpriteAnimation>();
+        float Draw(float distance)
+        {
+            brain.transform.position += Vector3.right * distance;
+            bodyUpdate.Invoke(body, null);
+            weaponUpdate.Invoke(spear, null);
+            return body.BodyVisual.transform.InverseTransformPoint(weapon.position).y * 16f;
+        }
+        try
+        {
+            int facing = DirectionalSpriteAnimation.Octant(brain.FacingDirection);
+            int rest = authored.rotations.Height(facing, 0);
+            var frames = new[] { authored.walk.Frame(facing, 0), authored.walk.Frame(facing, 1) };
+            walk.SetFrames(facing, frames, new[] { rest, rest + 2 });
+            settings.walk = walk;
+            settings.run = null;
+            settings.walkCycleLength = 1f;
+            animationField.SetValue(body, settings);
+            float carry = Draw(0);
+            check(Mathf.Approximately(Draw(.25f), carry) && body.BodyVisual.sprite == frames[0], "Flat gait frame keeps the carried grip level");
+            check(Mathf.Approximately(Draw(.5f), carry + 2) && body.BodyVisual.sprite == frames[1], "Spear follows the displayed high gait frame by two pixels");
+            setState.Invoke(brain, new object[] { PursuitState.Holding, 0f });
+            float level = Draw(0);
+            check(body.GaitLift == 0 && Mathf.Approximately(Draw(.125f), level + 2), "The levelled spear bobs only while the guard steps");
+            setState.Invoke(brain, new object[] { PursuitState.Windup, 1f });
+            check(Mathf.Approximately(Draw(.125f), level) && body.GaitLift == 0, "Attack takes the grip back from the moving guard");
+            setState.Invoke(brain, new object[] { PursuitState.Holding, 0f });
+            walk.SetFrames(facing, frames);
+            check(Mathf.Approximately(Draw(.25f), level) && body.GaitLift == 0, "A gait without measured heights keeps the grip level");
+        }
+        finally
+        {
+            animationField.SetValue(body, authored);
+            brain.ResetOnRest();
+            UnityEngine.Object.DestroyImmediate(walk);
+            UnityEngine.Object.DestroyImmediate(settings);
+        }
     }
 }
 #endif

@@ -78,7 +78,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 300
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: ab6058c4ddee5c148cd9d34a78a0a92e, type: 3}
@@ -430,6 +430,31 @@ MonoBehaviour:
   - grip: {x: -5, y: 8}
     pointing: 2
     inFront: 1
+  runningHolds:
+  - grip: {x: 3, y: 10}
+    pointing: 1
+    inFront: 1
+  - grip: {x: 4, y: 10}
+    pointing: 1
+    inFront: 1
+  - grip: {x: 7, y: 10}
+    pointing: 1
+    inFront: 1
+  - grip: {x: -4, y: 10}
+    pointing: 3
+    inFront: 0
+  - grip: {x: -4, y: 10}
+    pointing: 3
+    inFront: 0
+  - grip: {x: -4, y: 10}
+    pointing: 4
+    inFront: 0
+  - grip: {x: -7, y: 10}
+    pointing: 7
+    inFront: 1
+  - grip: {x: 4, y: 10}
+    pointing: 0
+    inFront: 1
 --- !u!114 &3199130405693994130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -443,7 +468,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoadOfTheOldKing.Enemies.EnemyAttackGround
   shader: {fileID: 4800000, guid: 6b1b4e34081b85449a5772eceeb8b0af, type: 3}
-  ghostShader: {fileID: 4800000, guid: dccb8a4429804a8469ae41a42345a08a, type: 3}
   afterglow: 0.6
   heavy: 0
 --- !u!114 &4766187858116173633
@@ -537,7 +561,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 300
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: bf533d37e0ae3a7489ccf19ff2455e0b, type: 3}
@@ -786,7 +810,7 @@ MeshRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 300
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 15
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
@@ -992,7 +1016,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 300
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: c4fb5c6cfba828e42bdaa3a2074fbae1, type: 3}

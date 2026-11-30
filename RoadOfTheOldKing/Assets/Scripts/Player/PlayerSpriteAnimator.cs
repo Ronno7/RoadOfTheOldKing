@@ -45,15 +45,8 @@ namespace RoadOfTheOldKing.Player
         // Pixels the shown figure stands above (+) or below (-) its standing view, so carried items
         // bob with the step. Zero when either height was not measured. The back views' walk frames rise
         // on their passing frames like the front ones (22 Nov, #91), so every direction uses the art.
-        public int Lift
-        {
-            get
-            {
-                if (currentClip == null || animations == null || animations.rotations == null) return 0;
-                int now = currentClip.Height(Octant, Frame), rest = animations.rotations.Height(Octant, 0);
-                return now < 0 || rest < 0 ? 0 : Mathf.Clamp(now - rest, -2, 2);
-            }
-        }
+        public int Lift => currentClip != null && animations != null
+            ? currentClip.LiftFrom(animations.rotations, Octant, Frame) : 0;
 
         private DirectionalSpriteAnimation currentClip;
         // The flinch outlasts the brief stagger: it finishes unless the player moves, dashes or attacks.

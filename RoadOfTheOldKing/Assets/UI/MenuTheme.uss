@@ -37,8 +37,17 @@ Label { margin: 0; padding: 0; -unity-font-style: normal; }
 /* Option pages (settings, the hood picker; OptionList): a wider panel, small gold group headings, rows with the label on
    the left and the control on the right. A bar is 200 px of evenly divided segments, so 10 and 25 steps stay whole
    pixels. Selected rows reuse the kit row's bronze bar and cursor. */
-.menu-panel.options-open { width: 540px; }
+.menu-panel.options-open { width: 540px; max-height: 98%; }
 .option-list { display: none; margin: 0 8px; overflow: visible; }
+/* Keep the heading and description in the frame. Only the rows scroll at shorter heights.
+   The left gutter inside the viewport leaves room for the cursor beside the selected row. */
+ScrollView.option-list { min-height: 0; margin-left: -8px; flex-shrink: 1; overflow: hidden; }
+ScrollView.option-list .unity-scroll-view__content-container { padding-left: 16px; }
+ScrollView.option-list .kit-row, ScrollView.option-list .option-header { flex-shrink: 0; }
+ScrollView.option-list .unity-scroller--vertical { width: 12px; margin-left: 4px; }
+ScrollView.option-list .unity-scroller__low-button, ScrollView.option-list .unity-scroller__high-button { display: none; }
+ScrollView.option-list .unity-base-slider__tracker { background-color: var(--kit-ink); }
+ScrollView.option-list .unity-base-slider__dragger { background-color: var(--kit-trim); border-radius: 0; }
 .option-header { color: var(--kit-gold); margin: 6px 0 2px 8px; -unity-text-align: middle-left; }
 .option-row { flex-direction: row; align-items: center; justify-content: space-between; }
 .option-label { -unity-text-align: middle-left; color: var(--kit-text); }

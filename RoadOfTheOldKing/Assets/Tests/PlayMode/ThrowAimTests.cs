@@ -28,9 +28,13 @@ public sealed class ThrowAimTests
         var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
         var statics = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic;
         var created = new List<GameObject>();
+        // Unfocused, the Input System switches devices off (the project's background behaviour): ignore focus here,
+        // before the test devices exist, so the run doesn't depend on which window has it.
+        var oldRouting = UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode;
+        var oldBackground = UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior;
+        UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior = UnityEngine.InputSystem.InputSettings.BackgroundBehavior.IgnoreFocus;
         var pad = UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Gamepad>();
         var keyboard = UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>();
-        var oldRouting = UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode;
         bool oldGamepad = RoadOfTheOldKing.Input.ActiveInput.UsingGamepad, oldPlayStation = RoadOfTheOldKing.Input.ActiveInput.PlayStationPad;
         const string vibrationKey = "RoadOfTheOldKing.Settings.Vibration";
         bool hadVibration = PlayerPrefs.HasKey(vibrationKey);
@@ -220,6 +224,7 @@ public sealed class ThrowAimTests
             UnityEngine.InputSystem.InputSystem.RemoveDevice(pad);
             UnityEngine.InputSystem.InputSystem.RemoveDevice(keyboard);
             UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode = oldRouting;
+            UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior = oldBackground;
             RoadOfTheOldKing.Input.ActiveInput.SetPlayStation(oldPlayStation);
             RoadOfTheOldKing.Input.ActiveInput.Set(oldGamepad);
             RoadOfTheOldKing.Input.Rumble.SetScale(oldVibration);
@@ -266,9 +271,11 @@ public sealed class ThrowAimTests
         var recover = stamina.GetType().GetMethod("Tick",flags);
         var combatMap = (UnityEngine.InputSystem.InputActionMap)combatInput.GetType().GetField("actions",flags).GetValue(combatInput);
         var moveMap = (UnityEngine.InputSystem.InputActionMap)moveInput.GetType().GetField("actions",flags).GetValue(moveInput);
+        var oldRouting = UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode;
+        var oldBackground = UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior;
+        UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior = UnityEngine.InputSystem.InputSettings.BackgroundBehavior.IgnoreFocus;   // as above
         var keyboard = UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>();
         var mouse = UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Mouse>();
-        var oldRouting = UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode;
         var oldSimulation = Physics2D.simulationMode;
         System.Action<float> tick = seconds => sim.Invoke(weapon,new object[]{seconds});
         System.Action<RoadOfTheOldKing.Input.CombatInputFrame> send = frame => process.Invoke(player,new object[]{frame});
@@ -290,6 +297,36 @@ public sealed class ThrowAimTests
             combatInput.GetType().GetField("focused",flags).SetValue(combatInput,true);
             moveInput.GetType().GetField("hasFocus",flags).SetValue(moveInput,true);
             check(player.TryEquip(weapon), "Tutorial prefabs equip without scene dependencies"); reset();
+            // Measure the imported blade on the posed prefab rather than repeating the grip offsets in the view.
+            var blade = weapon.transform.Find("Model/Sprite").GetComponent<SpriteRenderer>();
+            Vector2 BladeTip() => blade.transform.TransformPoint(new Vector3(0f, blade.sprite.bounds.max.y));
+            Vector2 bladeAim = new Vector2(1f, 1f).normalized;
+            for (int cut = 0; cut < 3; cut++)
+            {
+                weapon.TryLightChop(bladeAim);
+                tick(weapon.LightDuration * Mathf.Lerp(weapon.LightWindupFraction, weapon.LightSwingEndFraction, .5f));
+                viewTick.Invoke(view, null);
+                var smear = (RoadOfTheOldKing.Weapons.SwingSmear)view.GetType().GetField("smear", flags).GetValue(view);
+                smear.GetType().GetMethod("Track", flags).Invoke(smear, null);
+                Vector2 trailHead = (Vector2)smear.GetType().GetMethod("HeadPoint", flags).Invoke(smear, null);
+                check(Vector2.Distance(BladeTip(), trailHead) <= .1f, "The bronze trail follows the physical blade during combo hit " + (cut + 1));
+                if (!weapon.IsLightThrust)
+                    check(near(Vector2.Distance(player.transform.position, BladeTip()), weapon.LightReach), "The cutting edge follows the full hit radius on combo hit " + (cut + 1));
+                tick(weapon.LightDuration);
+            }
+            var wide = AssetDatabase.LoadAssetAtPath<RoadOfTheOldKing.Weapons.AxeUpgrade>("Assets/Settings/Weapons/Upgrades/WideCleave.asset");
+            foreach (var upgrades in new[] { Array.Empty<RoadOfTheOldKing.Weapons.AxeUpgrade>(), new[] { wide } })
+            {
+                reset(); weapon.ApplyUpgrades(upgrades); weapon.TryBeginCharge(); tick(weapon.Settings.fullCharge);
+                weapon.TryReleaseCharge(bladeAim); tick(weapon.CleaveDuration * .25f);
+                weapon.SetAim(Vector2.left); // steering the cursor cannot turn a committed spin
+                viewTick.Invoke(view, null);
+                Vector2 expected = (Vector2)player.transform.position + Vector2.Perpendicular(bladeAim) * weapon.CleaveRadius;
+                check(Vector2.Distance(BladeTip(), expected) < .01f, "The cleave's blade turns at the committed reach with " + upgrades.Length + " upgrades");
+            }
+            weapon.ApplyUpgrades(Array.Empty<RoadOfTheOldKing.Weapons.AxeUpgrade>()); reset();
+            CheckCleaveContacts(weapon, player.transform.position, tick, reset, check, created);
+            reset();
             press(); tick(10f);
             check(weapon.CanCancelThrowAim && !weapon.IsAway && near(stamina.Current,100), "Ten-second held aim is free and does not launch");
             stamina.TrySpend(60); recover.Invoke(stamina,new object[]{1f});
@@ -401,6 +438,18 @@ public sealed class ThrowAimTests
             System.Action chop=()=>{reset();strikes.Clear();weapon.TryLightChop(Vector2.right);for(int i=0;i<30;i++)tick(.02f);};
             chop();
             check(strikes.Count==1&&strikes[0].Material==RoadOfTheOldKing.World.SurfaceMaterial.Stone&&!strikes[0].Broke,"A chop at a tagged wall answers once, by its material");
+            wall.GetComponent<BoxCollider2D>().size = struck.GetComponent<BoxCollider2D>().size;
+            wall.transform.position = struck.transform.position;
+            wall.SetActive(true);
+            Physics2D.SyncTransforms();
+            chop();
+            check(strikes.Count == 1 && strikes[0].Material == RoadOfTheOldKing.World.SurfaceMaterial.Stone,
+                "A tagged surface sharing the terrain's contact still sounds");
+            wall.transform.position += Vector3.left * .75f;
+            Physics2D.SyncTransforms();
+            chop();
+            check(strikes.Count == 0, "An untagged wall in front blocks the surface feedback behind it");
+            wall.SetActive(false);
             UnityEngine.Object.DestroyImmediate(struck.GetComponent<RoadOfTheOldKing.World.SurfaceTag>());chop();
             check(strikes.Count==0,"An untagged wall stays silent");
             struck.SetActive(false);
@@ -423,8 +472,50 @@ public sealed class ThrowAimTests
             foreach(var go in created) if(go!=null) UnityEngine.Object.DestroyImmediate(go);
             UnityEngine.InputSystem.InputSystem.RemoveDevice(keyboard); UnityEngine.InputSystem.InputSystem.RemoveDevice(mouse);
             UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode=oldRouting;
+            UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior=oldBackground;
         }
         return string.Join("\n",results.ToArray());
+    }
+
+    private static void CheckCleaveContacts(RoadOfTheOldKing.Weapons.AxeWeapon weapon, Vector2 centre, Action<float> tick,
+        Action reset, Action<bool, string> check, List<GameObject> created)
+    {
+        // Tiny targets near the rim distinguish direction and range without foot colliders or knockback shifting them.
+        RoadOfTheOldKing.Combat.Damageable Target(float angle, float radius)
+        {
+            var go = new GameObject("Cleave target");
+            created.Add(go);
+            float radians = angle * Mathf.Deg2Rad;
+            go.transform.position = centre + new Vector2(Mathf.Cos(radians), Mathf.Sin(radians)) * radius;
+            go.AddComponent<CircleCollider2D>().radius = .04f;
+            return go.AddComponent<RoadOfTheOldKing.Combat.Damageable>();
+        }
+        var front = Target(20f, weapon.CleaveRadius - .1f);
+        var back = Target(170f, weapon.CleaveRadius - .1f);
+        var last = Target(-10f, weapon.CleaveRadius - .1f);
+        var outside = Target(45f, weapon.CleaveRadius + .2f);
+        Physics2D.SyncTransforms();
+        int damage = weapon.Settings.cleaveDamage;
+        void StartCleave()
+        {
+            reset();
+            weapon.TryBeginCharge(); tick(weapon.Settings.fullCharge);
+            weapon.TryReleaseCharge(Vector2.right);
+        }
+        StartCleave();
+        tick(weapon.CleaveDuration * .25f);
+        check(front.Health == front.MaxHealth - damage && back.Health == back.MaxHealth && last.Health == last.MaxHealth,
+            "The first quarter of a cleave hits in front and leaves the targets behind it untouched");
+        tick(weapon.CleaveDuration * .5f);
+        check(back.Health == back.MaxHealth - damage && last.Health == last.MaxHealth, "The far side takes damage when the blade sweeps behind the hero");
+        tick(weapon.CleaveDuration * .4f);
+        check(last.Health == last.MaxHealth - damage && front.Health == front.MaxHealth - damage && outside.Health == outside.MaxHealth,
+            "A step past the end completes the final sector, keeps the reach and does not hit the first target twice");
+        StartCleave(); tick(weapon.CleaveDuration * 2f);
+        check(front.Health == front.MaxHealth - 2 * damage && back.Health == back.MaxHealth - 2 * damage &&
+            last.Health == last.MaxHealth - 2 * damage && outside.Health == outside.MaxHealth,
+            "One long physics step sweeps the same full turn and damage as several smaller steps");
+        foreach (var target in new[] { front, back, last, outside }) target.gameObject.SetActive(false);
     }
 }
 #endif

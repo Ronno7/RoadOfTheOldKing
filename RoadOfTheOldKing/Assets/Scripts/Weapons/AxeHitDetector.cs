@@ -9,6 +9,8 @@ namespace RoadOfTheOldKing.Weapons
     // Physics queries and hit deduplication are independent of weapon state and visuals.
     public sealed class AxeHitDetector
     {
+        // A tagged prop and the terrain can share the same face. Ignore rounding at their contact.
+        private const float SurfaceContactTolerance = .001f;
         private readonly Transform owner;
         private readonly Transform weapon;
         private readonly ContactFilter2D filter = new ContactFilter2D { useTriggers = true };
@@ -117,25 +119,34 @@ namespace RoadOfTheOldKing.Weapons
                 if (laneWidth <= 0f && arc < 360f && direction.sqrMagnitude > 0.001f && Vector2.Angle(aim, direction) > arc * 0.5f)
                     continue;
 
+                bool worldSolid = BlocksMelee(collider);
+                float contactDistance = direction.magnitude;
                 bool obstructed = false;
                 Physics2D.Linecast(center, point, solidFilter, sight);
                 foreach (var blocker in sight)
-                    if (blocker.collider != collider && BlocksMelee(blocker.collider))
+                    if (blocker.collider != collider && BlocksMelee(blocker.collider) &&
+                        (!worldSolid || blocker.distance < contactDistance - SurfaceContactTolerance))
                     {
                         obstructed = true;
                         break;
                     }
                 if (obstructed)
                     continue;
-                Apply(collider, new CombatHit(hit.Source, hit.Kind, hit.Damage,
-                    direction.sqrMagnitude > 0.001f ? direction : aim,
-                    hit.Knockback, hit.StaggerDuration, hit.BreaksGuard), point);
-                if (!solidStruck && BlocksMelee(collider) &&
-                    (nearestSolid == null || direction.sqrMagnitude < (nearestPoint - center).sqrMagnitude))
+                Vector2 toward = direction.sqrMagnitude > 0.001f ? direction : aim;
+                if (!worldSolid)
+                {
+                    Apply(collider, new CombatHit(hit.Source, hit.Kind, hit.Damage, toward,
+                        hit.Knockback, hit.StaggerDuration, hit.BreaksGuard), point);
+                    continue;
+                }
+                if (solidStruck || (nearestSolid != null && direction.sqrMagnitude >= (nearestPoint - center).sqrMagnitude))
+                    continue;
+                var surface = collider.GetComponentInParent<SurfaceTag>();
+                if (surface != null && surface.Answers(owner.position, point, toward))
                 {
                     nearestSolid = collider;
                     nearestPoint = point;
-                    nearestDirection = direction.sqrMagnitude > 0.001f ? direction : aim;
+                    nearestDirection = toward;
                 }
             }
             if (nearestSolid != null) StrikeSolid(nearestSolid, nearestPoint, nearestDirection);

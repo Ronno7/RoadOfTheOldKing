@@ -46,6 +46,8 @@ namespace RoadOfTheOldKing.World
         public int CutCount { get; private set; }
         // Actual newly cut roots only; restoring visit state or regrowing a field emits nothing.
         public event System.Action<Vector2> PlantCut;
+        // Once per swing or throw segment that cut anything, at its first cut root: the axe answers with a sound.
+        public static event System.Action<Vector2> GrassCut;
         public bool IsCut(int index) => cut != null && index >= 0 && index < cut.Length && cut[index];
 
         private sealed class Chunk
@@ -296,6 +298,7 @@ namespace RoadOfTheOldKing.World
                 Vector2 a=transform.InverseTransformPoint(sweep.Origin),b=transform.InverseTransformPoint(sweep.End);
                 float reach=sweep.Radius+.2f;
                 var min=Cell(Vector2.Min(a,b)-Vector2.one*reach); var max=Cell(Vector2.Max(a,b)+Vector2.one*reach);
+                bool any=false; Vector2 first=default;
                 for(int y=min.y;y<=max.y;y++)for(int x=min.x;x<=max.x;x++)
                 {
                     if(!cells.TryGetValue(new Vector2Int(x,y),out var list))continue;
@@ -306,10 +309,12 @@ namespace RoadOfTheOldKing.World
                         if(!Contains(sweep,point) || (sweep.CanReach!=null && !sweep.CanReach(point)))continue;
                         cut[i]=true; CutCount++; dirty.Add(chunk);
                         PlantCut?.Invoke(point);
+                        if(!any){any=true;first=point;}
                         var species=layout.species[layout.plants[i].species];
                         debris?.Emit(point,sweep.Aim,species.debrisColor,layout.plants[i].phase);
                     }
                 }
+                if(any)GrassCut?.Invoke(first);
             }
         }
 

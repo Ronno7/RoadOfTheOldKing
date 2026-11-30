@@ -121,6 +121,7 @@ namespace RoadOfTheOldKing.Weapons
             ? CleaveDuration : LightDuration));
         public float LightDuration => settings.lightDuration * (ComboIndex == 2 ? settings.finisherDurationMultiplier : 1f) / lightSpeedMultiplier / ExhaustedSpeed;
         public float CleaveDuration => settings.cleaveDuration / ExhaustedSpeed;
+        internal float CleaveAngle(float progress) => Mathf.Atan2(attackDirection.y, attackDirection.x) * Mathf.Rad2Deg + 360f * progress;
         // An attack made into a stamina deficit plays slower (and hits weaker): an opening for the enemy.
         private float ExhaustedSpeed => exhaustedAttack ? Mathf.Max(0.1f, settings.exhaustedSpeedMultiplier) : 1f;
         private float LightDamageStart => LightDuration * LightWindupFraction;
@@ -130,6 +131,8 @@ namespace RoadOfTheOldKing.Weapons
             : elapsed < LightDamageStart ? MeleePhase.Windup
             : elapsed < LightDamageEnd ? MeleePhase.Active : MeleePhase.Recovery;
         public float LightSwingProgress => Mathf.InverseLerp(LightDamageStart, LightDamageEnd, elapsed);
+        // The thrust extends at constant speed. The two cuts lead fast and settle into the end of their arc.
+        internal float LightBladeProgress => IsLightThrust ? LightSwingProgress : 1f - Mathf.Pow(1f - LightSwingProgress, 3f);
 
         // Rebuild from saved selections, never mutate the shared base settings asset.
         public void ApplyUpgrades(System.Collections.Generic.IEnumerable<AxeUpgrade> upgrades)
@@ -408,13 +411,21 @@ namespace RoadOfTheOldKing.Weapons
                         float stepEnd = CleaveDuration * 0.3f;
                         float stepSeconds = Mathf.Max(0f, Mathf.Min(elapsed, stepEnd) - previousElapsed);
                         pendingActionDisplacement += attackDirection * (settings.cleaveStepDistance * stepSeconds / stepEnd);
-                    }
-                    if (elapsed >= CleaveDuration * 0.15f && previousElapsed <= CleaveDuration * 0.8f)
-                        hits.Melee(owner.transform.position, attackDirection, CleaveRadius, 360f,
+
+                        // Sweep everything the blade crossed since the last physics step, including a step that ends the spin.
+                        // Aim along the middle of that sector so crossing north or the start direction needs no special case.
+                        float start = Mathf.Clamp01(previousElapsed / CleaveDuration);
+                        float end = AttackProgress;
+                        float middle = CleaveAngle((start + end) * .5f) * Mathf.Deg2Rad;
+                        Vector2 facing = new Vector2(Mathf.Cos(middle), Mathf.Sin(middle));
+                        // Let adjacent sectors share their boundary despite rounding in the angle comparison.
+                        float sweptArc = Mathf.Min(360f, (end - start) * 360f + .01f);
+                        hits.Melee(owner.transform.position, facing, CleaveRadius, sweptArc,
                             new CombatHit(owner.gameObject, AttackKind.ChargedCleave,
                                 Exhausted(Mathf.Max(1, Mathf.RoundToInt(settings.cleaveDamage * Mathf.Lerp(0.5f, 1f, cleaveStrength)))),
                                 attackDirection, settings.cleaveKnockback * cleaveStrength,
                                 settings.cleaveStagger * cleaveStrength, cleaveStrength >= 1f));
+                    }
                     if (elapsed >= CleaveDuration)
                         SetState(AxeState.Held);
                     break;

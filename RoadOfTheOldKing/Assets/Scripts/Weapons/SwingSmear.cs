@@ -39,6 +39,7 @@ namespace RoadOfTheOldKing.Weapons
         private Vector2Int corner;              // world cell of the texture's lower-left pixel
         private Kind kind;
         private float aim, halfArc, sweepSign, reach, head, finishedAt = -1f;
+        private float thrustStart;
         private Vector2 origin;
         private readonly List<(Vector2 point, float time, float scale)> bursts = new List<(Vector2, float, float)>();
         private Vector2 glintAt;
@@ -49,10 +50,11 @@ namespace RoadOfTheOldKing.Weapons
 
         public bool Showing => view != null && view.enabled;
 
-        public static SwingSmear Create(AxeWeapon weapon, Material material)
+        public static SwingSmear Create(AxeWeapon weapon, Material material, float pulledBackTip)
         {
             var smear = new GameObject("Swing smear").AddComponent<SwingSmear>();
             smear.weapon = weapon;
+            smear.thrustStart = pulledBackTip;
             smear.view = smear.gameObject.AddComponent<SpriteRenderer>();
             if (material != null) smear.view.sharedMaterial = material;
             smear.view.sortingLayerID = SortingLayer.NameToID("Player");
@@ -123,8 +125,7 @@ namespace RoadOfTheOldKing.Weapons
                 halfArc = weapon.LightArc * .5f;
                 sweepSign = weapon.ComboIndex == 1 ? -1f : 1f;
                 reach = weapon.LightReach;
-                // The same ease the axe pose uses, so the smear's head stays on the blade.
-                head = phase == MeleePhase.Active ? 1f - Mathf.Pow(1f - weapon.LightSwingProgress, 3f) : 1f;
+                head = weapon.LightBladeProgress;
                 if (phase == MeleePhase.Recovery && finishedAt < 0f) finishedAt = Time.time;
                 return;
             }
@@ -133,7 +134,7 @@ namespace RoadOfTheOldKing.Weapons
                 origin = weapon.Owner.transform.position;
                 if (kind != Kind.Cleave) finishedAt = -1f;
                 kind = Kind.Cleave;
-                aim = Mathf.Atan2(weapon.AttackDirection.y, weapon.AttackDirection.x) * Mathf.Rad2Deg;
+                aim = weapon.CleaveAngle(0f);
                 reach = weapon.CleaveRadius;
                 head = weapon.AttackProgress;
                 return;
@@ -148,7 +149,7 @@ namespace RoadOfTheOldKing.Weapons
             switch (kind)
             {
                 case Kind.Thrust:
-                    return origin + Direction(aim) * Mathf.Lerp(.5f, reach, head);
+                    return origin + Direction(aim) * (ThrustTip - 1.5f / Ppu);
                 case Kind.Cleave:
                     angle = aim + 360f * head;
                     break;
@@ -161,6 +162,8 @@ namespace RoadOfTheOldKing.Weapons
 
         private static Vector2 Direction(float degrees) =>
             new Vector2(Mathf.Cos(degrees * Mathf.Deg2Rad), Mathf.Sin(degrees * Mathf.Deg2Rad));
+
+        private float ThrustTip => Mathf.Lerp(Mathf.Min(thrustStart, reach), reach, head);
 
         private void Draw(float fade, float glint, bool charging)
         {
@@ -185,7 +188,7 @@ namespace RoadOfTheOldKing.Weapons
                     break;
                 }
                 case Kind.Thrust:
-                    Streak(.5f, Mathf.Lerp(.5f, reach, head), 3f, fade);
+                    Streak(Mathf.Min(thrustStart, reach), ThrustTip, 3f, fade);
                     break;
             }
             foreach (var b in bursts) Burst(b.point, 1f - (Time.time - b.time) / BurstTime, b.scale);

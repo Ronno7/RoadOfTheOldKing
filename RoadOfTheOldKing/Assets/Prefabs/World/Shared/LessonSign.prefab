@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2021411349432138965}
   - component: {fileID: 4302253629741317357}
   - component: {fileID: 7061433968705777180}
+  - component: {fileID: 562192655814981371}
   m_Layer: 0
   m_Name: LessonSign
   m_TagString: Untagged
@@ -95,6 +96,20 @@ MonoBehaviour:
   text: 
   reach: 1.4
   closeMargin: 0.75
+--- !u!114 &562192655814981371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1924811968390089593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5da44f6554a10404bb422a0fb9ca04ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoadOfTheOldKing::RoadOfTheOldKing.World.SurfaceTag
+  material: 1
+  onlyWhenRisingAbove: 0
 --- !u!1 &3589484325457794242
 GameObject:
   m_ObjectHideFlags: 0
@@ -174,7 +189,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 300
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: c966c0941527b8240aea038934449918, type: 3}
@@ -200,3 +215,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: RoadOfTheOldKing::RoadOfTheOldKing.World.WorldPropDepth
   groundAnchor: {fileID: 0}
+  staysPut: 0

@@ -7,9 +7,82 @@ using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
+using UnityEngine.UIElements;
+using RoadOfTheOldKing.UI;
+using NUnit.Framework;
 
 public sealed class PauseMenuTests
 {
+    [UnityEngine.TestTools.UnityTest]
+    public System.Collections.IEnumerator LargeSettingsKeepsSelectionInsideBothMenus()
+    {
+        yield return CheckRun.Settle();
+        var panel = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/UI/PauseMenuPanel.asset"));
+        var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        try
+        {
+            foreach (bool title in new[] { false, true })
+            {
+                string asset = title ? "TitleScreen" : "PauseMenu";
+                var layout = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI/" + asset + ".uxml");
+                var owner = new GameObject(asset);
+                owner.SetActive(false);
+                try
+                {
+                    UIDocument document;
+                    Action<int> navigate;
+                    if (title)
+                    {
+                        document = owner.AddComponent<UIDocument>();
+                        document.panelSettings = panel;
+                        document.visualTreeAsset = layout;
+                        var menu = owner.AddComponent<TitleScreen>();
+                        owner.SetActive(true);
+                        typeof(TitleScreen).GetMethod("ShowSettings", flags).Invoke(menu, new object[] { 0 });
+                        navigate = menu.Navigate;
+                    }
+                    else
+                    {
+                        var menu = owner.AddComponent<PauseMenuView>();
+                        typeof(PauseMenuView).GetField("layout", flags).SetValue(menu, layout);
+                        typeof(PauseMenuView).GetField("panelSettings", flags).SetValue(menu, panel);
+                        owner.SetActive(true);
+                        Assert.IsTrue(menu.ShowOptions(SettingsOptions.Create(() => { }), "SETTINGS"));
+                        document = owner.GetComponentInChildren<UIDocument>();
+                        navigate = menu.Navigate;
+                    }
+                    // Large text on a 16:9 display leaves 768 by 432 layout points in the shared 960 by 540 panel.
+                    var root = document.rootVisualElement;
+                    root.style.width = 768;
+                    root.style.height = 432;
+                    var scroll = root.Q<ScrollView>("options");
+                    yield return null;
+                    yield return null;
+                    Assert.Greater(scroll.verticalScroller.highValue, 0f, asset + " has more options than fit");
+                    var frame = root.Q(title ? "title-panel" : "pause-panel");
+                    Assert.GreaterOrEqual(frame.worldBound.yMin, root.worldBound.yMin - 1f);
+                    Assert.LessOrEqual(frame.worldBound.yMax, root.worldBound.yMax + 1f);
+
+                    navigate(-1);
+                    yield return null;
+                    var back = scroll.Q(className: "selected");
+                    Assert.AreEqual("Back", back.Q<Label>().text);
+                    Assert.GreaterOrEqual(back.worldBound.yMin, scroll.contentViewport.worldBound.yMin - 1f);
+                    Assert.LessOrEqual(back.worldBound.yMax, scroll.contentViewport.worldBound.yMax + 1f, asset + " Back is visible");
+                    navigate(1);
+                    yield return null;
+                    var master = scroll.Q(className: "selected");
+                    Assert.AreEqual("Master", master.Q<Label>().text);
+                    Assert.GreaterOrEqual(master.worldBound.yMin, scroll.contentViewport.worldBound.yMin - 1f);
+                    Assert.LessOrEqual(master.worldBound.yMax, scroll.contentViewport.worldBound.yMax + 1f);
+                    Assert.LessOrEqual(scroll.scrollOffset.y, 1f, asset + " wraps to the Sound heading");
+                }
+                finally { UnityEngine.Object.DestroyImmediate(owner); }
+            }
+        }
+        finally { UnityEngine.Object.DestroyImmediate(panel); }
+    }
+
     [UnityEngine.TestTools.UnityTest]
     public System.Collections.IEnumerator PauseMenuAndLeases()
     {
@@ -158,6 +231,7 @@ public sealed class PauseMenuTests
         string savesBefore=snapshot();
         GameObject root=null, weaponRoot=null;
         UnityEngine.InputSystem.Keyboard keyboard=null;var oldKeyboard=UnityEngine.InputSystem.Keyboard.current;
+        var oldRouting=UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode;var oldBackground=UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior;bool routed=false;
         try {
             Time.timeScale=1;AudioListener.pause=false;
             root=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Player/Player.prefab"));
@@ -332,6 +406,10 @@ public sealed class PauseMenuTests
 
             // Real Input System keys through PauseMenuInput.
             var menuInput=root.GetComponent<RoadOfTheOldKing.UI.PauseMenuInput>();var poll=menuInput.GetType().GetMethod("PollInput",flags);
+            // Whatever window has focus: input goes to the game and devices stay on (restored below).
+            oldRouting=UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode;oldBackground=UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior;routed=true;
+            UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode=UnityEngine.InputSystem.InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior=UnityEngine.InputSystem.InputSettings.BackgroundBehavior.IgnoreFocus;
             keyboard=UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>();
             Action<UnityEngine.InputSystem.Key> press=key=>{
                 UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState());UnityEngine.InputSystem.InputSystem.Update();
@@ -350,6 +428,7 @@ public sealed class PauseMenuTests
             check(!menu.BlocksGameplay&&!locks.IsLocked,"Disable during the closing frame releases the lease");menu.enabled=true;
         } finally {
             if(keyboard!=null){UnityEngine.InputSystem.InputSystem.RemoveDevice(keyboard);if(oldKeyboard!=null)oldKeyboard.MakeCurrent();}
+            if(routed){UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode=oldRouting;UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior=oldBackground;}
             if(root!=null)UnityEngine.Object.DestroyImmediate(root);
             if(weaponRoot!=null)UnityEngine.Object.DestroyImmediate(weaponRoot);
             Time.timeScale=oldScale;AudioListener.pause=oldAudio;

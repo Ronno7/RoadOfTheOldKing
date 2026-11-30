@@ -12,6 +12,9 @@ namespace RoadOfTheOldKing.Enemies
         public DirectionalSpriteAnimation closeAttack;
         [Tooltip("Optional pose while stunned against a wall (a boar that charged into one). Empty keeps the attack's recovery frames.")]
         public DirectionalSpriteAnimation stunned;
+        [Tooltip("Height above the feet, in units, of the stars that circle a stunned head: just over the art's top. " +
+            "0 uses the top of the frame, padding included.")]
+        [Min(0f)] public float dazeHeight;
         [Tooltip("Optional rise from a dormant pose (a sleeping guardian waking). Its first frame is the dormant pose.")]
         public DirectionalSpriteAnimation wake;
         [Min(.1f)] public float walkCycleLength = 2f;

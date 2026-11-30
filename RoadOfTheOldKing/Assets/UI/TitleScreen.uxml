@@ -13,7 +13,7 @@
             <ui:Label name="panel-heading" class="menu-heading" />
             <ui:VisualElement name="hood-preview" />
             <ui:VisualElement name="actions" />
-            <ui:VisualElement name="options" class="option-list" />
+            <ui:ScrollView name="options" class="option-list" mode="Vertical" horizontal-scroller-visibility="Hidden" />
             <ui:Label name="description" class="menu-description" />
             <ui:Label name="hint" text="↑↓ Choose · Enter Select" class="menu-hint" />
         </ui:VisualElement>

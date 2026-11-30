@@ -23,13 +23,17 @@ namespace RoadOfTheOldKing.Weapons
         [SerializeField] private Voice[] voices;
         [SerializeField, Range(0f, 1f)] private float volume = .32f;
         [SerializeField, Range(0f, 1f)] private float breakVolume = .42f;
+        [Tooltip("Grass the axe cuts (user, 29 Nov: \"cutting grass needs a placeholder sound effect too\"): the brush " +
+            "voice, lighter and higher, at most once per 0.1 s. A placeholder until the sound design days.")]
+        [SerializeField, Range(0f, 1f)] private float grassVolume = .16f;
         [SerializeField, Range(1, 16)] private int strikeFlecks = 4;
         [SerializeField, Range(1, 24)] private int breakFlecks = 10;
         [Tooltip("Raises flecks off the ground contact to about the height of the object struck.")]
         [SerializeField, Min(0f)] private float visualHeight = .4f;
         private AxeWeapon weapon;
         private ParticleSystem flecks;
-        private AudioSource speaker;
+        private AudioSource speaker, grassSpeaker;   // two, so the grass's pitch never bends a strike still sounding
+        private float grassReadyAt;
 
         private void Awake()
         {
@@ -41,6 +45,10 @@ namespace RoadOfTheOldKing.Weapons
             Audio.AudioChannels.Route(speaker, Audio.AudioChannel.Effects);
             speaker.playOnAwake = false;
             speaker.spatialBlend = 0f;
+            grassSpeaker = child.AddComponent<AudioSource>();
+            Audio.AudioChannels.Route(grassSpeaker, Audio.AudioChannel.Effects);
+            grassSpeaker.playOnAwake = false;
+            grassSpeaker.spatialBlend = 0f;
             flecks = child.AddComponent<ParticleSystem>();
             flecks.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = flecks.main;
@@ -64,8 +72,18 @@ namespace RoadOfTheOldKing.Weapons
             view.SetPropertyBlock(properties);
         }
 
-        private void OnEnable() => weapon.SurfaceStruck += OnStruck;
-        private void OnDisable() => weapon.SurfaceStruck -= OnStruck;
+        private void OnEnable() { weapon.SurfaceStruck += OnStruck; InteractiveVegetation.GrassCut += OnGrassCut; }
+        private void OnDisable() { weapon.SurfaceStruck -= OnStruck; InteractiveVegetation.GrassCut -= OnGrassCut; }
+
+        private void OnGrassCut(Vector2 point)
+        {
+            if (Time.time < grassReadyAt) return;
+            int index = Array.FindIndex(voices, v => v.material == SurfaceMaterial.Brush);
+            if (index < 0 || voices[index].strike == null) return;
+            grassReadyAt = Time.time + .1f;
+            grassSpeaker.pitch = UnityEngine.Random.Range(1.15f, 1.3f);
+            grassSpeaker.PlayOneShot(voices[index].strike, grassVolume);
+        }
 
         private void OnStruck(SurfaceStrike strike)
         {

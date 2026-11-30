@@ -153,7 +153,7 @@ stateDiagram-v2
 
 Values live in `Assets/Settings/Weapons/AxeSettings.asset`.
 
-- **What you see is what hits.** Damage, the swing's smear and the weapon pose all read one action clock: windup, active, recovery.
+- The blade and its trail follow the weapon clock. A cleave damages each target once as the blade sweeps past it.
 - **Throw aim.** `ThrowAimGuide` draws chalk dashes, one art pixel wide, from the flight preview to where the axe will stop, with an X where it meets something. A brighter pulse runs along them at the throw's speed.
 - **Hit pause.** A light hit pauses the axe's action clock for 0.045 s (1.8× on the finisher). When the player takes a hit or an enemy dies, impact feedback can also briefly freeze the whole simulation.
 - **Reactions.** `HitReaction` turns accepted hits into stagger and knockback. Enemies can have poise, which breaks only past a threshold; thrown and Recall hits count half.
