@@ -139,8 +139,7 @@ namespace RoadOfTheOldKing.World
                     new Keyframe(0f, .76f), new Keyframe(.05f, .5f), new Keyframe(.1f, 0f), new Keyframe(.7f, 0f),
                     new Keyframe(.78f, .3f), new Keyframe(.88f, .55f), new Keyframe(.95f, .8f), new Keyframe(1f, .99f)));
                 var renderer = child.GetComponent<ParticleSystemRenderer>();
-                var pipeline = UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline;
-                if (pipeline != null && pipeline.default2DMaterial != null) renderer.sharedMaterial = pipeline.default2DMaterial;
+                renderer.sharedMaterial = Resources.Load<Material>("WindLeaves");
                 renderer.renderMode = ParticleSystemRenderMode.Billboard;
                 renderer.sortingLayerName = "Player";
                 renderer.sortingOrder = Order;
