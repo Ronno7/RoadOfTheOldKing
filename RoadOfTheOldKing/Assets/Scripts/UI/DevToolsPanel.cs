@@ -173,6 +173,7 @@ namespace RoadOfTheOldKing.UI
         {
             if (!IsOpen) return;
             IsOpen = false;
+            if (overlay.focusController?.focusedElement is TextField typing) { ValueRow.Cancel(typing); typing.Blur(); }
             if (!onTravel) mainSelection = Math.Max(0, list.SelectedIndex);
             onTravel = false;
             overlay.style.display = DisplayStyle.None;
@@ -244,8 +245,6 @@ namespace RoadOfTheOldKing.UI
                 Command("Reset enemies", "Back to their posts; fallen bosses rise again.", null, commands.ResetEnemies),
                 Value("Game speed", "Hold an arrow to run, or click the number and type.", () => SimulationPause.UnpausedTimeScale, commands.SetGameSpeed, .05f, 5f),
                 Toggle("Show collision", "Red solid, cyan bodies, yellow triggers, white what you're touching.", () => commands.ShowCollision, commands.SetShowCollision),
-                new OptionList.Choice("Swing cues", "The new smear, or the old reach lines to compare.", new[] { "Smear", "Lines" },
-                    () => RoadOfTheOldKing.Weapons.SwingSmear.ShowLines ? 1 : 0, i => Run(() => { RoadOfTheOldKing.Weapons.SwingSmear.ShowLines = i == 1; return true; })),
                 new OptionList.Header("ITEMS"),
                 Owned("Axe", () => session != null && session.Progress.hasAxe, commands.GiveAxe),
                 Owned("Recall", () => session != null && session.Progress.recallUnlocked, commands.UnlockRecall),

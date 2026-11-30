@@ -512,6 +512,32 @@ def forge_crest():
     return img
 
 
+def pointer():
+    """The mouse pointer (user, 18 Nov: "custom cursor"; picked 29 Nov): an arrowhead along the diagonal with a notched back,
+    gold above the ridge and bronze below, a cream tip. Its top-left pixel is the hotspot. Not a kit sprite: GameCursor
+    loads it from Resources and scales it by whole UI pixels."""
+    rows = [
+        "##",
+        "#c##",
+        ".#cg##",
+        ".#oggg###",
+        "..#oggggg#",
+        "..#ooggggg#",
+        "...#ooggg#",
+        "...#oog##",
+        "...#oo#",
+        "....#o#",
+        ".....#",
+    ]
+    key = {"#": C["ink"], "c": C["text"], "g": C["gold"], "o": C["trim"]}
+    img = Image.new("RGBA", (max(len(r) for r in rows), len(rows)), CLEAR)
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch in key:
+                img.putpixel((x, y), key[ch])
+    return img
+
+
 def save_flame():
     """The saving indicator (user, 19 Nov): the crests' flame in the gold flame's colours with a one-pixel ink outline,
     so it reads over any scenery in the HUD's top-right corner. 11x13."""
@@ -776,17 +802,19 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default=os.path.join(ROOT, "DeveloperNotes", "Previews", "UIKit"))
     parser.add_argument("--assets", action="store_true",
-                        help="also write the kit sprites to Assets/Art/Sprites/UI/Kit (import: 50 PPU, Point, uncompressed)")
+                        help="also write the kit sprites to Assets/Art/Sprites/UI/Kit (import: 50 PPU, Point, uncompressed) and the pointer to Assets/Resources/UI (import: Read/Write, Point, uncompressed, no mipmaps, no power-of-two scaling)")
     args = parser.parse_args()
     os.makedirs(os.path.join(args.out, "kit"), exist_ok=True)
     kit = build_kit()
     for name, img in kit.items():
         img.save(os.path.join(args.out, "kit", name + ".png"))
+    pointer().save(os.path.join(args.out, "kit", "Pointer.png"))
     if args.assets:
         target = os.path.join(ASSETS, "Art", "Sprites", "UI", "Kit")
         os.makedirs(target, exist_ok=True)
         for name, img in kit.items():
             img.save(os.path.join(target, name + ".png"))
+        pointer().save(os.path.join(ASSETS, "Resources", "UI", "Pointer.png"))
     gameplay = Image.open(os.path.join(args.out, "bg-gameplay.png"))
     lit = Image.open(os.path.join(args.out, "bg-gameplay-lit.png"))
     bonfire = Image.open(os.path.join(args.out, "bg-bonfire.png"))

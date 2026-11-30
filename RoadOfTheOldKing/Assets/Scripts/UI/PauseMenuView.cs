@@ -76,6 +76,8 @@ namespace RoadOfTheOldKing.UI
             controlsCanRecall = canRecall;
             ControlsPage.Fill(controls, canRecall);
             panel.AddToClassList("controls-open");
+            // Large text leaves the panel 768 px wide, so the page tightens its columns (PauseMenu.uss).
+            panel.EnableInClassList("text-large", InterfaceScale.Text > 0);
             HighlightDevice();
             return true;
         }

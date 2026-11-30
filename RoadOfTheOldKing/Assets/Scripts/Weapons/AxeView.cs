@@ -11,7 +11,6 @@ namespace RoadOfTheOldKing.Weapons
     {
         [SerializeField] private Transform model;
         [SerializeField] private SpriteRenderer blade;
-        [SerializeField] private LineRenderer arc;
         [SerializeField] private TrailRenderer trail;
         [Tooltip("Production detached presentation: one scaled sprite centred on the flight position. " +
             "Held placement stays procedural until per-frame hand anchors exist.")]
@@ -29,7 +28,7 @@ namespace RoadOfTheOldKing.Weapons
         [SerializeField] private Material recallMaterial;
         [SerializeField, Min(0f)] private float recallTrailTime = .10f;
         [SerializeField, Range(0f, 1f)] private float recallTrailWidth = .65f;
-        [Tooltip("Played once when a held charge reaches full strength, with the ring turning gold.")]
+        [Tooltip("Played once when a held charge reaches full strength, with the blade's glint flaring.")]
         [SerializeField] private AudioClip chargeReadySound;
         [SerializeField, Range(0f, 1f)] private float chargeReadyVolume = .5f;
         private AudioSource speaker;
@@ -54,7 +53,6 @@ namespace RoadOfTheOldKing.Weapons
         private RoadOfTheOldKing.Player.PlayerCombatController carryOwner;
         private RoadOfTheOldKing.Player.PlayerWeaponCarry carry;
         private Vector3 offset; // world-space model offset from the root for the current pose
-        private readonly AnimationCurve ringWidth = AnimationCurve.Linear(0f, 1f, 1f, 1f);
 
         private void Awake()
         {
@@ -141,9 +139,7 @@ namespace RoadOfTheOldKing.Weapons
             }
             wasFlying = flying;
             wasReturning = returning;
-            if (arc != null)
-                arc.enabled = false;
-            // The swing's own smear carries the reach (#104); the old lines only for the F4 comparison.
+            // The swing's own smear carries the reach and the blade's glint the charge (#104).
             if (smear == null && weapon.isActiveAndEnabled)
                 smear = SwingSmear.Create(weapon, originalMaterial != null ? originalMaterial : blade != null ? blade.sharedMaterial : null);
             if (weapon.ThrowPhase == ThrowPhase.Aim && weapon.Owner != null)
@@ -187,10 +183,7 @@ namespace RoadOfTheOldKing.Weapons
                 model.localPosition = groundModelPosition;
                 model.localRotation = groundModelRotation;
                 if (bobOnGround)
-                {
                     model.position += Vector3.up * (0.06f + Mathf.Sin(Time.time * 3f) * 0.04f);
-                    DrawArc(transform.position, 0.55f, 0f, 360f, new Color(1f, 0.8f, 0.3f, 0.55f));
-                }
                 return;
             }
 
@@ -210,16 +203,10 @@ namespace RoadOfTheOldKing.Weapons
                     break;
                 case AxeState.Charging:
                     angle += Mathf.Sin(Time.time * 35f) * weapon.Charge01 * 8f;
-                    if (SwingSmear.ShowLines)
-                        DrawArc(transform.position, 0.75f, -90f, 360f * weapon.Charge01,
-                            weapon.Charge01 >= 1f ? new Color(1f, 0.8f, 0.1f) : new Color(0.7f, 0.85f, 1f));
                     break;
                 case AxeState.Cleaving:
                     angle += 360f * weapon.AttackProgress;
                     offset = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)) * 1.1f;
-                    if (SwingSmear.ShowLines)
-                        DrawArc(transform.position, weapon.CleaveRadius, angle - 300f, 300f,
-                            new Color(1f, 0.75f, 0.2f, 0.85f));
                     break;
                 case AxeState.Flying:
                 case AxeState.Returning:
@@ -230,6 +217,10 @@ namespace RoadOfTheOldKing.Weapons
                     break;
             }
             model.SetPositionAndRotation(transform.position + offset, Quaternion.Euler(0f, 0f, angle + spriteAngleOffset));
+            // The charge reads on the blade: its tip, a pixel and a half in from the sprite's farthest point.
+            if (weapon.State == AxeState.Charging && smear != null)
+                smear.Charge((Vector2)model.position + new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)) *
+                    Mathf.Max(0f, bladeForwardExtent - 1.5f / 16f), weapon.Charge01);
         }
 
         private void OnDestroy()
@@ -350,23 +341,6 @@ namespace RoadOfTheOldKing.Weapons
             if (guide == null) guide = ThrowAimGuide.Create(originalMaterial != null ? originalMaterial : blade != null ? blade.sharedMaterial : null);
             float reach = weapon.PreviewAim(out var first);
             guide.Draw(weapon.Owner.transform.position, weapon.AimDirection, reach, first != null, weapon.Settings.throwSpeed);
-        }
-
-        private void DrawArc(Vector3 center, float radius, float startAngle, float sweep, Color color)
-        {
-            if (arc == null)
-                return;
-            arc.enabled = true;
-            arc.widthCurve = ringWidth;
-            arc.widthMultiplier = 0.045f;
-            arc.positionCount = 33;
-            arc.startColor = color;
-            arc.endColor = color;
-            for (int i = 0; i < 33; i++)
-            {
-                float angle = (startAngle + sweep * i / 32f) * Mathf.Deg2Rad;
-                arc.SetPosition(i, center + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * radius);
-            }
         }
     }
 }

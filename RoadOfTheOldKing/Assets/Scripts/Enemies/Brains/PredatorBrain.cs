@@ -120,6 +120,8 @@ namespace RoadOfTheOldKing.Enemies
         [SerializeField, Min(0f)] private float hitRecovery = .15f;
 
         private EnemyBody actor;
+        private float laneLength = float.MaxValue;
+        private int laneFrame = -1;
         private Damageable health;
         private HitReaction reaction;
         private Rigidbody2D body;
@@ -159,9 +161,22 @@ namespace RoadOfTheOldKing.Enemies
         public float AttackReach => snapReach;
         public float AttackArc => snapArc;
         public float StrikeSeconds => IsLungeAttack ? lungeDuration : snapActive;
-        public float DrawnLaneLength => IsLungeAttack ? LaneLength : 0f;
+        // Ends at the first wall or prop in the way, where the lunge really stops; measured until the lane locks.
+        public float DrawnLaneLength
+        {
+            get
+            {
+                if (!IsLungeAttack) return 0f;
+                if (!IsLaneLocked && laneFrame != Time.frameCount)
+                {
+                    laneFrame = Time.frameCount;
+                    laneLength = EnemyMeleeDelivery.RunToObstacle(actor != null ? actor.Collider : null, AttackDirection, LaneLength);
+                }
+                return Mathf.Min(LaneLength, laneLength);
+            }
+        }
         public float DrawnLaneWidth => LaneWidth;
-        public float DrawnLaneTravel => lungeDistance;
+        public float DrawnLaneTravel => Mathf.Min(lungeDistance, DrawnLaneLength);
         public bool IsAware { get; private set; }
         public bool IsDefeated => State == PredatorState.Defeated;
         public int ResetVersion { get; private set; }

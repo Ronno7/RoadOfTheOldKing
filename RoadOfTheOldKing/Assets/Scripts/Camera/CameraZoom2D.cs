@@ -110,7 +110,8 @@ namespace RoadOfTheOldKing.Cameras
 
             targetSize = Mathf.Clamp(targetSize, minSize, maxSize);
             if (mover == null && Time.frameCount % 30 == 0) mover = FindFirstObjectByType<RoadOfTheOldKing.Player.PlayerMovement>();
-            sprintBlend = Mathf.MoveTowards(sprintBlend, mover != null && mover.IsSprinting ? 1f : 0f, Time.deltaTime / sprintBlendTime);
+            bool sprinting = mover != null && mover.IsSprinting && !RoadOfTheOldKing.UI.FeedbackSettings.ReduceMotion;
+            sprintBlend = Mathf.MoveTowards(sprintBlend, sprinting ? 1f : 0f, Time.deltaTime / sprintBlendTime);
             float goal = overrideOwner != null ? overrideSize : targetSize * (1f + sprintZoomOut * Mathf.SmoothStep(0f, 1f, sprintBlend));
             float smoothing = Time.unscaledTime < easeUntil ? overrideSmoothTime : smoothTime;
             float size = smoothing <= 0f

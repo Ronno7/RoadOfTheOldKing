@@ -14,7 +14,8 @@ namespace RoadOfTheOldKing.World
         {
             burst = source;
             art = gameObject.AddComponent<SpriteRenderer>();
-            art.sprite = burst.frames[0];
+            art.sprite = burst.Frame(0);
+            art.color = new Color(1f, 1f, 1f, burst.opacity);
             art.flipX = flipX;
             art.sortingLayerName = burst.sortingLayer;
             art.sortingOrder = burst.sortingOrder;
@@ -27,7 +28,7 @@ namespace RoadOfTheOldKing.World
             age += Time.deltaTime;
             int frame = (int)(age * burst.framesPerSecond);
             if (frame >= burst.frames.Length) { Destroy(gameObject); return; }
-            art.sprite = burst.frames[frame];
+            art.sprite = burst.Frame(frame);
         }
     }
 }

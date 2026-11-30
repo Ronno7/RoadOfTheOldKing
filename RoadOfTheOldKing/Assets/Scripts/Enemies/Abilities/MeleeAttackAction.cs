@@ -13,6 +13,8 @@ namespace RoadOfTheOldKing.Enemies
         private readonly Rigidbody2D body;
         private readonly Collider2D collider;
         private readonly Func<Vector2, bool> clear;
+        private readonly RaycastHit2D[] between = new RaycastHit2D[8];
+        private static readonly ContactFilter2D Solid = new ContactFilter2D { useTriggers = false };
         private readonly HitReaction reaction;
         private readonly ContactFilter2D filter = new ContactFilter2D { useTriggers = false };
         private readonly RaycastHit2D[] hits = new RaycastHit2D[16];
@@ -144,10 +146,25 @@ namespace RoadOfTheOldKing.Enemies
                 Vector2 point = caught[i].ClosestPoint(origin), direction = point - origin;
                 if (direction.magnitude > spec.reach) continue;
                 if (spec.arc < 360f && direction.sqrMagnitude > .001f && Vector2.Angle(Direction, direction) > spec.arc * .5f) continue;
+                if (!Reaches(origin, point, victim.transform)) continue;
                 struck.Add(victim);
                 Vector2 push = spec.arc >= 360f && direction.sqrMagnitude > .0001f ? direction.normalized : Direction;
                 victim.ReceiveHit(new CombatHit(owner, AttackKind.EnemyMelee, spec.damage, push, spec.knockback, spec.stagger, false, point));
             }
+        }
+
+        // A wall or prop between the blow and a victim shields it, as it shields the player; creatures in between don't.
+        private bool Reaches(Vector2 from, Vector2 point, Transform victim)
+        {
+            int count = Physics2D.Linecast(from, point, Solid, between);
+            for (int i = 0; i < count; i++)
+            {
+                var hit = between[i];
+                if (hit.collider == null || hit.transform.IsChildOf(owner.transform) || hit.transform.IsChildOf(victim)) continue;
+                if (hit.rigidbody != null && hit.rigidbody.bodyType == RigidbodyType2D.Dynamic) continue;
+                return false;
+            }
+            return true;
         }
 
         // Only a solid, visible obstacle met nearly square-on stuns: not a graze, another creature, a

@@ -130,8 +130,9 @@ namespace RoadOfTheOldKing.Cameras
             }
 
             Vector3 followCenter = target.position + offset;
-            // No lean while a bonfire or dialogue frames the shot, or while free look steers the view.
-            bool steered = framingOwner != null || lookOffset.sqrMagnitude > .0001f;
+            // No lean while a bonfire or dialogue frames the shot, or while free look steers the view; neither moves of its
+            // own accord with Reduce motion on.
+            bool steered = framingOwner != null || lookOffset.sqrMagnitude > .0001f || RoadOfTheOldKing.UI.FeedbackSettings.ReduceMotion;
             Vector2 leanGoal = steered ? Vector2.zero : CombatLeanGoal();
             combatOffset = Vector2.SmoothDamp(combatOffset, leanGoal, ref combatVelocity, combatLeanSmoothTime, Mathf.Infinity, Time.deltaTime);
             Vector2 aheadGoal = steered ? Vector2.zero : AimDirection() * lookAhead;
@@ -154,6 +155,7 @@ namespace RoadOfTheOldKing.Cameras
             if (freelook != null) freelook.ResetLook();
             velocity = Vector3.zero;
             kick = Vector2.zero;
+            aheadOffset = aheadVelocity = combatOffset = combatVelocity = Vector2.zero;
             if (target != null)
                 basePosition = transform.position = target.position + offset;
         }

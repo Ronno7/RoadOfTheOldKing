@@ -7,7 +7,8 @@ namespace RoadOfTheOldKing.Player
     //  Trail: specks behind the feet that grow with speed (nothing at a stroll, thick at a sprint).
     //  Skid: when speed is shed hard (stop, reversal, sharp turn, wall bump, knockback) a cloud is
     //        thrown forward along the old heading, scaled by how fast we were going.
-    // Whole-pixel specks with stepped sizes and hard alpha only (no fades).
+    // Whole-pixel specks, a touch see-through, that keep their footprint and thin out in an ordered dither as they fade,
+    // like the swing smear (user, 29 Nov: "add dithering and slight opacity to player dust effects").
     [DefaultExecutionOrder(-100)] // sample before PlayerMovement rewrites the velocity this step
     [DisallowMultipleComponent, RequireComponent(typeof(PlayerMovement), typeof(Rigidbody2D))]
     public sealed class PlayerMovementDust : MonoBehaviour
@@ -17,6 +18,10 @@ namespace RoadOfTheOldKing.Player
         [SerializeField] private Color[] colors = { new Color32(0xDF, 0xC2, 0x91, 0xFF), new Color32(0xF1, 0xDE, 0xB0, 0xFF) };
         [Tooltip("Offset from the transform (ground pivot) to where the feet meet the ground.")]
         [SerializeField] private Vector2 footOffset = new Vector2(0f, 0.06f);
+        [Tooltip("Dust starts this far below the feet, so it kicks up around them instead of over the legs (user, 29 Nov: \"lower it by a few pixels\"). The front and back split stays at the feet.")]
+        [SerializeField, Min(0f)] private float drop = 3f / 16f;
+        [Tooltip("User, 29 Nov: \"slightly more translucent, like 70-80% opacity\".")]
+        [SerializeField, Range(0f, 1f)] private float opacity = 0.75f;
 
         [Header("Trail (grows with speed)")]
         [Tooltip("Speed, as a fraction of walk speed, where the trail begins.")]
@@ -64,18 +69,41 @@ namespace RoadOfTheOldKing.Player
             input = GetComponent<PlayerMovementInput>();
             rb = GetComponent<Rigidbody2D>();
             if (body == null) body = GetComponentInChildren<SpriteRenderer>();
-            // 2px specks step to 1px halfway; 3px puffs step 3 -> 2 -> 1 in thirds.
+            // 2px specks thin 4 -> 2 -> 1 pixels; 3px puffs 9 -> 5 -> 2 -> 1, each step a subset of the last.
             // Puffs drag less than specks so a cloud drifts apart instead of stacking on one spot.
-            specksBack = CreateSystem("Movement dust (specks, back)", MaxParticles, 5f, 1f, 0.5f);
-            specksFront = CreateSystem("Movement dust (specks, front)", MaxParticles, 5f, 1f, 0.5f);
-            puffsBack = CreateSystem("Movement dust (puffs, back)", MaxParticles, 3f, 1f, 2f / 3f, 1f / 3f);
-            puffsFront = CreateSystem("Movement dust (puffs, front)", MaxParticles, 3f, 1f, 2f / 3f, 1f / 3f);
+            if (speckSheet == null) speckSheet = DitherSheet(2, new[] { 0, 2, 3, 1 }, 4, 2, 1);
+            if (puffSheet == null) puffSheet = DitherSheet(3, new[] { 2, 6, 3, 7, 0, 8, 4, 5, 1 }, 9, 5, 2, 1);
+            specksBack = CreateSystem("Movement dust (specks, back)", MaxParticles, 5f, speckSheet, 3);
+            specksFront = CreateSystem("Movement dust (specks, front)", MaxParticles, 5f, speckSheet, 3);
+            puffsBack = CreateSystem("Movement dust (puffs, back)", MaxParticles, 3f, puffSheet, 4);
+            puffsFront = CreateSystem("Movement dust (puffs, front)", MaxParticles, 3f, puffSheet, 4);
             systems = new[] { specksBack, specksFront, puffsBack, puffsFront };
             backRenderers = new[] { specksBack.GetComponent<ParticleSystemRenderer>(), puffsBack.GetComponent<ParticleSystemRenderer>() };
             frontRenderers = new[] { specksFront.GetComponent<ParticleSystemRenderer>(), puffsFront.GetComponent<ParticleSystemRenderer>() };
         }
 
-        private ParticleSystem CreateSystem(string name, int max, float dragAmount, params float[] steps)
+        // Shared by every hero's dust; frames side by side, each `tile` pixels square. A pixel shows in a frame while its
+        // rank (row-major from the top, 0 lasts longest) is below that frame's pixel count.
+        private static Texture2D speckSheet, puffSheet;
+
+        private static Texture2D DitherSheet(int tile, int[] rank, params int[] counts)
+        {
+            var sheet = new Texture2D(tile * counts.Length, tile, TextureFormat.RGBA32, false)
+            {
+                name = "Movement dust dither", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
+            };
+            var pixels = new Color32[sheet.width * tile];
+            for (int frame = 0; frame < counts.Length; frame++)
+                for (int y = 0; y < tile; y++)
+                    for (int x = 0; x < tile; x++)
+                        if (rank[(tile - 1 - y) * tile + x] < counts[frame])
+                            pixels[y * sheet.width + frame * tile + x] = new Color32(255, 255, 255, 255);
+            sheet.SetPixels32(pixels);
+            sheet.Apply(false, true);
+            return sheet;
+        }
+
+        private ParticleSystem CreateSystem(string name, int max, float dragAmount, Texture2D sheet, int frames)
         {
             var child = new GameObject(name);
             child.layer = gameObject.layer;
@@ -88,12 +116,11 @@ namespace RoadOfTheOldKing.Player
             main.maxParticles = max; main.startSpeed = 0f; main.gravityModifier = 0f;
             var emission = system.emission; emission.enabled = false;
             var shape = system.shape; shape.enabled = false;
-            var keys = new Keyframe[steps.Length + 1];
-            for (int i = 0; i < steps.Length; i++)
-                keys[i] = new Keyframe((float)i / steps.Length, steps[i], float.PositiveInfinity, float.PositiveInfinity);
-            keys[steps.Length] = new Keyframe(1f, steps[steps.Length - 1], float.PositiveInfinity, float.PositiveInfinity);
-            var size = system.sizeOverLifetime; size.enabled = true;
-            size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(keys));
+            // Frames play evenly over each particle's life.
+            var dither = system.textureSheetAnimation; dither.enabled = true;
+            dither.mode = ParticleSystemAnimationMode.Grid;
+            dither.numTilesX = frames; dither.numTilesY = 1;
+            dither.animation = ParticleSystemAnimationType.WholeSheet;
             var drag = system.limitVelocityOverLifetime; drag.enabled = true; drag.drag = dragAmount;
             var renderer = child.GetComponent<ParticleSystemRenderer>();
             if (body != null) renderer.sharedMaterial = body.sharedMaterial;
@@ -101,7 +128,7 @@ namespace RoadOfTheOldKing.Player
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             renderer.receiveShadows = false;
             var properties = new MaterialPropertyBlock();
-            properties.SetTexture("_MainTex", Texture2D.whiteTexture);
+            properties.SetTexture("_MainTex", sheet);
             renderer.SetPropertyBlock(properties);
             return system;
         }
@@ -223,7 +250,7 @@ namespace RoadOfTheOldKing.Player
             for (int i = 0; i < count; i++)
             {
                 side = -side;
-                Vector2 origin = position + footOffset + across * (side * 2f / 16f) + Random.insideUnitCircle * (1f / 16f);
+                Vector2 origin = position + footOffset + Vector2.down * drop + across * (side * 2f / 16f) + Random.insideUnitCircle * (1f / 16f);
                 Vector2 kick = (-direction * Random.Range(0.5f, 1.1f) * Mathf.Lerp(0.8f, 1.3f, intensity)
                     + Vector2.up * Random.Range(0.25f, 0.6f) + across * (side * Random.Range(0f, 0.3f))) * strength;
                 Emit(false, origin, kick, Random.Range(trailLifetime.x, trailLifetime.y), RandomColor());
@@ -238,7 +265,7 @@ namespace RoadOfTheOldKing.Player
             for (int i = 0; i < count; i++)
             {
                 side = -side;
-                Vector2 origin = position + footOffset + heading * (Random.Range(-2f, 4f) / 16f) + across * (side * Random.Range(1f, 6f) / 16f);
+                Vector2 origin = position + footOffset + Vector2.down * drop + heading * (Random.Range(-2f, 4f) / 16f) + across * (side * Random.Range(1f, 6f) / 16f);
                 Vector2 throwVelocity = heading * Random.Range(0.5f, 1.4f) * Mathf.Lerp(0.8f, 1.4f, energy)
                     + across * (side * Random.Range(0.8f, 2.4f) * Mathf.Lerp(0.7f, 1.3f, energy))
                     + Vector2.up * Random.Range(0.15f, 0.5f);
@@ -263,7 +290,7 @@ namespace RoadOfTheOldKing.Player
                 velocity = velocity,
                 startLifetime = lifetime,
                 startSize = pixels / 16f,
-                startColor = color,
+                startColor = new Color(color.r, color.g, color.b, color.a * opacity),
                 rotation = 0f
             }, 1);
         }

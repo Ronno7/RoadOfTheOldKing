@@ -8,6 +8,29 @@ namespace RoadOfTheOldKing.Enemies
     // Contact geometry only. Actions own timing and consume one contact even when protection rejects damage.
     internal static class EnemyMeleeDelivery
     {
+        private static readonly RaycastHit2D[] PathHits = new RaycastHit2D[8];
+        private static readonly ContactFilter2D Solid = new ContactFilter2D { useTriggers = false };
+
+        // How far a charge or lunge from where the body stands runs along `direction` before it meets something that
+        // won't step aside (walls, props, a closed gate), measured to the point of contact, so a drawn warning ends where
+        // the attack really stops ("warnings tell the truth"). The hero and other enemies are moving bodies and don't count.
+        internal static float RunToObstacle(Collider2D shape, Vector2 direction, float distance)
+        {
+            if (shape == null || !shape.enabled || direction.sqrMagnitude < .0001f) return distance;
+            direction = direction.normalized;
+            Vector2 from = shape.attachedRigidbody != null ? shape.attachedRigidbody.position : (Vector2)shape.transform.position;
+            int count = shape.Cast(direction, Solid, PathHits, distance);
+            float run = distance;
+            for (int i = 0; i < count; i++)
+            {
+                var hit = PathHits[i];
+                if (hit.collider == null || (hit.rigidbody != null && hit.rigidbody == shape.attachedRigidbody) || hit.transform.IsChildOf(shape.transform)) continue;
+                if (hit.rigidbody != null && hit.rigidbody.bodyType == RigidbodyType2D.Dynamic) continue;
+                run = Mathf.Min(run, Mathf.Max(0f, Vector2.Dot(hit.point - from, direction)));
+            }
+            return run;
+        }
+
         internal static bool Bite(GameObject source, PlayerHealth target, Vector2 origin, Vector2 facing,
             float radius, int damage, float knockback, float stagger, Func<Vector2, bool> clear)
         {

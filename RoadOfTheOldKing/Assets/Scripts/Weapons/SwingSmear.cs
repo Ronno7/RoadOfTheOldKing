@@ -8,22 +8,19 @@ namespace RoadOfTheOldKing.Weapons
     // bronze follows the blade along the arc it sweeps, at the reach where hits land: solid at the head, breaking up in an
     // ordered dither toward the tail, and dissolving the same way as it fades, so it never turns to see-through colour.
     // The finisher leaves a streak down its lane and the cleave a band chasing the axe round. At contact the blade's edge
-    // glints for a moment and a small burst marks where the hit landed. Drawn into one point-filtered texture on the 16 px
-    // art grid, so every pixel sits on the world's grid.
+    // glints for a moment and a small burst marks where the hit landed. A held charge shows on the blade's tip as a point
+    // of light that grows as it builds, flares when the charge is full and then twinkles while it's held. Drawn into one
+    // point-filtered texture on the 16 px art grid, so every pixel sits on the world's grid.
     [DefaultExecutionOrder(230)]
     public sealed class SwingSmear : MonoBehaviour
     {
-        // F4 comparison: the old reach lines instead of the smear.
-        public static bool ShowLines;
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatic() => ShowLines = false;
-
         private const int Ppu = 16;
         private const float Fade = .14f;        // seconds a finished smear takes to dissolve
         private const float BurstTime = .1f;
         private const float GlintTime = .05f;   // about three frames
         private const int Order = 597;          // under the throw guide (598) and the aim chevron (600) on the Player layer
         private const float CleaveTrail = 200f; // degrees of band behind the cleaving axe
+        private const float Twinkle = .6f;      // seconds between a full charge's twinkles
         // The axe sprite's own highlights, brightest at the reach edge, a touch see-through (user, 28 Nov: "maybe turn down
         // opacity slightly"); the glint is the throw guide's bright cream.
         private static readonly Color32 Rim = new Color32(0xED, 0xC2, 0x77, 230), Body = new Color32(0xE0, 0xC1, 0x82, 230),
@@ -46,6 +43,9 @@ namespace RoadOfTheOldKing.Weapons
         private readonly List<(Vector2 point, float time, float scale)> bursts = new List<(Vector2, float, float)>();
         private Vector2 glintAt;
         private float glintTime = -1f;
+        private Vector2 chargeAt;
+        private float chargeAmount, fullSince = -1f;
+        private int chargeFrame = -1;
 
         public bool Showing => view != null && view.enabled;
 
@@ -68,9 +68,20 @@ namespace RoadOfTheOldKing.Weapons
             if (texture != null) Destroy(texture);
         }
 
+        // Fed by AxeView each frame of a held charge, after it poses the axe: where the blade's tip is and how full the charge.
+        public void Charge(Vector2 tip, float amount)
+        {
+            chargeAt = tip;
+            chargeAmount = amount;
+            if (amount < 1f) fullSince = -1f;
+            else if (fullSince < 0f) fullSince = Time.time;
+            chargeFrame = Time.frameCount;
+        }
+
         private void OnHit(RoadOfTheOldKing.Combat.CombatHit hit)
         {
-            if (ShowLines) return;
+            // Throws and Recalls have their own impact feedback; a distant one would also stretch the texture for good.
+            if (weapon.State != AxeState.LightChop && weapon.State != AxeState.Cleaving) return;
             // Hits land in the physics step, which can run before this frame's LateUpdate has seen the swing start.
             Track();
             float scale = weapon.State == AxeState.Cleaving || weapon.IsLightThrust ? 1.5f : 1f;
@@ -82,15 +93,18 @@ namespace RoadOfTheOldKing.Weapons
         private void LateUpdate()
         {
             if (weapon == null) { Destroy(gameObject); return; }
-            if (ShowLines || !weapon.isActiveAndEnabled || weapon.Owner == null) { Clear(); return; }
+            if (!weapon.isActiveAndEnabled || weapon.Owner == null) { Clear(); return; }
             Track();
             float now = Time.time;
             bursts.RemoveAll(b => now - b.time > BurstTime);
             bool glinting = glintTime >= 0f && now - glintTime <= GlintTime;
+            bool charging = chargeFrame == Time.frameCount;
+            if (!charging) fullSince = -1f;
             float age = finishedAt < 0f ? 0f : now - finishedAt;
             if (kind != Kind.None && age > Fade) kind = Kind.None;
-            if (kind == Kind.None && bursts.Count == 0 && !glinting) { Clear(); return; }
-            Draw(age / Fade, glinting ? (now - glintTime) / GlintTime : -1f);
+            if (kind == Kind.None && bursts.Count == 0 && !glinting && !charging) { Clear(); return; }
+            if (kind == Kind.None) origin = weapon.Owner.transform.position;
+            Draw(age / Fade, glinting ? (now - glintTime) / GlintTime : -1f, charging);
         }
 
         // Follows the weapon's own clock, so the smear and the hit share one timing.
@@ -148,7 +162,7 @@ namespace RoadOfTheOldKing.Weapons
         private static Vector2 Direction(float degrees) =>
             new Vector2(Mathf.Cos(degrees * Mathf.Deg2Rad), Mathf.Sin(degrees * Mathf.Deg2Rad));
 
-        private void Draw(float fade, float glint)
+        private void Draw(float fade, float glint, bool charging)
         {
             float extent = Mathf.Max(reach, weapon.LightReach, weapon.CleaveRadius) + .5f;
             foreach (var b in bursts) extent = Mathf.Max(extent, Vector2.Distance(b.point, origin) + .5f);
@@ -176,6 +190,7 @@ namespace RoadOfTheOldKing.Weapons
             }
             foreach (var b in bursts) Burst(b.point, 1f - (Time.time - b.time) / BurstTime, b.scale);
             if (glint >= 0f) Sparkle(glintAt, glint);
+            if (charging) ChargeGlint(chargeAt, chargeAmount, fullSince < 0f ? -1f : Time.time - fullSince);
 
             texture.SetPixels32(pixels);
             texture.Apply(false);
@@ -246,6 +261,37 @@ namespace RoadOfTheOldKing.Weapons
             }
         }
 
+        // The charge on the blade's tip. Building: one bronze pixel, then a cream point whose arms grow to two pixels.
+        // Full: a flare as long as the contact glint's that settles to the two-pixel star, which twinkles out a pixel
+        // farther, with short diagonals, every Twinkle seconds while the charge is held.
+        private void ChargeGlint(Vector2 point, float amount, float fullFor)
+        {
+            var c = new Vector2Int(Mathf.FloorToInt(point.x * Ppu), Mathf.FloorToInt(point.y * Ppu));
+            int arm;
+            bool diagonals = false;
+            if (fullFor < 0f)
+            {
+                if (amount < .35f) { PlotCell(c, Rim, true); return; }
+                arm = amount < .7f ? 1 : 2;
+            }
+            else
+            {
+                bool twinkle = Mathf.Repeat(fullFor, Twinkle) > Twinkle - .1f;
+                arm = fullFor < .06f ? 4 : fullFor < .14f ? 3 : twinkle ? 3 : 2;
+                diagonals = arm >= 3;
+            }
+            PlotCell(c, Glint, true);
+            for (int i = 1; i <= arm; i++)
+            {
+                var color = i <= (arm + 1) / 2 ? Glint : Rim;
+                PlotCell(c + new Vector2Int(i, 0), color, true); PlotCell(c + new Vector2Int(-i, 0), color, true);
+                PlotCell(c + new Vector2Int(0, i), color, true); PlotCell(c + new Vector2Int(0, -i), color, true);
+            }
+            if (!diagonals) return;
+            PlotCell(c + new Vector2Int(1, 1), Rim, true); PlotCell(c + new Vector2Int(-1, 1), Rim, true);
+            PlotCell(c + new Vector2Int(1, -1), Rim, true); PlotCell(c + new Vector2Int(-1, -1), Rim, true);
+        }
+
         // A small spark where a hit landed: four arms and four short diagonals, shrinking over its few frames.
         private void Burst(Vector2 point, float life, float scale)
         {
@@ -289,6 +335,7 @@ namespace RoadOfTheOldKing.Weapons
             needed = Mathf.Max(32, needed);
             if (texture != null && size >= needed) return;
             if (texture != null) Destroy(texture);
+            if (view.sprite != null) Destroy(view.sprite);
             size = needed;
             texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
             pixels = new Color32[size * size];
@@ -301,6 +348,7 @@ namespace RoadOfTheOldKing.Weapons
             kind = Kind.None; finishedAt = -1f;
             bursts.Clear();
             glintTime = -1f;
+            fullSince = -1f;
         }
     }
 }

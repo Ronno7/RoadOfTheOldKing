@@ -17,6 +17,11 @@
 .controls-action { flex-grow: 1; color: var(--kit-text); }
 .controls-keys, .controls-pad { width: 80px; color: var(--kit-muted); -unity-text-align: middle-center; }
 .controls-keys { width: 112px; }      /* "Hold" and the Shift keycap */
+/* Large text: 960 / 1.25 leaves 768 px, so the page widens a little and its glyph columns close in around their widest
+   content (98 and 72 px), which keeps "Charged cleave" on one line and every row's columns aligned. */
+#pause-panel.controls-open.text-large { max-width: 96%; }
+#pause-panel.text-large .controls-keys { width: 104px; }
+#pause-panel.text-large .controls-pad { width: 76px; }
 .using-keyboard .controls-keys, .using-gamepad .controls-pad { color: var(--kit-gold); }
 /* Each control as glyphs (ControlGlyphs), centred in its column. */
 .controls-glyphs { flex-direction: row; justify-content: center; align-items: center; }

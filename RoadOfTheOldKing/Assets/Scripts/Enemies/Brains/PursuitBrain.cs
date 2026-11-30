@@ -85,6 +85,8 @@ namespace RoadOfTheOldKing.Enemies
         private HitReaction reaction;
         private Rigidbody2D body;
         private Collider2D bodyCollider;
+        private float laneLength = float.MaxValue;
+        private int laneFrame = -1;
         private float remaining;
         private bool provoked;
         private float stateDuration;
@@ -116,8 +118,23 @@ namespace RoadOfTheOldKing.Enemies
         public float WindupProgress => StateProgress;
         public bool IsAttackLocked => IsLaneLocked;
         public float StrikeSeconds => Shown.active;
-        public float DrawnLaneLength => IsChargeAttack ? ChargeDistance + AttackReach : 0f;
-        public float DrawnLaneTravel => ChargeDistance;
+        // Ends at the first wall or prop in the way, where the charge really stops: measured while it aims, then kept
+        // once it strikes (the lane it committed to).
+        public float DrawnLaneLength
+        {
+            get
+            {
+                if (!IsChargeAttack) return 0f;
+                float full = ChargeDistance + AttackReach;
+                if (State != PursuitState.Striking && laneFrame != Time.frameCount)
+                {
+                    laneFrame = Time.frameCount;
+                    laneLength = EnemyMeleeDelivery.RunToObstacle(bodyCollider, AttackDirection, full);
+                }
+                return Mathf.Min(full, laneLength);
+            }
+        }
+        public float DrawnLaneTravel => Mathf.Min(ChargeDistance, DrawnLaneLength);
         // As wide as the arc actually reaches sideways, so it never overstates the danger.
         public float DrawnLaneWidth => 2f * AttackReach * Mathf.Sin(Mathf.Min(AttackArc, 180f) * .5f * Mathf.Deg2Rad);
         public EnemyActionRunner Action => action;
