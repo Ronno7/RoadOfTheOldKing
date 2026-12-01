@@ -7,7 +7,7 @@
 
 <p align="center">Top-down 2D action RPG built in Unity 6.3.</p> 
 
-<p align="center"><a href="https://ronno7.github.io/RoadOfTheOldKing/">Showcase</a> · <a href="Docs/SystemsOverview.md">Systems overview</a> · <a href="Docs/PlayerAnimation.md">Player animation</a> · <a href="Docs/World.md">World and tilemaps</a> · <a href="CHANGELOG.md">Changelog</a></p>
+<p align="center"><a href="https://roadoftheoldking.com/showcase">Showcase</a> · <a href="Docs/SystemsOverview.md">Systems overview</a> · <a href="Docs/PlayerAnimation.md">Player animation</a> · <a href="Docs/World.md">World and tilemaps</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
 <img width="100%" alt="Barrow Woods concept art: a flickering bonfire offers refuge among twisted roots and ancient burial stones." src="Docs/Branding/Banner-Middle.gif" />
 
@@ -33,6 +33,9 @@ Built by Ronno7. Art and animation made with [PixelLab](https://www.pixellab.ai/
 - [PixelLab](https://www.pixellab.ai/): characters, animation, tiles and UI art
 - [fontTools](https://github.com/fonttools/fonttools): compiles the hand-drawn pixel fonts
 - [MCP for Unity](https://github.com/CoplayDev/unity-mcp): editor automation during development
+- [Python](https://www.python.org/) with [Pillow](https://python-pillow.org/): art exporters and palette checks, the pacing simulator and the generated sound effects
+- [Cloudflare Workers](https://workers.cloudflare.com/): host the game's website and the developer showcase, redeployed from this repository
+- [Inkscape](https://inkscape.org/): the developer world atlas
 
 **Core inspiration**
 - *Dark Souls* (FromSoftware): bonfires, place names, deliberate combat ([Miyazaki on strategic challenge and bonfire relief](https://blog.playstation.com/2011/02/04/dark-souls-qa-variety-is-the-spice-of-death/))

@@ -1,0 +1,15 @@
+// roadoftheoldking.com: a static site served by the Cloudflare Worker "roadoftheoldking".
+// Website/ is the whole site: the home page, /showcase and /presentation. Cloudflare redeploys it on push.
+{
+  "name": "roadoftheoldking",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./Website",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "roadoftheoldking.com", "custom_domain": true },
+    { "pattern": "www.roadoftheoldking.com", "custom_domain": true }
+  ]
+}
