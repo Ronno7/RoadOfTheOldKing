@@ -40,8 +40,9 @@ Built by Ronno7. Art and animation made with [PixelLab](https://www.pixellab.ai/
 **Core inspiration**
 - *Dark Souls* (FromSoftware): bonfires, place names, deliberate combat ([Miyazaki on strategic challenge and bonfire relief](https://blog.playstation.com/2011/02/04/dark-souls-qa-variety-is-the-spice-of-death/))
 - *The Legend of Zelda: A Link to the Past* and *A Link Between Worlds* (Nintendo): top-down exploration and dungeon progression
-- God of War's Leviathan Axe: throw-and-recall weapon design ([Vince Napoli, Recalling the Leviathan Axe](https://www.gamedeveloper.com/design/recalling-the-leviathan-axe))
+- God of War's Leviathan Axe and the myth of Thor's Mjölnir: throw-and-recall weapon design ([Vince Napoli, Recalling the Leviathan Axe](https://www.gamedeveloper.com/design/recalling-the-leviathan-axe))
 - [*Moonshire*](https://store.steampowered.com/app/2542170/MOONSHIRE/) by Challacade: art direction reference ([Enhancing my game's pixel art!](https://www.youtube.com/watch?v=jBYRUxGmEv0))
+- *Pokémon Ruby* (Game Freak): simple, readable sprites
 
 **Techniques and tutorials**
 - [SLYNYRD Pixelblog](https://www.slynyrd.com/pixelblog-catalogue): top-down tiles, trees, objects, interiors, palettes, walk cycles and attack animation
@@ -50,6 +51,7 @@ Built by Ronno7. Art and animation made with [PixelLab](https://www.pixellab.ai/
 - [Derek Yu, pixel art tutorial](https://www.derekyu.com/makegames/pixelart.html)
 - [Pedro Medeiros, top-down houses](https://www.patreon.com/saint11/posts/top-down-houses-17397188)
 - [Time Fantasy colour style guide](https://finalbossblues.com/timefantasy/style-guide/colors/)
+- Unity's guides to [architecting game code with ScriptableObjects](https://unity.com/how-to/architect-game-code-scriptable-objects) and [the state programming pattern](https://learn.unity.com/course/design-patterns/tutorial/develop-a-modular-flexible-codebase-with-the-state-programming-pattern): tuning in data and the axe's state machine
 - [NVIDIA GPU Gems, waving grass](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-7-rendering-countless-blades-waving-grass): interactive grass
 - [Lisa Brown, Hyper Light Drifter level design (GDC 2017)](https://media.gdcvault.com/gdc2017/Presentations/Brown_Lisa_Applying_3D_Level.pdf)
 - [Jolie Menzel, puzzle level design workshop (GDC 2016)](https://media.gdcvault.com/gdc2016/Presentations/Menzel_Jolie_Level%20Design%20Workshop.pdf) and [Lime Forsberg, Water Temple breakdown](https://www.limeforsberg.com/water-temple)

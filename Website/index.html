@@ -38,18 +38,21 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: var(--ink); }
   body {
+    background: radial-gradient(ellipse 60% 50% at 50% 48vh, rgba(231, 184, 92, .07), transparent 72%), var(--ink);
+    color: var(--stone); font-family: "RotOK Heading", serif; text-align: center;
+    -webkit-font-smoothing: none; font-smooth: never;
+    overflow-x: hidden;
+  }
+  /* The first screen fits a browser window on its own; the trailer sits below it. */
+  .hero {
     min-height: 100vh; min-height: 100svh;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: var(--gap);
     padding: max(32px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
              max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-    background: radial-gradient(ellipse 60% 50% at 50% 48%, rgba(231, 184, 92, .07), transparent 72%), var(--ink);
-    color: var(--stone); font-family: "RotOK Heading", serif; text-align: center;
-    -webkit-font-smoothing: none; font-smooth: never;
-    overflow-x: hidden;
   }
   /* Short windows (a laptop browser) get a little less air top and bottom. */
-  @media (max-height: 699px) { body { padding-top: max(20px, env(safe-area-inset-top)); padding-bottom: max(20px, env(safe-area-inset-bottom)); } }
+  @media (max-height: 699px) { .hero { padding-top: max(20px, env(safe-area-inset-top)); padding-bottom: max(20px, env(safe-area-inset-bottom)); } }
   img { display: block; image-rendering: pixelated; image-rendering: crisp-edges; flex: none; }
 
   /* The wordmark: narrow phones trim only its transparent margins. */
@@ -77,7 +80,8 @@
   .soon a:hover .via, .soon a:focus-visible .via { color: var(--stone); }
   .soon a:focus-visible { outline: 2px dashed var(--line); outline-offset: 4px; }
 
-  /* The itch.io playtest: a smaller framed link under Coming soon, the frame one art pixel like the scene's. */
+  /* The itch.io playtest and the showcase: smaller framed links under Coming soon, the frame one art pixel like the scene's. */
+  .play { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(8px * var(--s)); }
   .play a {
     display: inline-flex; align-items: center;
     color: var(--gold); text-decoration: none; padding: calc(4px * var(--s)) calc(10px * var(--s));
@@ -88,6 +92,17 @@
   .play a:hover, .play a:focus-visible { border-color: var(--gold); box-shadow: 0 0 calc(18px * var(--s)) rgba(231, 184, 92, .18); }
   .play a:hover .go, .play a:focus-visible .go { color: var(--gold-hi); }
   .play a:focus-visible { outline: 2px dashed var(--line); outline-offset: 4px; }
+
+  /* The trailer: a 16:9 frame in the scene's style. Until the trailer exists it holds a placeholder. */
+  .trailer { display: flex; justify-content: center; padding: 0 max(16px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  .trailer__frame {
+    width: min(960px, 100%); aspect-ratio: 16 / 9; display: grid; place-content: center; gap: 16px;
+    padding: 2px; background: var(--deep); border: 2px solid var(--line);
+    box-shadow: 0 20px 56px rgba(0, 0, 0, .45), 0 0 140px rgba(231, 184, 92, .07);
+  }
+  .trailer__frame video { width: 100%; height: 100%; display: block; background: #000; }
+  .trailer__label { font-size: var(--tag); color: var(--gold); letter-spacing: calc(var(--tag) / 16); }
+  .trailer__soon { font-size: var(--type); color: var(--muted); }
 
   /* Phones: the scene runs edge to edge, unframed. */
   @media (max-width: 439px) {
@@ -108,6 +123,7 @@
 </style>
 </head>
 <body>
+  <main class="hero">
   <h1 class="rise"><img src="title.png" width="384" height="88" alt="Road of the Old King"></h1>
   <div class="scene rise">
     <picture><source media="(prefers-reduced-motion: reduce)" srcset="banner.png"><img src="banner.gif" width="384" height="144" alt="At dusk on a hilltop of standing stones, a hooded traveller rests by a small fire with his axe in the grass, looking out over his village, a river and an old mill, dark burial woods and a storm-wrapped crag crowned by a ruined hall."></picture>
@@ -123,6 +139,17 @@
     <a href="https://ronno77.itch.io/road-of-the-old-king">
       <span class="go">Playtest on itch.io</span>
     </a>
+    <a href="showcase/">
+      <span class="go">Showcase</span>
+    </a>
   </p>
+  </main>
+  <!-- Trailer: replace the two placeholder lines with <video controls preload="metadata" poster="trailer-poster.png" src="trailer.mp4"></video>. -->
+  <section class="trailer" aria-label="Gameplay trailer">
+    <div class="trailer__frame">
+      <p class="trailer__label">Gameplay trailer</p>
+      <p class="trailer__soon">Coming soon</p>
+    </div>
+  </section>
 </body>
 </html>

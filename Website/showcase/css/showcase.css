@@ -546,3 +546,16 @@ h3 { margin: 0; font: 400 16px/1.2 "RotOK Heading", monospace; letter-spacing: .
   .reveal { opacity: 1; transform: none; }
   .world__clouds { display: none; }
 }
+
+/* Credits and references: after the Roadmap, outside the chapter rail. */
+.credits { display: grid; justify-items: center; gap: 1.5rem; padding: 4rem var(--gutter) 2rem; color: var(--ink); }
+.credits > * { width: min(100%, var(--measure)); }
+.credits h2 { font: 32px/1.1 "RotOK Title", monospace; margin: 0; text-align: center; }
+.credits__by { margin: 0; text-align: center; color: var(--ink-soft); font: 16px/1.5 "RotOK Pixel", monospace; }
+.credits__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; }
+.credits__group h3 { font: 16px/1.2 "RotOK Heading", monospace; margin: 0 0 .75rem; letter-spacing: .06em; }
+.credits__group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; font: 16px/1.45 "RotOK Pixel", monospace; }
+.credits__group li span { display: block; color: var(--ink-soft); }
+.credits a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.credits a:hover, .credits a:focus-visible { text-decoration-thickness: 2px; }
+@media (max-width: 760px) { .credits__grid { grid-template-columns: 1fr; } }
