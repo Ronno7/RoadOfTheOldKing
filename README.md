@@ -15,6 +15,8 @@
 
 <img width="100%" alt="Storm Highlands concept art: occasional lightning illuminates the old causeway and ruined fortress." src="Docs/Branding/Banner-Bottom.gif" />
 
+<img width="100%" alt="Crown Wastes concept art: the blue-cloaked traveler rests on old paving beside a huge fallen bronze bell and its reflection." src="Docs/Branding/Banner-Crown-Wastes.gif" />
+
 <p align="center">
   <img width="100%" alt="Game loop: explore, fight or solve, progress, and repeat. Axe: throw, reposition, recall. Planned progression: Tutorial, three trials, dungeon, boss." src="Docs/Diagrams/GameLoop.svg" />
 </p>
